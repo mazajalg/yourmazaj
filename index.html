@@ -1809,8 +1809,19 @@
   <!-- Embedded Source Logo Data -->
   <script id="rawLogoData" type="text/plain">data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAI6KADAAQAAAABAAAL4AAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmZACZJruIz/9sAQwAEAgEBAQEBAgEBAgICAgMEAgICAwQECA8DBAYFBgYFBgYHBwcIBwgGBgYHBwoICggICQoKCw4LCwwLCQoKCgr/9sAQwECAgICAgQEAgQECgoHBgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoK/8AAEQgL4AjgAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABFwABAgMDEQQFBCIHGRYTJQIxQRRBMCNCMtEVcoGRFkJjgbFyQ+EUMVMlQ2JygpHkJDRDUjJic3KCwnJicoKSo0NTVGRldXOTpnaGlvdXZ2h4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAFQEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A7/8A/9k=</script>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function () {
+      const SUPABASE_URL = "https://ljuqdwfqyjxlpttvlstf.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_nUAPuWLgVeYmHRojmPKF-w_4REDCwRL";
+      const SUPABASE_TABLE = "Mazaj store";
+      const STORE_STATE_ROW_ID = 1;
+
+      const sbClient =
+        window.supabase && typeof window.supabase.createClient === "function"
+          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+          : null;
+
       const SECRET_ADMIN_CODE = "mazaj";
       const isAdminMode = new URLSearchParams(window.location.search).get("admin") === SECRET_ADMIN_CODE;
       if (isAdminMode) {
@@ -2137,6 +2148,7 @@
       let activeAddonProduct = null;
       let selectedAddonIndices = [];
       let activeFavCategory = "ALL";
+      let isApplyingCloudData = false;
 
       function readJson(key, fallback) {
         try {
@@ -2156,14 +2168,120 @@
         }
       }
 
-      function persistAll() {
+      function persistLocalCache() {
         try {
           localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
           localStorage.setItem(KEY_CART, JSON.stringify(cart));
           localStorage.setItem(KEY_FAVS, JSON.stringify(favs));
+          localStorage.setItem(KEY_STORE_CFG, JSON.stringify(storeCfg));
+          if (customLogo) {
+            localStorage.setItem(KEY_CUSTOM_LOGO, customLogo);
+          } else {
+            localStorage.removeItem(KEY_CUSTOM_LOGO);
+          }
         } catch (err) {
           toast("مساحة التخزين ممتلئة، جربي صور أقل أو أصغر");
         }
+      }
+
+      async function pushCatalogToSupabase() {
+        if (!sbClient || isApplyingCloudData) return;
+        const payloadData = {
+          products,
+          storeCfg,
+          customLogo,
+          updatedAt: new Date().toISOString()
+        };
+        try {
+          const { error } = await sbClient
+            .from(SUPABASE_TABLE)
+            .upsert({ id: STORE_STATE_ROW_ID, data: payloadData }, { onConflict: "id" });
+          if (error && isAdminMode) {
+            toast("تعذر المزامنة مع Supabase، تأكدي من صلاحية الجدول");
+          }
+        } catch (_) {}
+      }
+
+      function persistAll() {
+        persistLocalCache();
+        pushCatalogToSupabase();
+      }
+
+      async function syncFromSupabase(showNoticeOnUpdate = false) {
+        if (!sbClient) return;
+        try {
+          const { data, error } = await sbClient
+            .from(SUPABASE_TABLE)
+            .select("id, data")
+            .eq("id", STORE_STATE_ROW_ID)
+            .maybeSingle();
+
+          if (error || !data || !data.data || typeof data.data !== "object") return;
+
+          const cloud = data.data;
+          let changed = false;
+
+          isApplyingCloudData = true;
+
+          if (Array.isArray(cloud.products)) {
+            products = cloud.products;
+            changed = true;
+          }
+          if (cloud.storeCfg && typeof cloud.storeCfg === "object") {
+            storeCfg = { ...DEFAULT_STORE_CONFIG, ...cloud.storeCfg };
+            changed = true;
+          }
+          if (typeof cloud.customLogo === "string") {
+            customLogo = cloud.customLogo;
+            changed = true;
+          }
+
+          if (changed) {
+            persistLocalCache();
+            setupBrandLogo();
+            syncAdminInputs();
+            renderProducts();
+            renderFavoritesDrawer();
+            if (showNoticeOnUpdate) {
+              toast("تم تحديث منتجات المتجر مباشرة");
+            }
+          }
+        } catch (_) {
+        } finally {
+          isApplyingCloudData = false;
+        }
+      }
+
+      async function recordOrderInSupabase(orderPayload) {
+        if (!sbClient) return;
+        try {
+          await sbClient.from(SUPABASE_TABLE).insert({
+            id: Date.now(),
+            data: {
+              type: "order",
+              ...orderPayload,
+              createdAt: new Date().toISOString()
+            }
+          });
+        } catch (_) {}
+      }
+
+      function subscribeRealtimeUpdates() {
+        if (!sbClient || typeof sbClient.channel !== "function") return;
+        try {
+          sbClient
+            .channel("mazaj-store-realtime")
+            .on(
+              "postgres_changes",
+              { event: "*", schema: "public", table: SUPABASE_TABLE },
+              (payload) => {
+                if (payload && payload.new && Number(payload.new.id) === STORE_STATE_ROW_ID) {
+                  syncFromSupabase(true);
+                }
+              }
+            )
+            .subscribe();
+        } catch (_) {}
       }
 
       function tr(key) {
@@ -2597,9 +2715,9 @@
           baridiRip: document.getElementById("adminBaridiInput").value.trim(),
           visaLink: document.getElementById("adminVisaInput").value.trim()
         };
-        localStorage.setItem(KEY_STORE_CFG, JSON.stringify(storeCfg));
+        persistAll();
         syncAdminInputs();
-        toast("تم حفظ إعدادات الإيميل والدفع");
+        toast("تم حفظ إعدادات الإيميل والدفع ومزامنتها");
       });
 
       document.getElementById("exportStoreJsonBtn").addEventListener("click", async () => {
@@ -2640,7 +2758,7 @@
         const url = document.getElementById("customLogoUrlInput").value.trim();
         if (!url) return;
         customLogo = url;
-        localStorage.setItem(KEY_CUSTOM_LOGO, customLogo);
+        persistAll();
         setBrandImage(customLogo);
         toast(tr("toastLogoUpdated"));
       });
@@ -2650,7 +2768,7 @@
         if (!file) return;
         try {
           customLogo = await compressImageFile(file, 240, 0.85);
-          localStorage.setItem(KEY_CUSTOM_LOGO, customLogo);
+          persistAll();
           setBrandImage(customLogo);
           toast(tr("toastLogoUpdated"));
         } catch (_) {}
@@ -2658,7 +2776,7 @@
 
       document.getElementById("resetLogoBtn").addEventListener("click", () => {
         customLogo = "";
-        localStorage.removeItem(KEY_CUSTOM_LOGO);
+        persistAll();
         document.getElementById("customLogoUrlInput").value = "";
         setupBrandLogo();
         toast(tr("toastLogoUpdated"));
@@ -2722,7 +2840,7 @@
         if (remBtn) {
           const id = remBtn.dataset.favRemove;
           favs = favs.filter((x) => x !== id);
-          persistAll();
+          persistLocalCache();
           renderProducts();
           renderFavoritesDrawer();
         }
@@ -2812,7 +2930,7 @@
         const existing = cart.find((c) => c.cartKey === cartKey);
         if (existing) existing.qty += 1;
         else cart.push({ cartKey, id: prod.id, name: displayName, price: unitPrice, qty: 1 });
-        persistAll();
+        persistLocalCache();
         renderCart();
         toast(tr("toastCartAdded"));
       }
@@ -2981,7 +3099,7 @@
           const id = favBtn.dataset.favId;
           if (favs.includes(id)) favs = favs.filter((x) => x !== id);
           else favs.push(id);
-          persistAll();
+          persistLocalCache();
           renderProducts();
           renderFavoritesDrawer();
           return;
@@ -3055,7 +3173,7 @@
         if (idx === -1) return;
         cart[idx].qty += inc ? 1 : -1;
         if (cart[idx].qty <= 0) cart.splice(idx, 1);
-        persistAll();
+        persistLocalCache();
         renderCart();
       });
 
@@ -3100,7 +3218,7 @@
         toast(tr("toastCopied"));
       });
 
-      // Submit Order & Email Notification via FormSubmit
+      // Submit Order & Email Notification via FormSubmit + Supabase
       document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!cart.length) {
@@ -3113,10 +3231,24 @@
         const customerPhone = document.getElementById("chkPhone").value.trim();
         const customerCity = document.getElementById("chkCity").value.trim();
         const customerAddress = document.getElementById("chkAddress").value.trim();
+        const customerNote = document.getElementById("cartNoteInput").value.trim();
         const total = cart.reduce((acc, i) => acc + (Number(i.price) || 0) * i.qty, 0);
 
+        submitBtn.disabled = true;
+
+        await recordOrderInSupabase({
+          customerName,
+          customerPhone,
+          customerCity,
+          customerAddress,
+          paymentMethod: selectedPayment,
+          total: fmtMoney(total),
+          note: customerNote,
+          items: cart,
+          summary
+        });
+
         if (storeCfg.ownerEmail) {
-          submitBtn.disabled = true;
           try {
             await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(storeCfg.ownerEmail)}`, {
               method: "POST",
@@ -3136,11 +3268,12 @@
               })
             });
           } catch (_) {}
-          submitBtn.disabled = false;
         }
 
+        submitBtn.disabled = false;
+
         cart = [];
-        persistAll();
+        persistLocalCache();
         renderCart();
         e.target.reset();
         closeCart();
@@ -3175,6 +3308,8 @@
       syncAdminInputs();
       applyCurrency(currency, false);
       applyLang(lang);
+      syncFromSupabase(false);
+      subscribeRealtimeUpdates();
     })();
   </script>
 </body>
