@@ -69,7 +69,8 @@
       background: none;
     }
 
-    .admin-only {
+    .admin-only,
+    .admin-only-flex {
       display: none !important;
     }
 
@@ -563,14 +564,21 @@
     /* Products Grid */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
     }
 
-    @media (min-width: 780px) {
+    @media (min-width: 580px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.15rem;
+      }
+    }
+
+    @media (min-width: 920px) {
       .products-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
+        gap: 1.35rem;
       }
     }
 
@@ -581,6 +589,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      width: 100%;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -591,12 +600,14 @@
 
     .product-img-wrap {
       position: relative;
-      height: 195px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
       background: var(--swatch-warm-cream);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      cursor: zoom-in;
     }
 
     .product-img-wrap img {
@@ -758,22 +769,6 @@
     .add-cart-outline-btn:hover {
       background: var(--swatch-rose-vivid);
       color: #FFFFFF;
-    }
-
-    .addons-trigger-btn {
-      width: 100%;
-      padding: 0.44rem 0.65rem;
-      border-radius: 9px;
-      border: 1px dashed var(--swatch-rose-vivid);
-      background: var(--swatch-blush-light);
-      color: var(--swatch-rose-deep);
-      font-size: 0.8rem;
-      font-weight: 700;
-      transition: background-color 0.2s ease;
-    }
-
-    .addons-trigger-btn:hover {
-      background: var(--swatch-warm-cream);
     }
 
     .manage-mini-bar {
@@ -961,10 +956,189 @@
       flex-wrap: wrap;
     }
 
+    .addon-slot-card {
+      border: 1px solid var(--line-subtle);
+      border-radius: 10px;
+      padding: 0.6rem;
+      background: var(--swatch-warm-cream);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
     .addon-slot-row {
       display: grid;
       grid-template-columns: 2fr 1fr;
       gap: 0.5rem;
+    }
+
+    .addon-slot-img-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .addon-slot-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-white);
+      flex-shrink: 0;
+    }
+
+    /* Checkout Add-ons Section (shown when completing order) */
+    .checkout-addons-section {
+      border: 1px solid var(--swatch-blush-light);
+      background: #FFF9FB;
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .checkout-addons-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--swatch-rose-deep);
+    }
+
+    .checkout-addons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    .checkout-addon-card {
+      border: 1px solid var(--line-subtle);
+      border-radius: 10px;
+      background: var(--bg-white);
+      padding: 0.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-align: center;
+    }
+
+    .checkout-addon-card.added {
+      border-color: var(--swatch-rose-vivid);
+      background: var(--swatch-blush-light);
+    }
+
+    .checkout-addon-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--swatch-warm-cream);
+    }
+
+    .checkout-addon-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: var(--swatch-warm-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--swatch-rose-deep);
+    }
+
+    /* Product Detail & Square Photo Inspector Modal */
+    .product-detail-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-white);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--line-subtle);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .detail-square-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--swatch-warm-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-square-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-thumbs-strip {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+    }
+
+    .detail-thumb-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      background: var(--swatch-warm-cream);
+    }
+
+    .detail-thumb-btn.active {
+      border-color: var(--swatch-rose-vivid);
+    }
+
+    .detail-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .other-products-strip {
+      border-top: 1px solid var(--line-subtle);
+      padding-top: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .other-products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+
+    .other-mini-card {
+      border: 1px solid var(--line-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-white);
+      text-align: start;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .other-mini-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: var(--swatch-warm-cream);
     }
 
     /* What's Mazaj Section */
@@ -1242,31 +1416,6 @@
       border: 1px solid var(--line-subtle);
     }
 
-    /* Customer Add-ons Modal List */
-    .addon-pick-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin: 0.85rem 0;
-    }
-
-    .addon-pick-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.65rem 0.75rem;
-      border-radius: 10px;
-      border: 1px solid var(--line-subtle);
-      background: var(--bg-white);
-      cursor: pointer;
-    }
-
-    .addon-pick-row.selected {
-      border-color: var(--swatch-rose-vivid);
-      background: var(--swatch-blush-light);
-    }
-
     /* Favorites Categorized Tabs & Groups */
     .fav-tabs-bar {
       display: flex;
@@ -1365,7 +1514,6 @@
     </div>
 
     <div class="top-bar">
-      <!-- Left/Start actions: Total, Cart, Favorites, Account -->
       <div class="header-left-group">
         <span class="header-total-text" id="headerTotalVal">0 DZD</span>
 
@@ -1393,7 +1541,6 @@
         </button>
       </div>
 
-      <!-- Right/End actions: Small Logo Box & Three-Line Menu -->
       <div class="header-right-group">
         <a href="#home" class="brand-logo-box" id="headerBrandBox" aria-label="Your MAZAJ">
           <img id="headerBrandImg" class="brand-logo-img" alt="Your MAZAJ" />
@@ -1434,7 +1581,7 @@
         <button type="button" class="menu-nav-item" id="menuCartLink" data-i18n="navCart">السلة وإتمام الطلب</button>
       </nav>
 
-      <!-- Admin Store Settings (Email, BaridiMob, Visa Link) -->
+      <!-- Admin Store Settings -->
       <div class="admin-side-box admin-only">
         <span class="admin-side-title">إعدادات استلام الطلبات والدفع (إدارة)</span>
         <span class="admin-side-hint">ضعي بريدكِ الإلكتروني لتصلكِ الطلبات، وحسابات الدفع الخاصة بكِ:</span>
@@ -1475,7 +1622,7 @@
         </div>
       </div>
 
-      <!-- Currency Switcher ($ / € / DZD) -->
+      <!-- Currency Switcher -->
       <div class="switcher-box">
         <span class="switcher-label" data-i18n="currencyLabel">العملة</span>
         <div class="switcher-pills">
@@ -1507,7 +1654,7 @@
               <span class="brand-accent">Your MAZAJ</span> — <span class="ltr-phrase">Limited editions sips &amp; treats</span>
             </h1>
             <p class="hero-banner-sub" data-i18n="heroSubtitle">
-              بوكسات بإصدارات محدودة وثيم خاص لكل مزاج، تجمع المشروبات والحلويات  في لحظة دافئة.
+              بوكسات بإصدارات محدودة وثيم خاص لكل مزاج، تجمع المشروبات والحلويات في لحظة دافئة.
             </p>
           </div>
           <a href="#products" class="pill-rose-btn" data-i18n="heroShopBtn">المنتجات</a>
@@ -1528,7 +1675,7 @@
         <!-- Manual Box Manager (Admin Only) -->
         <div class="manual-panel admin-only" id="manualPanel">
           <h3 id="manualFormHeading" data-i18n="manualAddTitle">إضافة بوكس يدوياً</h3>
-          <p data-i18n="manualHint">أضيفي البوكس مع 4–5 صور من معرض هاتفكِ، وحددي خانات الإضافات المتاحة للزبون.</p>
+          <p data-i18n="manualHint">أضيفي البوكس مع 4–5 صور من معرض هاتفكِ، وحددي الإضافات (نص + سعر + صورة) التي تظهر عند إتمام الطلبية.</p>
 
           <form class="form-grid" id="productForm">
             <div class="field">
@@ -1552,7 +1699,6 @@
               <input type="text" id="pDesc" required />
             </div>
 
-            <!-- Multi-Image Picker (4-5+ images from gallery) -->
             <div class="field full-row">
               <label data-i18n="labelImage">صور البوكس (يمكنكِ اختيار 4–5 صور أو أكثر من معرض الهاتف)</label>
               <div class="gallery-picker-box">
@@ -1565,10 +1711,10 @@
               </div>
             </div>
 
-            <!-- Admin Custom Add-ons Generator (+ إضافات) -->
+            <!-- Admin Custom Add-ons Generator (Text + Price + Image) -->
             <div class="field full-row">
               <div class="addons-admin-box">
-                <label style="font-weight:700; color:var(--swatch-rose-deep);">إعداد زر (+ إضافات) للزبون:</label>
+                <label style="font-weight:700; color:var(--swatch-rose-deep);">إعداد الإضافات عند إتمام الطلبية (نص + سعر + صورة):</label>
                 <div class="addons-count-row">
                   <span style="font-size:0.8rem; color:var(--ink-muted);">كم عدد الإضافات التي تريدين عرضها؟</span>
                   <input type="number" id="addonCountInput" min="0" max="15" value="0" style="width:80px;" />
@@ -1636,7 +1782,7 @@
             </details>
             <details class="faq-box">
               <summary data-i18n="faq2Q">كيف أطلب البوكسات والإضافات من السلة؟</summary>
-              <p data-i18n="faq2A">أضيفي البوكسات أو اضغطي على (+ إضافات) لتخصيص طلبك، ثم افتحي السلة لإدخال عنوان التوصيل وطريقة الدفع.</p>
+              <p data-i18n="faq2A">أضيفي البوكسات إلى السلة، ثم ستظهر لكِ الإضافات المتاحة لتختاري منها وتكملي عنوان التوصيل وطريقة الدفع.</p>
             </details>
             <details class="faq-box">
               <summary data-i18n="faq3Q">هل يمكن إضافة ملاحظة أو إهداء؟</summary>
@@ -1686,22 +1832,30 @@
     </div>
   </footer>
 
-  <!-- Customer Add-ons Modal (+ إضافات) -->
-  <div class="overlay-backdrop" id="addonsModalBackdrop" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true">
+  <!-- Product Square Gallery & Other Products Modal -->
+  <div class="overlay-backdrop" id="productDetailBackdrop" aria-hidden="true">
+    <div class="product-detail-card" role="dialog" aria-modal="true">
       <div class="side-menu-head">
-        <strong id="addonsModalTitle">+ إضافات البوكس</strong>
-        <button type="button" class="close-square-btn" id="closeAddonsModalBtn">&times;</button>
+        <strong id="detailModalTitle">تفاصيل البوكس</strong>
+        <button type="button" class="close-square-btn" id="closeDetailModalBtn">&times;</button>
       </div>
-      <p style="font-size:0.8rem; color:var(--ink-muted); margin-top:0.45rem;" data-i18n="addonsModalSub">اختاري الإضافات التي ترغبين بها مع هذا البوكس:</p>
-      <div class="addon-pick-list" id="addonsModalList"></div>
-      <div style="display:flex; flex-direction:column; gap:0.45rem;">
-        <button type="button" class="pill-rose-btn" id="confirmBoxWithAddonsBtn" style="width:100%; padding:0.65rem;" data-i18n="addBoxAndAddonsBtn">إضافة البوكس مع الإضافات للسلة</button>
+      <div class="detail-square-stage" id="detailSquareStage"></div>
+      <div class="detail-thumbs-strip" id="detailThumbsStrip"></div>
+      <div>
+        <div id="detailMetaLine" style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.25rem;"></div>
+        <p id="detailDescText" style="font-size:0.86rem; color:var(--ink-dark);"></p>
+        <div id="detailPriceText" style="font-size:1.05rem; font-weight:700; color:var(--swatch-rose-deep); margin-top:0.35rem;"></div>
+      </div>
+      <button type="button" class="pill-rose-btn" id="detailAddToCartBtn" style="width:100%; padding:0.68rem;" data-i18n="addToCart">أضف إلى السلة</button>
+
+      <div class="other-products-strip" id="detailOtherProductsBox" style="display:none;">
+        <strong style="font-size:0.88rem; color:var(--ink-dark);" data-i18n="otherProductsTitle">منتجات أخرى متوفرة</strong>
+        <div class="other-products-grid" id="detailOtherProductsGrid"></div>
       </div>
     </div>
   </div>
 
-  <!-- Categorized Favorites Drawer (قائمة المفضلة المصنفة) -->
+  <!-- Categorized Favorites Drawer -->
   <div class="overlay-backdrop drawer-mode" id="favsBackdrop" aria-hidden="true">
     <aside class="cart-panel" aria-label="Favorites">
       <div class="side-menu-head">
@@ -1723,6 +1877,12 @@
 
       <div class="cart-list" id="cartList"></div>
 
+      <!-- Checkout Add-ons Section (appears when completing order) -->
+      <div class="checkout-addons-section" id="checkoutAddonsSection" style="display:none;">
+        <div class="checkout-addons-title" data-i18n="checkoutAddonsHeading">إضافات يمكنكِ إضافتها مع طلبيتكِ</div>
+        <div class="checkout-addons-grid" id="checkoutAddonsGrid"></div>
+      </div>
+
       <form class="checkout-form-box" id="checkoutForm">
         <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem;">
           <span data-i18n="totalLabel">الإجمالي</span>
@@ -1741,12 +1901,12 @@
 
         <div class="field">
           <label for="chkCity" data-i18n="chkCityLabel">الولاية / المدينة</label>
-          <input type="text" id="chkCity" required placeholder=" algeria.." />
+          <input type="text" id="chkCity" required placeholder="algeria.." />
         </div>
 
         <div class="field">
           <label for="chkAddress" data-i18n="chkAddressLabel">العنوان الكامل للتوصيل</label>
-          <input type="text" id="chkAddress" required placeholder=" الشارع ..." />
+          <input type="text" id="chkAddress" required placeholder="الشارع ..." />
         </div>
 
         <div class="field">
@@ -1758,14 +1918,12 @@
           </div>
         </div>
 
-        <!-- BaridiMob Info Box -->
         <div class="pay-info-card" id="baridiInfoBox">
           <strong>الدفع عبر بريدي موب (BaridiMob / CCP):</strong>
           <span id="baridiNumberDisplay" class="ltr-phrase" style="font-weight:700; color:var(--swatch-rose-deep);">سيتم تزويدكِ برقم الحساب عند التأكيد</span>
           <button type="button" class="logo-mini-btn" id="copyRipBtn" style="align-self:flex-start;">نسخ رقم الحساب</button>
         </div>
 
-        <!-- Visa / Card Info Box -->
         <div class="pay-info-card" id="visaInfoBox">
           <strong>الدفع بالبطاقة (Visa / Mastercard):</strong>
           <span id="visaNoteDisplay">يمكنكِ إتمام الدفع الإلكتروني عبر رابط البطاقة أدناه أو عند تأكيد الطلب:</span>
@@ -1863,13 +2021,13 @@
           resetLogoBtn: "افتراضي",
           currencyLabel: "العملة",
           langLabel: "اللغة",
-          heroSubtitle: "بوكسات بإصدارات محدودة وثيم خاص لكل مزاج، تجمع المشروبات والحلويات  في لحظة دافئة.",
+          heroSubtitle: "بوكسات بإصدارات محدودة وثيم خاص لكل مزاج، تجمع المشروبات والحلويات في لحظة دافئة.",
           heroShopBtn: "المنتجات",
           productsHeading: "المنتجات",
           toggleManualBtn: "إضافة / تعديل بوكس",
           manualAddTitle: "إضافة بوكس يدوياً",
           manualEditTitle: "تعديل البوكس",
-          manualHint: "أضيفي البوكس مع 4–5 صور من معرض هاتفكِ، وحددي خانات الإضافات المتاحة للزبون.",
+          manualHint: "أضيفي البوكس مع 4–5 صور من معرض هاتفكِ، وحددي الإضافات (نص + سعر + صورة) التي تظهر عند إتمام الطلبية.",
           labelName: "اسم البوكس",
           labelTheme: "الثيم (التصنيف)",
           labelPrice: "السعر",
@@ -1883,9 +2041,8 @@
           emptySub: "ترقبوا إصداراتنا المحدودة قريباً.",
           noImg: "بدون صورة",
           addToCart: "أضف إلى السلة",
-          plusAddonsBtn: "+ إضافات",
-          addonsModalSub: "اختاري الإضافات التي ترغبين بها مع هذا البوكس:",
-          addBoxAndAddonsBtn: "إضافة البوكس مع الإضافات للسلة",
+          checkoutAddonsHeading: "إضافات يمكنكِ إضافتها مع طلبيتكِ",
+          otherProductsTitle: "منتجات أخرى متوفرة",
           favsDrawerTitle: "المفضلة (مصنفة حسب الثيم)",
           favsEmpty: "قائمة المفضلة فارغة حالياً. اضغطي على ♡ فوق أي منتج لحفظه هنا.",
           allFilter: "الكل",
@@ -1902,7 +2059,7 @@
           faq1Q: "كيف يعمل نظام Limited editions sips & treats في يور مزاج؟",
           faq1A: "كل بوكس يطرح بثيم محدد ولفترة زمنية أو كمية محدودة قبل أن يبدأ إصدار جديد.",
           faq2Q: "كيف أطلب البوكسات والإضافات من السلة؟",
-          faq2A: "أضيفي البوكسات أو اضغطي على (+ إضافات) لتخصيص طلبك، ثم افتحي السلة لإدخال عنوان التوصيل وطريقة الدفع.",
+          faq2A: "أضيفي البوكسات إلى السلة، ثم ستظهر لكِ الإضافات المتاحة لتختاري منها وتكملي عنوان التوصيل وطريقة الدفع.",
           faq3Q: "هل يمكن إضافة ملاحظة أو إهداء؟",
           faq3A: "نعم، يمكنكِ كتابة ملاحظتك داخل السلة أو إرسال استفسارك مباشرة هنا.",
           supportFormHeading: "تواصلي مع خدمة العملاء",
@@ -1957,13 +2114,13 @@
           resetLogoBtn: "Par défaut",
           currencyLabel: "Devise",
           langLabel: "Langue",
-          heroSubtitle: "Coffrets en édition limitée avec un thème propre à chaque mood, réunissant boissons, douceurs et snacks.",
+          heroSubtitle: "Coffrets en édition limitée avec un thème propre à chaque mood, réunissant boissons et douceurs.",
           heroShopBtn: "Produits",
           productsHeading: "Produits",
           toggleManualBtn: "Ajouter / Modifier",
           manualAddTitle: "Ajouter un coffret manuellement",
           manualEditTitle: "Modifier le coffret",
-          manualHint: "Ajoutez 4 à 5 photos depuis votre galerie et configurez les suppléments (+ suppléments).",
+          manualHint: "Ajoutez 4 à 5 photos depuis votre galerie et configurez les suppléments à la commande.",
           labelName: "Nom du coffret",
           labelTheme: "Thème (Catégorie)",
           labelPrice: "Prix",
@@ -1977,9 +2134,8 @@
           emptySub: "Nos prochaines éditions limitées arrivent bientôt.",
           noImg: "Sans image",
           addToCart: "Ajouter au panier",
-          plusAddonsBtn: "+ Suppléments",
-          addonsModalSub: "Choisissez les suppléments souhaités avec ce coffret :",
-          addBoxAndAddonsBtn: "Ajouter le coffret et suppléments",
+          checkoutAddonsHeading: "Suppléments à ajouter à votre commande",
+          otherProductsTitle: "Autres produits disponibles",
           favsDrawerTitle: "Favoris (Classés par thème)",
           favsEmpty: "Votre liste de favoris est vide.",
           allFilter: "Tout",
@@ -1996,7 +2152,7 @@
           faq1Q: "Comment fonctionne Limited editions sips & treats chez Your Mazaj ?",
           faq1A: "Chaque coffret est proposé avec un thème précis pendant une durée ou quantité limitée.",
           faq2Q: "Comment commander depuis le panier ?",
-          faq2A: "Ajoutez vos coffrets et suppléments au panier, renseignez votre adresse puis validez.",
+          faq2A: "Ajoutez vos coffrets au panier, choisissez vos suppléments puis validez votre commande.",
           faq3Q: "Puis-je ajouter une note ou un cadeau ?",
           faq3A: "Oui, ajoutez votre note dans le panier ou envoyez un message au service client.",
           supportFormHeading: "Contacter le service client",
@@ -2051,13 +2207,13 @@
           resetLogoBtn: "Default",
           currencyLabel: "Currency",
           langLabel: "Language",
-          heroSubtitle: "Limited-edition boxes with a dedicated theme for every mood, pairing sips, sweets, and snacks.",
+          heroSubtitle: "Limited-edition boxes with a dedicated theme for every mood, pairing sips and treats.",
           heroShopBtn: "Products",
           productsHeading: "Products",
           toggleManualBtn: "Add / Edit Box",
           manualAddTitle: "Add Box Manually",
           manualEditTitle: "Edit Box",
-          manualHint: "Add 4–5 photos from your phone gallery and configure custom add-ons (+ Add-ons).",
+          manualHint: "Add 4–5 photos from your phone gallery and configure checkout add-ons (text + price + photo).",
           labelName: "Box Name",
           labelTheme: "Theme (Category)",
           labelPrice: "Price",
@@ -2071,9 +2227,8 @@
           emptySub: "Stay tuned for our upcoming limited editions.",
           noImg: "No image",
           addToCart: "Add to Cart",
-          plusAddonsBtn: "+ Add-ons",
-          addonsModalSub: "Select any extras you would like with this box:",
-          addBoxAndAddonsBtn: "Add Box & Add-ons to Cart",
+          checkoutAddonsHeading: "Add-ons for your order",
+          otherProductsTitle: "Other available products",
           favsDrawerTitle: "Favorites (By Category)",
           favsEmpty: "Your favorites list is empty. Tap ♡ on any box to save it here.",
           allFilter: "All",
@@ -2090,7 +2245,7 @@
           faq1Q: "How does Limited editions sips & treats work at Your Mazaj?",
           faq1A: "Each box is released with a theme for a limited time or quantity before a new drop begins.",
           faq2Q: "How do I order boxes & add-ons from the cart?",
-          faq2A: "Add boxes or tap (+ Add-ons) to customize your order, then open the cart to enter delivery info.",
+          faq2A: "Add boxes to your cart, pick optional add-ons during checkout, and enter your delivery details.",
           faq3Q: "Can I add a gift or custom note?",
           faq3A: "Yes, write your note inside the cart or send a message via customer service.",
           supportFormHeading: "Contact Customer Service",
@@ -2145,8 +2300,6 @@
       let slideIndexes = {};
       let selectedPayment = "cod";
       let searchQuery = "";
-      let activeAddonProduct = null;
-      let selectedAddonIndices = [];
       let activeFavCategory = "ALL";
       let isApplyingCloudData = false;
 
@@ -2498,7 +2651,6 @@
             const curIdx = imgs.length ? (slideIndexes[item.id] || 0) % imgs.length : 0;
             const activeSrc = imgs[curIdx] || "";
             const isFav = favs.includes(item.id);
-            const hasAddons = Array.isArray(item.addons) && item.addons.length > 0;
 
             const media = activeSrc
               ? `<img src="${esc(activeSrc)}" alt="${esc(item.name)}" loading="lazy" />`
@@ -2521,19 +2673,15 @@
                 `
                 : "";
 
-            const addonsBtnHtml = hasAddons
-              ? `<button type="button" class="addons-trigger-btn" data-open-addons="${esc(item.id)}">${esc(tr("plusAddonsBtn"))} (${item.addons.length})</button>`
-              : "";
-
             return `
               <article class="product-card" data-id="${esc(item.id)}">
-                <div class="product-img-wrap">
+                <div class="product-img-wrap" data-inspect-id="${esc(item.id)}">
                   ${media}
                   ${sliderControls}
                   <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav-id="${esc(item.id)}" aria-label="Favorite">${isFav ? "♥" : "♡"}</button>
                 </div>
                 <div class="product-info">
-                  <div class="product-name">${esc(item.name)}</div>
+                  <div class="product-name" data-inspect-id="${esc(item.id)}" style="cursor:pointer;">${esc(item.name)}</div>
                   <div class="product-meta-line">
                     <span>${esc(item.theme || "")}</span>
                     <span>${esc(item.duration || "")}</span>
@@ -2542,12 +2690,15 @@
                   <div class="product-price-val">${esc(fmtMoney(item.price))}</div>
                   <div class="card-actions-stack">
                     <button type="button" class="add-cart-outline-btn" data-add-id="${esc(item.id)}">${esc(tr("addToCart"))}</button>
-                    ${addonsBtnHtml}
                   </div>
-                  <div class="manage-mini-bar admin-only-flex">
-                    <button type="button" class="mini-action-btn" data-edit-id="${esc(item.id)}">${esc(tr("editBtn"))}</button>
-                    <button type="button" class="mini-action-btn" data-del-id="${esc(item.id)}">${esc(tr("deleteBtn"))}</button>
-                  </div>
+                  ${
+                    isAdminMode
+                      ? `<div class="manage-mini-bar" style="display:flex;">
+                          <button type="button" class="mini-action-btn" data-edit-id="${esc(item.id)}">${esc(tr("editBtn"))}</button>
+                          <button type="button" class="mini-action-btn" data-del-id="${esc(item.id)}">${esc(tr("deleteBtn"))}</button>
+                        </div>`
+                      : ""
+                  }
                 </div>
               </article>
             `;
@@ -2555,7 +2706,6 @@
           .join("");
       }
 
-      // Render Categorized Favorites Drawer
       function renderFavoritesDrawer() {
         updateFavBadge();
         const tabsEl = document.getElementById("favCategoryTabs");
@@ -2634,6 +2784,7 @@
 
         if (!cart.length) {
           listEl.innerHTML = `<p style="text-align: center; color: var(--ink-muted); font-size: 0.86rem; padding: 1.2rem 0;">${esc(tr("cartEmpty"))}</p>`;
+          renderCheckoutAddons();
           return;
         }
 
@@ -2654,9 +2805,85 @@
             `
           )
           .join("");
+
+        renderCheckoutAddons();
       }
 
-      // Render Multi-Image Previews in Admin Form
+      function renderCheckoutAddons() {
+        const sec = document.getElementById("checkoutAddonsSection");
+        const grid = document.getElementById("checkoutAddonsGrid");
+        if (!sec || !grid) return;
+
+        const allAddons = [];
+        const seen = new Set();
+        const sourceProducts = cart.length
+          ? products.filter((p) => cart.some((c) => c.id === p.id))
+          : [];
+        const pool = sourceProducts.length ? sourceProducts : products;
+
+        pool.forEach((p) => {
+          (p.addons || []).forEach((ad) => {
+            const key = `${ad.name}__${ad.price}`;
+            if (!seen.has(key) && ad.name) {
+              seen.add(key);
+              allAddons.push(ad);
+            }
+          });
+        });
+
+        if (!cart.length || !allAddons.length) {
+          sec.style.display = "none";
+          return;
+        }
+
+        sec.style.display = "flex";
+        grid.innerHTML = allAddons
+          .map((ad, idx) => {
+            const addonKey = `addon__${ad.name}`;
+            const inCart = cart.find((c) => c.cartKey === addonKey);
+            const imgHtml = ad.image
+              ? `<img src="${esc(ad.image)}" alt="${esc(ad.name)}" class="checkout-addon-img" />`
+              : `<div class="checkout-addon-placeholder">+ MAZAJ</div>`;
+            return `
+              <div class="checkout-addon-card ${inCart ? "added" : ""}">
+                ${imgHtml}
+                <div style="font-weight:700; font-size:0.8rem; color:var(--ink-dark);">${esc(ad.name)}</div>
+                <div style="font-size:0.76rem; font-weight:700; color:var(--swatch-rose-deep);">${esc(fmtMoney(ad.price))}</div>
+                <button type="button" class="add-cart-outline-btn" style="padding:0.35rem 0.5rem; font-size:0.75rem;" data-add-checkout-addon="${idx}">
+                  ${inCart ? `✓ في السلة (${inCart.qty})` : `+ إضافة`}
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+
+        grid._addonsList = allAddons;
+      }
+
+      document.getElementById("checkoutAddonsGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-add-checkout-addon]");
+        if (!btn) return;
+        const list = document.getElementById("checkoutAddonsGrid")._addonsList || [];
+        const ad = list[Number(btn.dataset.addCheckoutAddon)];
+        if (!ad) return;
+        const addonKey = `addon__${ad.name}`;
+        const existing = cart.find((c) => c.cartKey === addonKey);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            cartKey: addonKey,
+            id: addonKey,
+            name: `إضافة: ${ad.name}`,
+            price: Number(ad.price) || 0,
+            qty: 1
+          });
+        }
+        persistLocalCache();
+        renderCart();
+        toast(tr("toastCartAdded"));
+      });
+
       function renderMultiPreviews() {
         const grid = document.getElementById("pImagesPreviewGrid");
         grid.innerHTML = pendingUploadedImages
@@ -2671,27 +2898,56 @@
           .join("");
       }
 
-      // Generate Admin Add-on Input Slots
       function renderAddonSlots(existingAddons = []) {
         const count = Math.max(0, Math.min(15, Number(document.getElementById("addonCountInput").value) || 0));
         const container = document.getElementById("addonSlotsContainer");
         let html = "";
         for (let i = 0; i < count; i++) {
-          const item = existingAddons[i] || { name: "", price: "" };
+          const item = existingAddons[i] || { name: "", price: "", image: "" };
+          const thumbHtml = item.image
+            ? `<img src="${esc(item.image)}" class="addon-slot-thumb" alt="Addon ${i + 1}" />`
+            : `<div class="addon-slot-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--ink-muted);">صورة</div>`;
           html += `
-            <div class="addon-slot-row">
-              <input type="text" class="addon-name-field" placeholder="اسم الإضافة ${i + 1} (مثال: مارشميلو، كوب ثاني...)" value="${esc(item.name)}" />
-              <input type="number" class="addon-price-field" min="0" step="0.01" placeholder="السعر" value="${esc(item.price)}" />
+            <div class="addon-slot-card">
+              <div class="addon-slot-row">
+                <input type="text" class="addon-name-field" placeholder="اسم الإضافة ${i + 1} (مثال: مارشميلو، كوكيز...)" value="${esc(item.name)}" />
+                <input type="number" class="addon-price-field" min="0" step="0.01" placeholder="السعر" value="${esc(item.price)}" />
+              </div>
+              <div class="addon-slot-img-row">
+                ${thumbHtml}
+                <label class="logo-mini-btn" style="cursor:pointer;">
+                  <span>+ صورة الإضافة</span>
+                  <input type="file" class="addon-file-field" accept="image/*" style="display:none;" />
+                </label>
+                <input type="text" class="addon-img-data-field mini-input" style="flex:1;" placeholder="أو رابط صورة الإضافة..." value="${esc(item.image || "")}" />
+              </div>
             </div>
           `;
         }
         container.innerHTML = html;
       }
 
+      document.getElementById("addonSlotsContainer").addEventListener("change", async (e) => {
+        const fileInput = e.target.closest(".addon-file-field");
+        if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+        const card = fileInput.closest(".addon-slot-card");
+        try {
+          const compressed = await compressImageFile(fileInput.files[0], 360, 0.72);
+          card.querySelector(".addon-img-data-field").value = compressed;
+          const oldThumb = card.querySelector(".addon-slot-thumb");
+          const img = document.createElement("img");
+          img.src = compressed;
+          img.className = "addon-slot-thumb";
+          oldThumb.replaceWith(img);
+          toast("تم إضافة صورة الإضافة");
+        } catch (_) {}
+      });
+
       document.getElementById("generateAddonSlotsBtn").addEventListener("click", () => {
-        const currentInputs = Array.from(document.querySelectorAll("#addonSlotsContainer .addon-slot-row")).map((row) => ({
-          name: row.querySelector(".addon-name-field").value,
-          price: row.querySelector(".addon-price-field").value
+        const currentInputs = Array.from(document.querySelectorAll("#addonSlotsContainer .addon-slot-card")).map((card) => ({
+          name: card.querySelector(".addon-name-field").value,
+          price: card.querySelector(".addon-price-field").value,
+          image: card.querySelector(".addon-img-data-field").value
         }));
         renderAddonSlots(currentInputs);
       });
@@ -2708,7 +2964,6 @@
         document.getElementById("cancelEditProdBtn").style.display = "none";
       }
 
-      // Admin Email & Payment Settings Save
       document.getElementById("saveAdminSettingsBtn").addEventListener("click", () => {
         storeCfg = {
           ownerEmail: document.getElementById("adminEmailInput").value.trim(),
@@ -2730,7 +2985,6 @@
         }
       });
 
-      // Product Multiple Gallery Images Picker (4-5+ images)
       document.getElementById("pImageFiles").addEventListener("change", async (e) => {
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
@@ -2753,7 +3007,6 @@
         renderMultiPreviews();
       });
 
-      // Custom Small Logo Controls
       document.getElementById("applyLogoUrlBtn").addEventListener("click", () => {
         const url = document.getElementById("customLogoUrlInput").value.trim();
         if (!url) return;
@@ -2782,7 +3035,6 @@
         toast(tr("toastLogoUpdated"));
       });
 
-      // Menu Drawer Controls
       const menuBackdrop = document.getElementById("menuBackdrop");
       function openMenu() {
         menuBackdrop.classList.add("open");
@@ -2801,7 +3053,6 @@
         a.addEventListener("click", closeMenu);
       });
 
-      // Favorites Drawer Controls
       const favsBackdrop = document.getElementById("favsBackdrop");
       function openFavs() {
         renderFavoritesDrawer();
@@ -2846,9 +3097,9 @@
         }
       });
 
-      // Cart Drawer Controls
       const cartBackdrop = document.getElementById("cartBackdrop");
       function openCart() {
+        renderCheckoutAddons();
         cartBackdrop.classList.add("open");
         cartBackdrop.setAttribute("aria-hidden", "false");
       }
@@ -2864,58 +3115,6 @@
       document.getElementById("closeCartBtn").addEventListener("click", closeCart);
       cartBackdrop.addEventListener("click", (e) => {
         if (e.target === cartBackdrop) closeCart();
-      });
-
-      // Customer Add-ons Modal (+ إضافات)
-      const addonsModalBackdrop = document.getElementById("addonsModalBackdrop");
-      function openAddonsModal(prod) {
-        activeAddonProduct = prod;
-        selectedAddonIndices = [];
-        document.getElementById("addonsModalTitle").textContent = `${tr("plusAddonsBtn")} — ${prod.name}`;
-        const listEl = document.getElementById("addonsModalList");
-        listEl.innerHTML = (prod.addons || [])
-          .map(
-            (ad, idx) => `
-              <div class="addon-pick-row" data-addon-idx="${idx}">
-                <span style="font-weight:700; font-size:0.86rem;">+ ${esc(ad.name)}</span>
-                <span style="font-weight:700; font-size:0.84rem; color:var(--swatch-rose-deep);">+${esc(fmtMoney(ad.price))}</span>
-              </div>
-            `
-          )
-          .join("");
-        addonsModalBackdrop.classList.add("open");
-        addonsModalBackdrop.setAttribute("aria-hidden", "false");
-      }
-      function closeAddonsModal() {
-        addonsModalBackdrop.classList.remove("open");
-        addonsModalBackdrop.setAttribute("aria-hidden", "true");
-        activeAddonProduct = null;
-      }
-      document.getElementById("closeAddonsModalBtn").addEventListener("click", closeAddonsModal);
-      addonsModalBackdrop.addEventListener("click", (e) => {
-        if (e.target === addonsModalBackdrop) closeAddonsModal();
-      });
-
-      document.getElementById("addonsModalList").addEventListener("click", (e) => {
-        const row = e.target.closest("[data-addon-idx]");
-        if (!row) return;
-        const idx = Number(row.dataset.addonIdx);
-        if (selectedAddonIndices.includes(idx)) {
-          selectedAddonIndices = selectedAddonIndices.filter((x) => x !== idx);
-          row.classList.remove("selected");
-        } else {
-          selectedAddonIndices.push(idx);
-          row.classList.add("selected");
-        }
-      });
-
-      document.getElementById("confirmBoxWithAddonsBtn").addEventListener("click", () => {
-        if (!activeAddonProduct) return;
-        const chosen = selectedAddonIndices
-          .map((i) => activeAddonProduct.addons[i])
-          .filter(Boolean);
-        addItemToCart(activeAddonProduct, chosen);
-        closeAddonsModal();
       });
 
       function addItemToCart(prod, chosenAddons) {
@@ -2935,7 +3134,6 @@
         toast(tr("toastCartAdded"));
       }
 
-      // Payment Method Selector in Cart
       document.querySelectorAll("[data-pay]").forEach((btn) => {
         btn.addEventListener("click", () => {
           selectedPayment = btn.dataset.pay;
@@ -2955,7 +3153,6 @@
         } catch (_) {}
       });
 
-      // Account Modal Controls
       const accBackdrop = document.getElementById("accountBackdrop");
       function openAccount() {
         if (account) {
@@ -2991,7 +3188,6 @@
         toast(tr("toastAccSaved"));
       });
 
-      // Currency & Language Switchers
       document.querySelectorAll("[data-set-currency]").forEach((btn) => {
         btn.addEventListener("click", () => applyCurrency(btn.dataset.setCurrency, true));
       });
@@ -3000,13 +3196,11 @@
         btn.addEventListener("click", () => applyLang(btn.dataset.setLang));
       });
 
-      // Search Input
       document.getElementById("searchInput").addEventListener("input", (e) => {
         searchQuery = e.target.value || "";
         renderProducts();
       });
 
-      // Manual Panel Toggle & Form
       document.getElementById("toggleManualBtn").addEventListener("click", () => {
         const panel = document.getElementById("manualPanel");
         panel.style.display = panel.style.display === "none" ? "block" : "none";
@@ -3029,10 +3223,11 @@
           .filter((s) => /^https?:\/\//i.test(s));
         const images = [...pendingUploadedImages, ...extraUrls];
 
-        const addons = Array.from(document.querySelectorAll("#addonSlotsContainer .addon-slot-row"))
-          .map((row) => ({
-            name: row.querySelector(".addon-name-field").value.trim(),
-            price: Number(row.querySelector(".addon-price-field").value) || 0
+        const addons = Array.from(document.querySelectorAll("#addonSlotsContainer .addon-slot-card"))
+          .map((card) => ({
+            name: card.querySelector(".addon-name-field").value.trim(),
+            price: Number(card.querySelector(".addon-price-field").value) || 0,
+            image: card.querySelector(".addon-img-data-field").value.trim()
           }))
           .filter((a) => a.name.length > 0);
 
@@ -3068,7 +3263,6 @@
         }
       });
 
-      // Product Grid Actions (Slider, Favs, Add to Cart, + Add-ons, Edit, Delete)
       document.getElementById("productsGrid").addEventListener("click", (e) => {
         const prevBtn = e.target.closest("[data-prev-img]");
         if (prevBtn) {
@@ -3112,10 +3306,10 @@
           return;
         }
 
-        const addonsBtn = e.target.closest("[data-open-addons]");
-        if (addonsBtn) {
-          const prod = products.find((p) => p.id === addonsBtn.dataset.openAddons);
-          if (prod) openAddonsModal(prod);
+        const inspectTrigger = e.target.closest("[data-inspect-id]");
+        if (inspectTrigger && !e.target.closest("[data-prev-img]") && !e.target.closest("[data-next-img]") && !e.target.closest("[data-fav-id]")) {
+          const prod = products.find((p) => p.id === inspectTrigger.dataset.inspectId);
+          if (prod) openProductDetailModal(prod, slideIndexes[prod.id] || 0);
           return;
         }
 
@@ -3163,7 +3357,6 @@
         }
       });
 
-      // Cart Quantity
       document.getElementById("cartList").addEventListener("click", (e) => {
         const inc = e.target.closest("[data-inc]");
         const dec = e.target.closest("[data-dec]");
@@ -3218,7 +3411,6 @@
         toast(tr("toastCopied"));
       });
 
-      // Submit Order & Email Notification via FormSubmit + Supabase
       document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!cart.length) {
@@ -3301,6 +3493,132 @@
         }
         e.target.reset();
         toast(tr("toastSent"));
+      });
+
+      // Product Square Gallery & Other Products Modal
+      const productDetailBackdrop = document.getElementById("productDetailBackdrop");
+      let activeDetailProduct = null;
+      let activeDetailImgIndex = 0;
+
+      function renderDetailGalleryStage() {
+        if (!activeDetailProduct) return;
+        const imgs = getProductImages(activeDetailProduct);
+        const stage = document.getElementById("detailSquareStage");
+        const strip = document.getElementById("detailThumbsStrip");
+
+        if (!imgs.length) {
+          stage.innerHTML = `<span class="product-img-empty">${esc(tr("noImg"))}</span>`;
+          strip.innerHTML = "";
+          return;
+        }
+
+        const idx = activeDetailImgIndex % imgs.length;
+        stage.innerHTML = `
+          <img src="${esc(imgs[idx])}" alt="${esc(activeDetailProduct.name)}" />
+          ${
+            imgs.length > 1
+              ? `
+                <span class="img-count-pill">${idx + 1}/${imgs.length}</span>
+                <button type="button" class="slide-nav-btn prev-slide" id="detailPrevImgBtn">&#8249;</button>
+                <button type="button" class="slide-nav-btn next-slide" id="detailNextImgBtn">&#8250;</button>
+              `
+              : ""
+          }
+        `;
+
+        strip.innerHTML =
+          imgs.length > 1
+            ? imgs
+                .map(
+                  (src, i) => `
+                    <button type="button" class="detail-thumb-btn ${i === idx ? "active" : ""}" data-detail-thumb="${i}">
+                      <img src="${esc(src)}" alt="Photo ${i + 1}" />
+                    </button>
+                  `
+                )
+                .join("")
+            : "";
+      }
+
+      function openProductDetailModal(prod, startIdx = 0) {
+        activeDetailProduct = prod;
+        activeDetailImgIndex = startIdx;
+        document.getElementById("detailModalTitle").textContent = prod.name || "";
+        document.getElementById("detailMetaLine").textContent = [prod.theme, prod.duration].filter(Boolean).join(" • ");
+        document.getElementById("detailDescText").textContent = prod.description || "";
+        document.getElementById("detailPriceText").textContent = fmtMoney(prod.price);
+        renderDetailGalleryStage();
+
+        const others = products.filter((p) => p.id !== prod.id);
+        const othersBox = document.getElementById("detailOtherProductsBox");
+        const othersGrid = document.getElementById("detailOtherProductsGrid");
+        if (others.length) {
+          othersBox.style.display = "block";
+          othersGrid.innerHTML = others
+            .map((o) => {
+              const oImg = getProductImages(o)[0] || "";
+              return `
+                <button type="button" class="other-mini-card" data-switch-detail="${esc(o.id)}">
+                  ${oImg ? `<img src="${esc(oImg)}" alt="${esc(o.name)}" />` : `<div class="checkout-addon-placeholder">MAZAJ</div>`}
+                  <div style="padding:0.45rem;">
+                    <div style="font-weight:700; font-size:0.8rem; color:var(--ink-dark);">${esc(o.name)}</div>
+                    <div style="font-size:0.75rem; font-weight:700; color:var(--swatch-rose-deep);">${esc(fmtMoney(o.price))}</div>
+                  </div>
+                </button>
+              `;
+            })
+            .join("");
+        } else {
+          othersBox.style.display = "none";
+        }
+
+        productDetailBackdrop.classList.add("open");
+        productDetailBackdrop.setAttribute("aria-hidden", "false");
+      }
+
+      function closeProductDetailModal() {
+        productDetailBackdrop.classList.remove("open");
+        productDetailBackdrop.setAttribute("aria-hidden", "true");
+        activeDetailProduct = null;
+      }
+
+      document.getElementById("closeDetailModalBtn").addEventListener("click", closeProductDetailModal);
+      productDetailBackdrop.addEventListener("click", (e) => {
+        if (e.target === productDetailBackdrop) closeProductDetailModal();
+      });
+
+      document.getElementById("detailSquareStage").addEventListener("click", (e) => {
+        if (!activeDetailProduct) return;
+        const len = getProductImages(activeDetailProduct).length;
+        if (len <= 1) return;
+        if (e.target.closest("#detailPrevImgBtn")) {
+          activeDetailImgIndex = (activeDetailImgIndex - 1 + len) % len;
+          renderDetailGalleryStage();
+        } else if (e.target.closest("#detailNextImgBtn")) {
+          activeDetailImgIndex = (activeDetailImgIndex + 1) % len;
+          renderDetailGalleryStage();
+        }
+      });
+
+      document.getElementById("detailThumbsStrip").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-detail-thumb]");
+        if (!btn) return;
+        activeDetailImgIndex = Number(btn.dataset.detailThumb);
+        renderDetailGalleryStage();
+      });
+
+      document.getElementById("detailAddToCartBtn").addEventListener("click", () => {
+        if (!activeDetailProduct) return;
+        addItemToCart(activeDetailProduct, []);
+        closeProductDetailModal();
+        openCart();
+      });
+
+      document.getElementById("detailOtherProductsGrid").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-switch-detail]");
+        if (!card) return;
+        const nextProd = products.find((p) => p.id === card.dataset.switchDetail);
+        if (nextProd) openProductDetailModal(nextProd, 0);
       });
 
       // Boot
