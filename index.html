@@ -76,7 +76,15 @@
     }
 
     body.is-admin-mode .admin-only {
-      display: revert !important;
+      display: block !important;
+    }
+
+    body.is-admin-mode button.admin-only,
+    body.is-admin-mode a.admin-only,
+    body.is-admin-mode span.admin-only {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
     }
 
     body.is-admin-mode .admin-only-flex {
@@ -331,7 +339,7 @@
 
     .side-menu {
       width: 100%;
-      max-width: 375px;
+      max-width: 380px;
       height: 100%;
       background: var(--bg-white);
       padding: 1.25rem;
@@ -963,11 +971,11 @@
 
     .mini-action-btn {
       flex: 1;
-      padding: 0.3rem 0.45rem;
+      padding: 0.32rem 0.48rem;
       border-radius: 7px;
       background: var(--swatch-warm-cream);
       color: var(--ink-dark);
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 600;
     }
 
@@ -1008,6 +1016,7 @@
       font-size: 1rem;
       font-weight: 700;
       margin-bottom: 0.25rem;
+      color: var(--swatch-rose-deep);
     }
 
     .manual-panel p {
@@ -2086,8 +2095,9 @@
 
         <a href="#whats-mazaj" class="menu-nav-item close-on-nav">ما هو مزاج؟</a>
         <a href="#customer-service" class="menu-nav-item close-on-nav">خدمة العملاء</a>
-        <button type="button" class="menu-nav-item admin-only" id="menuJumpAdminBtn">لوحة الأدمن</button>
+        <button type="button" class="menu-nav-item admin-only" id="menuJumpAdminBtn">لوحة الأدمن الكاملة</button>
         <button type="button" class="menu-nav-item admin-only" id="menuJumpPointsBtn">تحويل نقاط (ID)</button>
+        <button type="button" class="menu-nav-item admin-only" id="menuJumpAddonsBtn">إضافات الطلبية</button>
       </nav>
 
       <div class="admin-side-box admin-only-flex" id="adminSideBox">
@@ -2177,15 +2187,15 @@
       <div class="container">
         <div class="section-top-row" id="catalogSectionHeader" style="display:none;">
           <h2 class="section-heading" id="activeCategoryTitle">المنتجات</h2>
-          <button type="button" class="link-pill admin-only" id="toggleAdminPanelBtn">+ إضافة منتج / نقاط</button>
+          <button type="button" class="link-pill admin-only" id="toggleAdminPanelBtn">+ لوحة الأدمن</button>
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
 
-        <!-- لوحة الأدمن الكاملة -->
+        <!-- لوحة الأدمن الكاملة بجميع الصلاحيات السابقة والجديدة -->
         <div class="manual-panel admin-only" id="manualProductPanel">
-          <h3 id="formPanelTitle">إدارة المنتجات في الواجهة والتصنيفات</h3>
-          <p>صلاحيات الأدمن: إضافة منتج مثبت في الواجهة، إضافة منتج في «كل المنتجات»، إضافة منتج في تصنيف محدد، اختيار صورة الشعار، وتحويل النقاط عبر ID.</p>
+          <h3 id="formPanelTitle">لوحة تحكم الأدمن الكاملة</h3>
+          <p>تشمل جميع الصلاحيات: إضافة منتج مثبت في الواجهة، إضافة منتج في «كل المنتجات»، إضافة منتج في تصنيف محدد، تعديل/حذف، اختيار صورة الشعار، تحويل النقاط عبر ID، وإدارة إضافات الطلبية.</p>
 
           <div style="background:#FFF9FB;border:1px solid var(--swatch-blush-light);border-radius:10px;padding:0.7rem 0.85rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;font-weight:700;color:var(--ink-dark);">
@@ -2195,7 +2205,7 @@
             <span style="font-size:0.75rem;color:var(--ink-muted);" id="productsVisibilityStatusText">ظاهر الآن</span>
           </div>
 
-          <!-- اختيار صورة الشعار مباشرة من لوحة الأدمن -->
+          <!-- اختيار صورة الشعار -->
           <div class="admin-sub-card" id="adminLogoSection">
             <strong style="font-size:0.9rem;color:var(--swatch-rose-deep);">اختيار صورة الشعار</strong>
             <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
@@ -2212,6 +2222,7 @@
             </div>
           </div>
 
+          <!-- إضافة / تعديل منتج -->
           <form id="productForm" class="form-grid" style="margin-top:1rem;">
             <input type="hidden" id="editProductId" />
 
@@ -2300,7 +2311,7 @@
           </div>
 
           <!-- إضافات إتمام الطلبية -->
-          <div class="addons-admin-box">
+          <div class="addons-admin-box" id="adminAddonsSection">
             <strong style="font-size:0.88rem;color:var(--swatch-rose-deep);">إضافات إتمام الطلبية (تظهر للزبون عند الطلب)</strong>
             <div class="addons-count-row">
               <label for="addonsCountSelect" style="font-size:0.8rem;font-weight:600;color:var(--ink-muted);">عدد الإضافات:</label>
@@ -2905,6 +2916,7 @@
         const statusEl = document.getElementById('productsVisibilityStatusText');
         if (statusEl) statusEl.textContent = showProductsSection ? 'ظاهر للجميع الآن' : 'مخفي عن الزوار الآن';
         renderAdminCustomersHelper();
+        renderAddonsEditorSlots();
         renderProducts();
       }
 
@@ -3566,7 +3578,7 @@
       function resetProductForm() {
         document.getElementById('productForm').reset();
         document.getElementById('editProductId').value = '';
-        document.getElementById('formPanelTitle').textContent = 'إدارة المنتجات في الواجهة والتصنيفات';
+        document.getElementById('formPanelTitle').textContent = 'لوحة تحكم الأدمن الكاملة';
         document.getElementById('saveProductBtn').textContent = 'إضافة وحفظ المنتج';
         document.getElementById('cancelEditBtn').style.display = 'none';
         document.getElementById('prodIsPinned').checked = false;
@@ -3576,7 +3588,9 @@
       }
 
       function renderAddonsEditorSlots() {
-        const count = Number(document.getElementById('addonsCountSelect').value) || 0;
+        const selectEl = document.getElementById('addonsCountSelect');
+        if (!selectEl) return;
+        const count = Number(selectEl.value) || 0;
         const container = document.getElementById('addonsSlotsEditor');
         let html = '';
         for (let i = 0; i < count; i++) {
@@ -3716,6 +3730,12 @@
         document.getElementById('adminPointsSection').scrollIntoView({ behavior: 'smooth' });
       });
 
+      document.getElementById('menuJumpAddonsBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        document.getElementById('menuBackdrop').classList.remove('open');
+        document.getElementById('adminAddonsSection').scrollIntoView({ behavior: 'smooth' });
+      });
+
       document.querySelectorAll('[data-set-lang]').forEach(btn => {
         btn.addEventListener('click', () => {
           currentLang = btn.dataset.setLang;
@@ -3730,7 +3750,6 @@
         });
       });
 
-      /* اختيار الشعار من القائمة الجانبية ومن لوحة الأدمن */
       document.getElementById('logoFileInput').addEventListener('change', e => {
         if (!isAdminUser()) return;
         const file = e.target.files && e.target.files[0];
@@ -3970,7 +3989,6 @@
         }
       });
 
-      /* تحويل النقاط عبر ID */
       document.getElementById('registeredCustomersSummary').addEventListener('click', e => {
         const pickBtn = e.target.closest('[data-pick-customer-id]');
         if (!pickBtn) return;
@@ -4491,12 +4509,11 @@
       applyLanguage();
       applyCurrency();
       applyLogo();
+      document.getElementById('addonsCountSelect').value = String(Math.min(4, checkoutAddons.length || 0));
       syncAdminMode();
       renderAccountModal();
       updateBagBadges();
       renderProducts();
-      document.getElementById('addonsCountSelect').value = String(Math.min(4, checkoutAddons.length || 0));
-      renderAddonsEditorSlots();
     })();
   </script>
 </body>
