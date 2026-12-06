@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head> 
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Your MAZAJ | يور مزاج — Limited editions sips &amp; treats</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1315,47 +1316,229 @@
 
     .cart-panel {
       width: 100%;
-      max-width: 430px;
+      max-width: 455px;
       height: 100%;
       background: var(--bg-white);
-      padding: 1.2rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.8rem;
       overflow-y: auto;
     }
 
-    .cart-list {
-      max-height: 210px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .cart-row {
-      border: 1px solid var(--line-subtle);
-      border-radius: 10px;
-      padding: 0.65rem;
+    .cart-header-summary {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      background: var(--swatch-warm-cream);
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
     }
 
-    .qty-group {
+    .clear-cart-link {
+      color: var(--swatch-rose-deep);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .clear-cart-link:hover {
+      text-decoration: underline;
+    }
+
+    /* SHEIN-Style Bag Item Cards */
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .shein-bag-card {
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+      padding: 0.72rem;
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .shein-bag-card:hover {
+      border-color: var(--swatch-rose-vivid);
+      box-shadow: 0 4px 12px rgba(240, 90, 148, 0.08);
+    }
+
+    .shein-bag-main {
+      display: flex;
+      gap: 0.72rem;
+      align-items: flex-start;
+    }
+
+    .shein-bag-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--swatch-warm-cream);
+      border: 1px solid var(--line-subtle);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--swatch-rose-deep);
+      overflow: hidden;
+    }
+
+    .shein-bag-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shein-bag-details {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+
+    .shein-bag-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink-dark);
+      line-height: 1.35;
+    }
+
+    .shein-bag-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--swatch-warm-cream);
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.14rem 0.52rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .shein-bag-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-top: 0.22rem;
+      flex-wrap: wrap;
+    }
+
+    .shein-unit-price {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--swatch-rose-deep);
+    }
+
+    .shein-subtotal-price {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .shein-bag-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding-top: 0.52rem;
+      border-top: 1px dashed var(--line-subtle);
+      flex-wrap: wrap;
+    }
+
+    .shein-icon-actions {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
-    .qty-step {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
+    .shein-action-pill {
+      height: 30px;
+      padding: 0 0.56rem;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--line-subtle);
+      background: var(--bg-white);
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: all 0.18s ease;
+    }
+
+    .shein-action-pill:hover {
+      border-color: var(--swatch-rose-vivid);
+      background: var(--swatch-blush-light);
+      color: var(--swatch-rose-deep);
+    }
+
+    .shein-action-pill.danger:hover {
+      border-color: #DC2626;
+      background: #FEF2F2;
+      color: #DC2626;
+    }
+
+    .shein-qty-capsule {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-pill);
       background: var(--swatch-warm-cream);
+      overflow: hidden;
+      height: 30px;
+    }
+
+    .shein-qty-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink-dark);
+    }
+
+    .shein-qty-btn:hover {
+      background: var(--swatch-blush-light);
+      color: var(--swatch-rose-deep);
+    }
+
+    .shein-qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .shein-double-btn {
+      height: 30px;
+      padding: 0 0.58rem;
+      border-radius: var(--radius-pill);
+      background: var(--swatch-blush-light);
+      color: var(--swatch-rose-deep);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid rgba(240, 90, 148, 0.35);
+    }
+
+    .shein-double-btn:hover {
+      background: var(--swatch-rose-vivid);
+      color: #FFFFFF;
     }
 
     .checkout-form-box {
@@ -1867,12 +2050,17 @@
     </aside>
   </div>
 
-  <!-- Cart & Checkout Drawer -->
+  <!-- SHEIN-Style Cart & Checkout Drawer -->
   <div class="overlay-backdrop drawer-mode" id="cartBackdrop" aria-hidden="true">
     <aside class="cart-panel" aria-label="Cart">
       <div class="side-menu-head">
         <strong data-i18n="navCart">السلة وإتمام الطلب</strong>
         <button type="button" class="close-square-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+      </div>
+
+      <div class="cart-header-summary" id="cartHeaderSummary" style="display:none;">
+        <span id="cartItemsSummaryText"></span>
+        <button type="button" class="clear-cart-link" id="clearCartBtn" data-i18n="clearCartBtn">تفريغ السلة</button>
       </div>
 
       <div class="cart-list" id="cartList"></div>
@@ -1993,14 +2181,15 @@
       };
       const DEFAULT_PRODUCTS = [];
 
-      const KEY_PRODUCTS = "mazaj_ref_products_v3";
-      const KEY_CART = "mazaj_ref_cart_v3";
-      const KEY_FAVS = "mazaj_ref_favs_v3";
-      const KEY_LANG = "mazaj_ref_lang_v3";
-      const KEY_CURRENCY = "mazaj_ref_currency_v3";
-      const KEY_ACCOUNT = "mazaj_ref_account_v3";
-      const KEY_CUSTOM_LOGO = "mazaj_custom_logo_v3";
-      const KEY_STORE_CFG = "mazaj_store_cfg_v3";
+      const ROLE_SCOPE = isAdminMode ? "admin" : "customer";
+      const KEY_PRODUCTS = "mazaj_ref_products_v4";
+      const KEY_CART = `mazaj_ref_cart_${ROLE_SCOPE}_v4`;
+      const KEY_FAVS = `mazaj_ref_favs_${ROLE_SCOPE}_v4`;
+      const KEY_LANG = "mazaj_ref_lang_v4";
+      const KEY_CURRENCY = "mazaj_ref_currency_v4";
+      const KEY_ACCOUNT = "mazaj_ref_account_v4";
+      const KEY_CUSTOM_LOGO = "mazaj_custom_logo_v4";
+      const KEY_STORE_CFG = "mazaj_store_cfg_v4";
       const CURRENCIES = ["$", "€", "DZD"];
 
       const dict = {
@@ -2048,6 +2237,14 @@
           allFilter: "الكل",
           editBtn: "تعديل",
           deleteBtn: "حذف",
+          moveToFavLabel: "للمفضلة",
+          doubleOrderLabel: "×2 تكرار",
+          clearCartBtn: "تفريغ السلة",
+          subtotalLabel: "المجموع",
+          addonBadge: "إضافة",
+          toastMovedToFav: "تم نقل المنتج إلى المفضلة",
+          toastRemovedFromCart: "تم حذف المنتج من السلة",
+          toastDoubledOrder: "تمت مضاعفة الطلبية (×2)",
           mazajLead: "«مزاج» مش بس كلمة عابرة؛ اخترت اسم مزاج لأن وقت القهوة لحظة مميزة تعدّل اليوم وننتظرها يومياً، كأنها فاصل بين تعب اليوم ولحظة دافئة تنسيك كل شيء.",
           mazajP1Title: "مزاجك أنتِ اللي تخلقه وتختاره",
           mazajP1Desc: "كل بوكس مختار بعناية ليعكس اللحظة التي تصنعينها لنفسك ويمنحك إحساساً خاصاً.",
@@ -2141,6 +2338,14 @@
           allFilter: "Tout",
           editBtn: "Modifier",
           deleteBtn: "Supprimer",
+          moveToFavLabel: "Favoris",
+          doubleOrderLabel: "×2 Doubler",
+          clearCartBtn: "Vider le panier",
+          subtotalLabel: "Sous-total",
+          addonBadge: "Supplément",
+          toastMovedToFav: "Déplacé vers les favoris",
+          toastRemovedFromCart: "Article supprimé du panier",
+          toastDoubledOrder: "Commande doublée (×2)",
           mazajLead: "« Mazaj » n'est pas qu'un simple mot : le moment café est cette pause qui rééquilibre la journée, une parenthèse chaleureuse entre la fatigue et un instant qui fait tout oublier.",
           mazajP1Title: "Votre mood, vous le créez et le choisissez",
           mazajP1Desc: "Chaque coffret est choisi avec soin pour accompagner l'instant que vous créez pour vous.",
@@ -2150,7 +2355,7 @@
           mazajP3Desc: "Une douceur vient compléter l'instant et équilibrer la dégustation.",
           mazajEnd: "L'idée va au-delà de vendre un produit : nous voulons transmettre un mood et une émotion à chaque fois.",
           faq1Q: "Comment fonctionne Limited editions sips & treats chez Your Mazaj ?",
-          faq1A: "Chaque coffret est proposé avec un thème précis pendant une durée ou quantité limitée.",
+          faq1A: "Chaque coffret est proposé avec a thème précis pendant une durée ou quantité limitée.",
           faq2Q: "Comment commander depuis le panier ?",
           faq2A: "Ajoutez vos coffrets au panier, choisissez vos suppléments puis validez votre commande.",
           faq3Q: "Puis-je ajouter une note ou un cadeau ?",
@@ -2234,6 +2439,14 @@
           allFilter: "All",
           editBtn: "Edit",
           deleteBtn: "Delete",
+          moveToFavLabel: "Wishlist",
+          doubleOrderLabel: "×2 Double",
+          clearCartBtn: "Clear Bag",
+          subtotalLabel: "Subtotal",
+          addonBadge: "Add-on",
+          toastMovedToFav: "Moved to Wishlist",
+          toastRemovedFromCart: "Removed from Bag",
+          toastDoubledOrder: "Order doubled (×2)",
           mazajLead: "“Mazaj” is more than a passing word—coffee time is that daily pause that resets the day, a warm break between daily fatigue and a moment that makes everything fade.",
           mazajP1Title: "Your Mood, Created & Chosen by You",
           mazajP1Desc: "Every box is curated to match the moment you create for yourself.",
@@ -2394,6 +2607,7 @@
             setupBrandLogo();
             syncAdminInputs();
             renderProducts();
+            renderCart();
             renderFavoritesDrawer();
             if (showNoticeOnUpdate) {
               toast("تم تحديث منتجات المتجر مباشرة");
@@ -2769,11 +2983,35 @@
           .join("");
       }
 
+      function resolveCartItemDisplay(item) {
+        const prod = products.find((p) => p.id === item.id);
+        let thumb = item.image || "";
+        let themeLabel = item.theme || "";
+
+        if (prod) {
+          const imgs = getProductImages(prod);
+          if (imgs.length) thumb = imgs[0];
+          if (prod.theme) themeLabel = prod.theme;
+        } else if (String(item.cartKey || "").startsWith("addon__")) {
+          themeLabel = tr("addonBadge");
+          for (const p of products) {
+            const foundAd = (p.addons || []).find((a) => `addon__${a.name}` === item.cartKey);
+            if (foundAd && foundAd.image) {
+              thumb = foundAd.image;
+              break;
+            }
+          }
+        }
+        return { prod, thumb, themeLabel };
+      }
+
       function renderCart() {
         const countEl = document.getElementById("headerCartCount");
         const totalHeaderEl = document.getElementById("headerTotalVal");
         const totalDrawerEl = document.getElementById("cartDrawerTotal");
         const listEl = document.getElementById("cartList");
+        const summaryBar = document.getElementById("cartHeaderSummary");
+        const summaryText = document.getElementById("cartItemsSummaryText");
 
         const qtySum = cart.reduce((acc, i) => acc + i.qty, 0);
         const totalSum = cart.reduce((acc, i) => acc + (Number(i.price) || 0) * i.qty, 0);
@@ -2783,27 +3021,84 @@
         totalDrawerEl.textContent = fmtMoney(totalSum);
 
         if (!cart.length) {
-          listEl.innerHTML = `<p style="text-align: center; color: var(--ink-muted); font-size: 0.86rem; padding: 1.2rem 0;">${esc(tr("cartEmpty"))}</p>`;
+          if (summaryBar) summaryBar.style.display = "none";
+          listEl.innerHTML = `<p style="text-align: center; color: var(--ink-muted); font-size: 0.86rem; padding: 1.5rem 0;">${esc(tr("cartEmpty"))}</p>`;
           renderCheckoutAddons();
           return;
         }
 
+        if (summaryBar && summaryText) {
+          summaryBar.style.display = "flex";
+          summaryText.textContent =
+            lang === "ar"
+              ? `المنتجات في السلة (${qtySum})`
+              : lang === "fr"
+              ? `Articles dans le panier (${qtySum})`
+              : `Items in Bag (${qtySum})`;
+        }
+
         listEl.innerHTML = cart
-          .map(
-            (i) => `
-              <div class="cart-row">
-                <div>
-                  <div style="font-weight: 700; font-size: 0.86rem;">${esc(i.name)}</div>
-                  <div style="font-size: 0.78rem; color: var(--ink-muted);">${esc(fmtMoney(i.price))}</div>
+          .map((i) => {
+            const { prod, thumb, themeLabel } = resolveCartItemDisplay(i);
+            const isAddon = String(i.cartKey || "").startsWith("addon__");
+            const canMoveToFav = Boolean(prod) && !isAddon;
+            const itemSubtotal = (Number(i.price) || 0) * i.qty;
+
+            const thumbHtml = thumb
+              ? `<img src="${esc(thumb)}" alt="${esc(i.name)}" />`
+              : `<span>MAZAJ</span>`;
+
+            return `
+              <div class="shein-bag-card">
+                <div class="shein-bag-main">
+                  <div class="shein-bag-thumb">${thumbHtml}</div>
+                  <div class="shein-bag-details">
+                    <div class="shein-bag-title">${esc(i.name)}</div>
+                    ${themeLabel ? `<span class="shein-bag-tag">${esc(themeLabel)}</span>` : ""}
+                    <div class="shein-bag-price-row">
+                      <span class="shein-unit-price">${esc(fmtMoney(i.price))}</span>
+                      <span class="shein-subtotal-price">${esc(tr("subtotalLabel"))}: ${esc(fmtMoney(itemSubtotal))}</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="qty-group">
-                  <button type="button" class="qty-step" data-dec="${esc(i.cartKey)}">−</button>
-                  <span style="min-width: 18px; text-align: center; font-weight: 700; font-size: 0.85rem;">${i.qty}</span>
-                  <button type="button" class="qty-step" data-inc="${esc(i.cartKey)}">+</button>
+
+                <div class="shein-bag-toolbar">
+                  <div class="shein-icon-actions">
+                    <button type="button" class="shein-action-pill danger" data-remove-cart="${esc(i.cartKey)}" title="${esc(tr("deleteBtn"))}">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                      </svg>
+                      <span>${esc(tr("deleteBtn"))}</span>
+                    </button>
+
+                    ${
+                      canMoveToFav
+                        ? `<button type="button" class="shein-action-pill" data-move-fav="${esc(i.cartKey)}" title="${esc(tr("moveToFavLabel"))}">
+                            <span>♡</span>
+                            <span>${esc(tr("moveToFavLabel"))}</span>
+                          </button>`
+                        : ""
+                    }
+                  </div>
+
+                  <div style="display:inline-flex; align-items:center; gap:0.35rem;">
+                    <button type="button" class="shein-double-btn" data-double-cart="${esc(i.cartKey)}" title="${esc(tr("doubleOrderLabel"))}">
+                      ${esc(tr("doubleOrderLabel"))}
+                    </button>
+
+                    <div class="shein-qty-capsule">
+                      <button type="button" class="shein-qty-btn" data-dec="${esc(i.cartKey)}">−</button>
+                      <span class="shein-qty-val">${i.qty}</span>
+                      <button type="button" class="shein-qty-btn" data-inc="${esc(i.cartKey)}">+</button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            `
-          )
+            `;
+          })
           .join("");
 
         renderCheckoutAddons();
@@ -2876,6 +3171,8 @@
             id: addonKey,
             name: `إضافة: ${ad.name}`,
             price: Number(ad.price) || 0,
+            image: ad.image || "",
+            theme: tr("addonBadge"),
             qty: 1
           });
         }
@@ -3099,7 +3396,7 @@
 
       const cartBackdrop = document.getElementById("cartBackdrop");
       function openCart() {
-        renderCheckoutAddons();
+        renderCart();
         cartBackdrop.classList.add("open");
         cartBackdrop.setAttribute("aria-hidden", "false");
       }
@@ -3117,6 +3414,13 @@
         if (e.target === cartBackdrop) closeCart();
       });
 
+      document.getElementById("clearCartBtn").addEventListener("click", () => {
+        cart = [];
+        persistLocalCache();
+        renderCart();
+        toast(tr("toastRemovedFromCart"));
+      });
+
       function addItemToCart(prod, chosenAddons) {
         const addonsSum = chosenAddons.reduce((s, a) => s + (Number(a.price) || 0), 0);
         const unitPrice = (Number(prod.price) || 0) + addonsSum;
@@ -3125,10 +3429,24 @@
           ? `${prod.name} (+ ${addonNames.join("، ")})`
           : prod.name;
         const cartKey = `${prod.id}__${addonNames.sort().join("|")}`;
+        const firstImage = getProductImages(prod)[0] || "";
 
         const existing = cart.find((c) => c.cartKey === cartKey);
-        if (existing) existing.qty += 1;
-        else cart.push({ cartKey, id: prod.id, name: displayName, price: unitPrice, qty: 1 });
+        if (existing) {
+          existing.qty += 1;
+          existing.image = firstImage || existing.image || "";
+          existing.theme = prod.theme || existing.theme || "";
+        } else {
+          cart.push({
+            cartKey,
+            id: prod.id,
+            name: displayName,
+            price: unitPrice,
+            image: firstImage,
+            theme: prod.theme || "",
+            qty: 1
+          });
+        }
         persistLocalCache();
         renderCart();
         toast(tr("toastCartAdded"));
@@ -3241,6 +3559,7 @@
           );
           persistAll();
           renderProducts();
+          renderCart();
           renderFavoritesDrawer();
           resetForm();
           toast(tr("toastUpdated"));
@@ -3357,7 +3676,48 @@
         }
       });
 
+      /* SHEIN-style Panier Actions: Delete, Move to Wishlist, Double (×2), and Qty +/- */
       document.getElementById("cartList").addEventListener("click", (e) => {
+        const removeBtn = e.target.closest("[data-remove-cart]");
+        if (removeBtn) {
+          const key = removeBtn.dataset.removeCart;
+          cart = cart.filter((c) => c.cartKey !== key);
+          persistLocalCache();
+          renderCart();
+          toast(tr("toastRemovedFromCart"));
+          return;
+        }
+
+        const moveFavBtn = e.target.closest("[data-move-fav]");
+        if (moveFavBtn) {
+          const key = moveFavBtn.dataset.moveFav;
+          const idx = cart.findIndex((c) => c.cartKey === key);
+          if (idx === -1) return;
+          const item = cart[idx];
+          if (item.id && !favs.includes(item.id)) {
+            favs.push(item.id);
+          }
+          cart.splice(idx, 1);
+          persistLocalCache();
+          renderProducts();
+          renderFavoritesDrawer();
+          renderCart();
+          toast(tr("toastMovedToFav"));
+          return;
+        }
+
+        const doubleBtn = e.target.closest("[data-double-cart]");
+        if (doubleBtn) {
+          const key = doubleBtn.dataset.doubleCart;
+          const idx = cart.findIndex((c) => c.cartKey === key);
+          if (idx === -1) return;
+          cart[idx].qty = cart[idx].qty === 1 ? 2 : cart[idx].qty * 2;
+          persistLocalCache();
+          renderCart();
+          toast(tr("toastDoubledOrder"));
+          return;
+        }
+
         const inc = e.target.closest("[data-inc]");
         const dec = e.target.closest("[data-dec]");
         const key = inc ? inc.dataset.inc : dec ? dec.dataset.dec : null;
