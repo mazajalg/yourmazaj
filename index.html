@@ -408,7 +408,6 @@
       color: var(--swatch-rose-deep);
     }
 
-    /* Dropdown Categories inside Side Menu */
     .dropdown-group {
       display: flex;
       flex-direction: column;
@@ -495,7 +494,6 @@
       background: var(--swatch-blush-light);
     }
 
-    /* Category Filter Bar on Page */
     .category-chips-bar {
       display: flex;
       gap: 0.45rem;
@@ -521,6 +519,17 @@
       border-color: var(--swatch-rose-vivid);
       background: var(--swatch-blush-light);
       color: var(--swatch-rose-deep);
+    }
+
+    .custom-print-note-banner {
+      background: #FFF7FA;
+      border: 1px solid rgba(240, 90, 148, 0.35);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+      color: var(--ink-dark);
+      line-height: 1.65;
     }
 
     .admin-side-box {
@@ -1085,10 +1094,8 @@
       justify-content: center;
     }
 
-    /* Admin Points Box inside Panel */
     .admin-points-box {
       border-top: 1px solid var(--line-subtle);
-      padding-top: 0.9rem;
       margin-top: 0.45rem;
       display: flex;
       flex-direction: column;
@@ -1099,7 +1106,6 @@
       padding: 0.85rem;
     }
 
-    /* Admin Add-ons Manager inside Panel */
     .addons-admin-box {
       border-top: 1px solid var(--line-subtle);
       padding-top: 0.9rem;
@@ -1149,7 +1155,6 @@
       flex-shrink: 0;
     }
 
-    /* Checkout Add-ons Section */
     .checkout-addons-section {
       border: 1px solid var(--swatch-blush-light);
       background: #FFF9FB;
@@ -1209,7 +1214,6 @@
       color: var(--swatch-rose-deep);
     }
 
-    /* Product Detail & Square Photo Inspector Modal */
     .product-detail-card {
       width: 100%;
       max-width: 480px;
@@ -1301,7 +1305,6 @@
       background: var(--swatch-warm-cream);
     }
 
-    /* What's Mazaj Section */
     .mazaj-box {
       background: var(--swatch-blush-light);
       border-radius: var(--radius-card);
@@ -1355,7 +1358,6 @@
       color: var(--ink-dark);
     }
 
-    /* Customer Service Section */
     .support-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -1403,7 +1405,6 @@
       gap: 0.75rem;
     }
 
-    /* Footer */
     .store-footer {
       background: var(--swatch-warm-cream);
       border-top: 1px solid var(--line-subtle);
@@ -1448,7 +1449,6 @@
       color: var(--ink-muted);
     }
 
-    /* Drawers & Modals */
     .overlay-backdrop {
       position: fixed;
       inset: 0;
@@ -1507,7 +1507,6 @@
       text-decoration: underline;
     }
 
-    /* Bag Item Cards */
     .cart-list {
       display: flex;
       flex-direction: column;
@@ -2023,7 +2022,6 @@
           <div class="dropdown-panel open" id="productsDropdownPanel">
             <button type="button" class="cat-main-link active" data-cat-filter="all">
               <span>كل المنتجات</span>
-              <span>✦</span>
             </button>
 
             <div class="cat-boxes-block">
@@ -2041,17 +2039,14 @@
 
             <button type="button" class="cat-main-link" data-cat-filter="paper-cups">
               <span>أكواب ورقية</span>
-              <span>☕</span>
             </button>
 
             <button type="button" class="cat-main-link" data-cat-filter="candy">
               <span class="ltr-phrase">Candy</span>
-              <span>🍬</span>
             </button>
 
             <button type="button" class="cat-main-link" data-cat-filter="custom-print">
-              <span>طباعة مخصصة (Pre-Order)</span>
-              <span>🖨️</span>
+              <span>طباعة مخصصة</span>
             </button>
           </div>
         </div>
@@ -2065,7 +2060,7 @@
       <!-- Admin Side Box -->
       <div class="admin-side-box admin-only-flex" id="adminSideBox">
         <span class="admin-side-title">إعدادات الأدمن والشعار</span>
-        <span class="admin-side-hint">تغيير شعار المتجر، إضافة منتجات، وإرسال النقاط عبر ID الحساب.</span>
+        <span class="admin-side-hint">تغيير شعار المتجر، إضافة منتجات يدوياً، وإرسال النقاط عبر ID الحساب.</span>
 
         <div class="logo-input-row">
           <input
@@ -2143,7 +2138,12 @@
           <button type="button" class="cat-chip-btn" data-cat-filter="boxes-hot-chocolate">بوكسات · Hot Chocolate</button>
           <button type="button" class="cat-chip-btn" data-cat-filter="paper-cups">أكواب ورقية</button>
           <button type="button" class="cat-chip-btn" data-cat-filter="candy">Candy</button>
-          <button type="button" class="cat-chip-btn" data-cat-filter="custom-print">طباعة مخصصة (Pre-Order)</button>
+          <button type="button" class="cat-chip-btn" data-cat-filter="custom-print">طباعة مخصصة</button>
+        </div>
+
+        <!-- Custom Print Note Banner -->
+        <div class="custom-print-note-banner" id="customPrintNoteBanner">
+          <strong>ملاحظة قسم الطباعة المخصصة:</strong> إذا لم يكن لدى الزبون تصميم جاهز، يمكنني تصميمه له ويمكنه التواصل معي عبر صفحتي لمزيد من التفاصيل قبل أو أثناء طلب <span class="ltr-phrase">Pre-Order</span>.
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
@@ -2151,7 +2151,7 @@
         <!-- Admin Panel: Add Product + Send Points by ID + Add-ons -->
         <div class="manual-panel admin-only" id="manualProductPanel">
           <h3 id="formPanelTitle">إضافة منتج جديد وتصنيفه</h3>
-          <p>أضيفي منتجاً لأي تصنيف أو فرع ليظهر في تصنيفه الخاص وفي «كل المنتجات»، أو أرسلي نقاطاً لزبون عبر <span class="ltr-phrase">ID</span> الحساب.</p>
+          <p>أضيفي كل منتج يدوياً في التصنيف المناسب ليظهر في تصنيفه الخاص وفي «كل المنتجات»، أو أرسلي نقاطاً لزبون عبر <span class="ltr-phrase">ID</span> الحساب.</p>
 
           <form id="productForm" class="form-grid">
             <input type="hidden" id="editProductId" />
@@ -2184,7 +2184,7 @@
 
             <div class="field full-row">
               <label for="prodDesc">وصف المنتج</label>
-              <textarea id="prodDesc" placeholder="اكتبي تفاصيل المنتج أو شروط الطباعة المخصصة والـ Pre-Order..."></textarea>
+              <textarea id="prodDesc" placeholder="اكتبي تفاصيل المنتج أو ملاحظات الطباعة المخصصة..."></textarea>
             </div>
 
             <div class="field full-row">
@@ -2206,7 +2206,7 @@
           <div class="admin-points-box" id="adminPointsSection">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
               <strong style="font-size:0.92rem;color:var(--swatch-rose-deep);">نقاط — إرسال نقاط لحساب زبون عبر ID</strong>
-              <span style="font-size:0.75rem;color:var(--ink-muted);">تُمنح بعد إتمام الزبون لطلبيته</span>
+              <span style="font-size:0.75rem;color:var(--ink-muted);">تُمنح عند إتمام الزبون لطلبيته</span>
             </div>
 
             <div class="form-grid" style="grid-template-columns:1fr 1fr auto;align-items:end;">
@@ -2261,11 +2261,11 @@
             </div>
             <div class="mazaj-pillar">
               <h3>أكواب وكاندي</h3>
-              <p>أكواب ورقية أنيقة وحلويات كاندي تضيف لمسة حلوة لكل جلسة.</p>
+              <p>أكواب ورقية وحلويات <span class="ltr-phrase">Candy</span> تضيف لمسة حلوة لكل جلسة.</p>
             </div>
             <div class="mazaj-pillar">
               <h3>طباعة مخصصة (<span class="ltr-phrase">Pre-Order</span>)</h3>
-              <p>اطلبي تصميماً خاصاً بكِ مع إرفاق الصور والملاحظات ليصلكِ على الطلب.</p>
+              <p>إذا لم يكن لدى الزبون تصميم يمكنني تصميمه له ويتواصل معي عبر صفحتي لمزيد من التفاصيل.</p>
             </div>
           </div>
           <div class="mazaj-end-line">
@@ -2288,8 +2288,8 @@
               <p>النقاط تُمنح عند إتمام الطلبية فقط ويرسلها الأدمن إلى رقم <span class="ltr-phrase">ID</span> الخاص بحسابك بعد تأكيد الطلب.</p>
             </details>
             <details class="faq-box">
-              <summary>كيف أطلب منتجاً في قسم الطباعة المخصصة؟</summary>
-              <p>اختاري أي منتج ضمن «طباعة مخصصة» واضغطي على زر <span class="ltr-phrase">Pre-Order</span> لإدخال تفاصيل التصميم ورفع صور المرجع.</p>
+              <summary>ماذا لو لم يكن لدي تصميم في قسم الطباعة المخصصة؟</summary>
+              <p>إذا لم يكن لديكِ تصميم يمكنني تصميمه لكِ، ويمكنكِ التواصل معي عبر صفحتي لمزيد من التفاصيل وطلب <span class="ltr-phrase">Pre-Order</span>.</p>
             </details>
             <details class="faq-box">
               <summary>أين تصل الطلبيات؟</summary>
@@ -2563,6 +2563,10 @@
           المنتج المختار
         </div>
 
+        <p style="font-size:0.78rem;color:var(--swatch-rose-deep);background:#FFF7FA;padding:0.55rem 0.7rem;border-radius:8px;border:1px solid rgba(240,90,148,0.25);">
+          إذا لم يكن لديكِ تصميم جاهز، يمكنني تصميمه لكِ ويمكنكِ التواصل معي عبر صفحتي لمزيد من التفاصيل.
+        </p>
+
         <div class="field">
           <label for="poCustomerName">الاسم الكامل *</label>
           <input type="text" id="poCustomerName" placeholder="الاسم الكامل" required />
@@ -2641,7 +2645,7 @@
     (function () {
       const STORE_EMAIL = 'yourmazaj.alg@gmail.com';
       const STORAGE_KEYS = {
-        products: 'mazaj_products_v2',
+        products: 'mazaj_products_manual_v3',
         bag: 'mazaj_bag_v1',
         favs: 'mazaj_favs_v1',
         users: 'mazaj_users_v2',
@@ -2660,7 +2664,7 @@
         'boxes-hot-chocolate': 'بوكسات · Hot Chocolate',
         'paper-cups': 'أكواب ورقية',
         'candy': 'Candy',
-        'custom-print': 'طباعة مخصصة (Pre-Order)'
+        'custom-print': 'طباعة مخصصة'
       };
 
       const CURRENCY_RATES = {
@@ -2668,54 +2672,6 @@
         EUR: { rate: 0.0068, symbol: '€', decimals: 2 },
         USD: { rate: 0.0074, symbol: '$', decimals: 2 }
       };
-
-      const DEFAULT_PRODUCTS = [
-        {
-          id: 'p-hc-box-1',
-          name: 'بوكس هوت شوكلت مزاج',
-          category: 'boxes-hot-chocolate',
-          priceDzd: 3200,
-          stock: 'متوفر',
-          desc: 'بوكس هوت شوكلت متكامل لأجواء دافئة ومريحة.',
-          images: []
-        },
-        {
-          id: 'p-cf-box-1',
-          name: 'بوكس قهوة مزاج',
-          category: 'boxes-coffee',
-          priceDzd: 2900,
-          stock: 'متوفر',
-          desc: 'بوكس قهوة مختارة بعناية لعشاق القهوة اليومية.',
-          images: []
-        },
-        {
-          id: 'p-cups-1',
-          name: 'أكواب ورقية مزاج',
-          category: 'paper-cups',
-          priceDzd: 950,
-          stock: 'متوفر',
-          desc: 'أكواب ورقية بتصميم أنيق ومناسب للمشروبات الساخنة.',
-          images: []
-        },
-        {
-          id: 'p-candy-1',
-          name: 'تشكيلة Candy مزاج',
-          category: 'candy',
-          priceDzd: 1400,
-          stock: 'متوفر',
-          desc: 'حلويات كاندي متنوعة بنكهات خفيفة ومبهجة.',
-          images: []
-        },
-        {
-          id: 'p-print-1',
-          name: 'طباعة مخصصة حسب الطلب',
-          category: 'custom-print',
-          priceDzd: 1800,
-          stock: 'Pre-Order',
-          desc: 'اطلبي طباعة مخصصة مع كتابة النص ورفع صور التصميم المطلوب.',
-          images: []
-        }
-      ];
 
       function safeParse(key, fallback) {
         try {
@@ -2732,11 +2688,8 @@
         } catch (e) {}
       }
 
-      let products = safeParse(STORAGE_KEYS.products, null);
-      if (!Array.isArray(products) || !products.length) {
-        products = DEFAULT_PRODUCTS.slice();
-        saveJSON(STORAGE_KEYS.products, products);
-      }
+      let products = safeParse(STORAGE_KEYS.products, []);
+      if (!Array.isArray(products)) products = [];
 
       let bag = safeParse(STORAGE_KEYS.bag, []);
       if (!Array.isArray(bag)) bag = [];
@@ -2927,7 +2880,7 @@
           grid.innerHTML = `
             <div class="empty-catalog-box">
               <h3>لا توجد منتجات في هذا التصنيف حالياً</h3>
-              <p>يمكنكِ اختيار تصنيف آخر أو إضافة منتجات جديدة من لوحة الأدمن.</p>
+              <p>يمكنكِ إضافة المنتجات يدوياً من لوحة الأدمن لتظهر هنا وفي كل المنتجات.</p>
             </div>
           `;
           return;
@@ -3229,13 +3182,13 @@
         if (selectedPaymentMethod === 'baridimob') {
           card.innerHTML = `
             <strong>الدفع عبر بريدي موب (BaridiMob)</strong>
-            <span>سيتم إرسال تفاصيل الحساب البنكي/RIP مع ملخص الطلبية إلى <span class="ltr-phrase">${STORE_EMAIL}</span>.</span>
+            <span>سيتم إرسال تفاصيل الطلبية إلى <span class="ltr-phrase">${STORE_EMAIL}</span>.</span>
           `;
           card.classList.add('visible');
         } else if (selectedPaymentMethod === 'ccp') {
           card.innerHTML = `
             <strong>الدفع عبر CCP</strong>
-            <span>يمكنكِ تأكيد الطلبية وإرفاق أو ذكر رقم حوالة CCP في المراسلة.</span>
+            <span>سيتم إرسال تفاصيل الطلبية إلى <span class="ltr-phrase">${STORE_EMAIL}</span>.</span>
           `;
           card.classList.add('visible');
         }
@@ -3379,7 +3332,7 @@
 
         const ptsContainer = document.getElementById('accountPointsHistoryList');
         if (!user.pointsHistory.length) {
-          ptsContainer.innerHTML = `<p style="font-size:0.82rem;color:var(--ink-muted);">تُضاف النقاط هنا عند إتمام الطلبية وإرسالها من الأدمن عبر ID الحساب (${escapeHtml(user.customerId)}).</p>`;
+          ptsContainer.innerHTML = `<p style="font-size:0.82rem;color:var(--ink-muted);">تُضاف النقاط هنا عند إتمام الطلبية ويرسلها الأدمن عبر رقم ID الخاص بك (${escapeHtml(user.customerId)}).</p>`;
         } else {
           ptsContainer.innerHTML = user.pointsHistory.map(h => `
             <div class="shein-bag-card">
@@ -3524,7 +3477,6 @@
           setActiveCategory('all', false);
         });
 
-        // Side Menu
         const menuBackdrop = document.getElementById('menuBackdrop');
         document.getElementById('openMenuBtn').addEventListener('click', () => {
           renderAccountModal();
@@ -3551,7 +3503,6 @@
           if (e.target.id === 'accountBackdrop') e.target.classList.remove('open');
         });
 
-        // Products Dropdown in Menu
         const ddBtn = document.getElementById('productsDropdownBtn');
         const ddPanel = document.getElementById('productsDropdownPanel');
         const ddArrow = document.getElementById('productsDropdownArrow');
@@ -3562,7 +3513,6 @@
           ddArrow.textContent = isOpen ? '▾' : '▸';
         });
 
-        // Category Filter Buttons (Menu & Chips)
         document.querySelectorAll('[data-cat-filter]').forEach(btn => {
           btn.addEventListener('click', () => {
             const key = btn.dataset.catFilter;
@@ -3571,7 +3521,6 @@
           });
         });
 
-        // Admin Jump Buttons
         document.getElementById('menuJumpAdminBtn').addEventListener('click', () => {
           menuBackdrop.classList.remove('open');
           renderAdminCustomersHelper();
@@ -3589,7 +3538,6 @@
           document.getElementById('manualProductPanel').scrollIntoView({ behavior: 'smooth' });
         });
 
-        // Logo customization
         document.getElementById('applyLogoUrlBtn').addEventListener('click', () => {
           customLogo = document.getElementById('logoUrlInput').value.trim();
           localStorage.setItem(STORAGE_KEYS.logo, customLogo);
@@ -3618,7 +3566,6 @@
           showToast('تمت استعادة الشعار الافتراضي');
         });
 
-        // Language & Currency
         document.querySelectorAll('[data-set-lang]').forEach(btn => {
           btn.addEventListener('click', () => {
             currentLang = btn.dataset.setLang;
@@ -3633,7 +3580,6 @@
           });
         });
 
-        // Products Grid Events
         document.getElementById('productsGrid').addEventListener('click', e => {
           const prevBtn = e.target.closest('[data-slide-prev]');
           if (prevBtn) {
@@ -3712,7 +3658,6 @@
           }
         });
 
-        // Product Detail Modal Events
         document.getElementById('closeProductDetailBtn').addEventListener('click', () => {
           document.getElementById('productDetailBackdrop').classList.remove('open');
         });
@@ -3744,7 +3689,6 @@
           }
         });
 
-        // Admin Product Form
         document.getElementById('prodGalleryInput').addEventListener('change', e => {
           const files = Array.from(e.target.files || []);
           files.forEach(file => {
@@ -3810,7 +3754,6 @@
           resetProductForm();
         });
 
-        // Admin Send Points to Customer by ID
         document.getElementById('sendPointsToIdBtn').addEventListener('click', () => {
           const targetId = document.getElementById('adminTargetCustomerId').value.trim().toUpperCase();
           const ptsToAdd = Number(document.getElementById('adminPointsAmount').value) || 0;
@@ -3847,7 +3790,6 @@
           showToast(`تم إرسال ${ptsToAdd} نقطة إلى الحساب ${targetId}`);
         });
 
-        // Admin Add-ons Slots
         document.getElementById('addonsCountSelect').addEventListener('change', e => {
           renderAddonsSlotsEditor(Number(e.target.value) || 0);
         });
@@ -3881,7 +3823,6 @@
           showToast('تم حفظ إضافات الطلبية');
         });
 
-        // Bag Drawer Open / Close
         const bagBackdrop = document.getElementById('bagBackdrop');
         document.getElementById('openBagBtn').addEventListener('click', () => {
           renderBagDrawer();
@@ -3954,7 +3895,6 @@
           }
         });
 
-        // Payment method selection
         document.querySelectorAll('.pay-method-option').forEach(btn => {
           btn.addEventListener('click', () => {
             selectedPaymentMethod = btn.dataset.pay;
@@ -3963,7 +3903,6 @@
           });
         });
 
-        // Submit Bag Order -> send to yourmazaj.alg@gmail.com
         document.getElementById('checkoutForm').addEventListener('submit', async e => {
           e.preventDefault();
           if (!bag.length) {
@@ -4019,7 +3958,6 @@
           showToast(`تم تسجيل وإرسال طلبيتك إلى ${STORE_EMAIL}`);
         });
 
-        // Pre-Order Custom Print Form
         document.getElementById('closePreorderBtn').addEventListener('click', () => {
           document.getElementById('preorderBackdrop').classList.remove('open');
         });
@@ -4095,7 +4033,6 @@
           showToast(`تم إرسال طلب الـ Pre-Order إلى ${STORE_EMAIL}`);
         });
 
-        // Favorites Modal
         const favBackdrop = document.getElementById('favBackdrop');
         document.getElementById('openFavBtn').addEventListener('click', () => {
           renderFavoritesModal();
@@ -4120,7 +4057,6 @@
           }
         });
 
-        // Account Login / Register / Profile / Points Tabs
         document.getElementById('tabLoginBtn').addEventListener('click', () => {
           document.getElementById('tabLoginBtn').classList.add('active');
           document.getElementById('tabRegisterBtn').classList.remove('active');
@@ -4256,7 +4192,6 @@
           showToast('تم تسجيل الخروج');
         });
 
-        // Support Form -> send to yourmazaj.alg@gmail.com
         document.getElementById('supportForm').addEventListener('submit', async e => {
           e.preventDefault();
           const supName = document.getElementById('supName').value.trim();
