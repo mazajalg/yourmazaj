@@ -554,6 +554,7 @@
     .logo-input-row {
       display: flex;
       gap: 0.4rem;
+      align-items: center;
     }
 
     .mini-input {
@@ -586,6 +587,16 @@
     .logo-mini-btn:hover {
       background: var(--swatch-blush-light);
       color: var(--swatch-rose-deep);
+    }
+
+    .logo-preview-mini {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: contain;
+      border: 1px solid var(--line-subtle);
+      background: #FAF5EE;
+      flex-shrink: 0;
     }
 
     .switcher-box {
@@ -717,9 +728,27 @@
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
+    .product-card.pinned-card {
+      border-color: var(--swatch-rose-vivid);
+      box-shadow: 0 6px 18px rgba(240, 90, 148, 0.1);
+    }
+
     .product-card:hover {
       border-color: var(--swatch-rose-vivid);
       transform: translateY(-2px);
+    }
+
+    .pinned-badge {
+      position: absolute;
+      bottom: 0.55rem;
+      inset-inline-start: 0.55rem;
+      background: var(--swatch-rose-deep);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-pill);
+      z-index: 2;
     }
 
     .product-img-wrap {
@@ -987,6 +1016,17 @@
       margin-bottom: 1rem;
     }
 
+    .admin-sub-card {
+      margin-top: 1rem;
+      border: 1px solid var(--swatch-blush-light);
+      border-radius: 12px;
+      padding: 0.9rem;
+      background: #FFF9FB;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1094,21 +1134,10 @@
       justify-content: center;
     }
 
-    .admin-points-box {
-      margin-top: 0.45rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      background: #FFF9FB;
-      border: 1px solid var(--swatch-blush-light);
-      border-radius: 12px;
-      padding: 0.85rem;
-    }
-
     .addons-admin-box {
       border-top: 1px solid var(--line-subtle);
       padding-top: 0.9rem;
-      margin-top: 0.35rem;
+      margin-top: 1rem;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
@@ -2058,7 +2087,7 @@
         <a href="#whats-mazaj" class="menu-nav-item close-on-nav">ما هو مزاج؟</a>
         <a href="#customer-service" class="menu-nav-item close-on-nav">خدمة العملاء</a>
         <button type="button" class="menu-nav-item admin-only" id="menuJumpAdminBtn">لوحة الأدمن</button>
-        <button type="button" class="menu-nav-item admin-only" id="menuJumpPointsBtn">نقاط (ID)</button>
+        <button type="button" class="menu-nav-item admin-only" id="menuJumpPointsBtn">تحويل نقاط (ID)</button>
       </nav>
 
       <div class="admin-side-box admin-only-flex" id="adminSideBox">
@@ -2080,20 +2109,25 @@
           </div>
         </div>
 
-        <div class="logo-input-row">
-          <input
-            type="text"
-            id="logoUrlInput"
-            class="mini-input"
-            placeholder="رابط صورة الشعار (URL)"
-          />
-          <button type="button" class="logo-mini-btn" id="applyLogoUrlBtn">حفظ</button>
-        </div>
-
-        <div class="logo-input-row">
-          <label for="logoFileInput" class="logo-mini-btn" style="flex:1;cursor:pointer;">رفع شعار من الجهاز</label>
-          <input type="file" id="logoFileInput" accept="image/*" style="display:none;" />
-          <button type="button" class="logo-mini-btn" id="resetLogoBtn">افتراضي</button>
+        <div style="display:flex;flex-direction:column;gap:0.45rem;">
+          <span style="font-size:0.78rem;font-weight:700;color:var(--ink-dark);">اختيار صورة الشعار:</span>
+          <div class="logo-input-row">
+            <img src="" alt="" id="sideLogoPreviewThumb" class="logo-preview-mini" style="display:none;" />
+            <label for="logoFileInput" class="logo-mini-btn" style="flex:1;cursor:pointer;background:var(--swatch-blush-light);color:var(--swatch-rose-deep);border-color:var(--swatch-rose-vivid);">
+              + اختيار صورة من الجهاز
+            </label>
+            <input type="file" id="logoFileInput" accept="image/*" style="display:none;" />
+            <button type="button" class="logo-mini-btn" id="resetLogoBtn">افتراضي</button>
+          </div>
+          <div class="logo-input-row">
+            <input
+              type="text"
+              id="logoUrlInput"
+              class="mini-input"
+              placeholder="أو لصق رابط صورة الشعار (URL)"
+            />
+            <button type="button" class="logo-mini-btn" id="applyLogoUrlBtn">تطبيق</button>
+          </div>
         </div>
       </div>
 
@@ -2148,10 +2182,10 @@
 
         <div class="products-grid" id="productsGrid"></div>
 
-        <!-- لوحة الأدمن: صلاحيات الإدارة الكاملة والمفصولة عن الزبائن -->
+        <!-- لوحة الأدمن الكاملة -->
         <div class="manual-panel admin-only" id="manualProductPanel">
-          <h3 id="formPanelTitle">إدارة قسم المنتجات وإضافة منتج جديد</h3>
-          <p>صلاحيات الأدمن: التحكم بظهور أو غياب قسم «المنتجات»، إضافة وتعديل وحذف المنتجات، إرسال النقاط عبر ID الحساب، وضبط الإضافات.</p>
+          <h3 id="formPanelTitle">إدارة المنتجات في الواجهة والتصنيفات</h3>
+          <p>صلاحيات الأدمن: إضافة منتج مثبت في الواجهة، إضافة منتج في «كل المنتجات»، إضافة منتج في تصنيف محدد، اختيار صورة الشعار، وتحويل النقاط عبر ID.</p>
 
           <div style="background:#FFF9FB;border:1px solid var(--swatch-blush-light);border-radius:10px;padding:0.7rem 0.85rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;font-weight:700;color:var(--ink-dark);">
@@ -2161,7 +2195,24 @@
             <span style="font-size:0.75rem;color:var(--ink-muted);" id="productsVisibilityStatusText">ظاهر الآن</span>
           </div>
 
-          <form id="productForm" class="form-grid">
+          <!-- اختيار صورة الشعار مباشرة من لوحة الأدمن -->
+          <div class="admin-sub-card" id="adminLogoSection">
+            <strong style="font-size:0.9rem;color:var(--swatch-rose-deep);">اختيار صورة الشعار</strong>
+            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <img src="" alt="" id="panelLogoPreviewThumb" class="logo-preview-mini" style="display:none;width:54px;height:54px;" />
+              <label for="panelLogoFileInput" class="gallery-upload-btn" style="flex:1;min-width:190px;margin:0;">
+                + اختيار صورة شعار من الجهاز
+              </label>
+              <input type="file" id="panelLogoFileInput" accept="image/*" style="display:none;" />
+              <button type="button" class="logo-mini-btn" id="panelResetLogoBtn">استعادة الافتراضي</button>
+            </div>
+            <div class="logo-input-row">
+              <input type="text" id="panelLogoUrlInput" class="mini-input" placeholder="أو ضعي رابط صورة الشعار (URL)" />
+              <button type="button" class="pill-rose-btn" id="panelApplyLogoUrlBtn">حفظ الشعار</button>
+            </div>
+          </div>
+
+          <form id="productForm" class="form-grid" style="margin-top:1rem;">
             <input type="hidden" id="editProductId" />
 
             <div class="field">
@@ -2170,13 +2221,14 @@
             </div>
 
             <div class="field">
-              <label for="prodCategory">التصنيف *</label>
+              <label for="prodCategory">مكان / تصنيف الإضافة *</label>
               <select id="prodCategory" required>
-                <option value="boxes-coffee">بوكسات — Coffee</option>
-                <option value="boxes-hot-chocolate">بوكسات — Hot Chocolate</option>
-                <option value="paper-cups">أكواب ورقية</option>
-                <option value="candy">Candy</option>
-                <option value="custom-print">طباعة مخصصة (Pre-Order)</option>
+                <option value="all">كل المنتجات (الواجهة العامة)</option>
+                <option value="boxes-coffee">تصنيف محدد: بوكسات — Coffee</option>
+                <option value="boxes-hot-chocolate">تصنيف محدد: بوكسات — Hot Chocolate</option>
+                <option value="paper-cups">تصنيف محدد: أكواب ورقية</option>
+                <option value="candy">تصنيف محدد: Candy</option>
+                <option value="custom-print">تصنيف محدد: طباعة مخصصة (Pre-Order)</option>
               </select>
             </div>
 
@@ -2196,6 +2248,13 @@
             </div>
 
             <div class="field full-row">
+              <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;color:var(--swatch-rose-deep);font-weight:700;">
+                <input type="checkbox" id="prodIsPinned" />
+                <span>تثبيت المنتج في أعلى الواجهة (منتج مثبت)</span>
+              </label>
+            </div>
+
+            <div class="field full-row">
               <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;color:var(--ink-dark);font-weight:700;">
                 <input type="checkbox" id="prodHasCustomPrint" />
                 <span>إرفاق ملاحظة التصميم أسفل المنتج بخط صغير (إذا لم يكن لدى الزبون تصميم أنا أصمم له ويتواصل معي عبر صفحتي لمزيد من التفاصيل)</span>
@@ -2212,15 +2271,16 @@
             </div>
 
             <div class="field full-row" style="flex-direction:row;gap:0.6rem;flex-wrap:wrap;">
-              <button type="submit" class="pill-rose-btn" id="saveProductBtn">حفظ المنتج</button>
+              <button type="submit" class="pill-rose-btn" id="saveProductBtn">إضافة وحفظ المنتج</button>
               <button type="button" class="link-pill" id="cancelEditBtn" style="display:none;">إلغاء التعديل</button>
             </div>
           </form>
 
-          <div class="admin-points-box" id="adminPointsSection">
+          <!-- تحويل النقاط عبر ID -->
+          <div class="admin-sub-card" id="adminPointsSection">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-              <strong style="font-size:0.92rem;color:var(--swatch-rose-deep);">نقاط — إرسال نقاط لحساب زبون عبر ID</strong>
-              <span style="font-size:0.75rem;color:var(--ink-muted);">تُمنح عند إتمام الزبون لطلبيته</span>
+              <strong style="font-size:0.92rem;color:var(--swatch-rose-deep);">تحويل النقاط إلى حساب زبون عبر ID</strong>
+              <span style="font-size:0.75rem;color:var(--ink-muted);">تُحوَّل وتُضاف لرصيد الزبون فوراً</span>
             </div>
 
             <div class="form-grid" style="grid-template-columns:1fr 1fr auto;align-items:end;">
@@ -2230,15 +2290,16 @@
                 <datalist id="registeredIdsList"></datalist>
               </div>
               <div class="field">
-                <label for="adminPointsAmount">عدد النقاط المرسلة</label>
-                <input type="number" id="adminPointsAmount" min="1" step="1" placeholder="مثال: 20" />
+                <label for="adminPointsAmount">عدد النقاط المراد تحويلها</label>
+                <input type="number" id="adminPointsAmount" min="1" step="1" placeholder="مثال: 25" />
               </div>
-              <button type="button" class="pill-rose-btn" id="sendPointsToIdBtn">إرسال النقاط</button>
+              <button type="button" class="pill-rose-btn" id="sendPointsToIdBtn">تحويل النقاط</button>
             </div>
 
             <div id="registeredCustomersSummary" style="font-size:0.78rem;color:var(--ink-muted);"></div>
           </div>
 
+          <!-- إضافات إتمام الطلبية -->
           <div class="addons-admin-box">
             <strong style="font-size:0.88rem;color:var(--swatch-rose-deep);">إضافات إتمام الطلبية (تظهر للزبون عند الطلب)</strong>
             <div class="addons-count-row">
@@ -2303,8 +2364,8 @@
         <div class="support-layout">
           <div class="faq-card-list">
             <details class="faq-box" open>
-              <summary>كيف يتم احتساب النقاط في حسابي؟</summary>
-              <p>النقاط تُمنح عند إتمام الطلبية فقط ويرسلها الأدمن إلى رقم <span class="ltr-phrase">ID</span> الخاص بحسابك بعد تأكيد الطلب.</p>
+              <summary>كيف يتم احتساب وتحويل النقاط في حسابي؟</summary>
+              <p>يُحوِّل الأدمن النقاط إلى رقم <span class="ltr-phrase">ID</span> الخاص بحسابك عند إتمام الطلبية وتظهر فوراً في رصيدك وسجل نقاطك.</p>
             </details>
             <details class="faq-box">
               <summary>كيف يمكنني طلب طباعة مخصصة؟</summary>
@@ -2345,7 +2406,7 @@
       </div>
       <div class="footer-col">
         <h4>النقاط والعضوية</h4>
-        <p>كل حساب يمتلك <span class="ltr-phrase">ID</span> خاصاً به، وتُضاف النقاط عند إتمام الطلبية فقط.</p>
+        <p>كل حساب يمتلك <span class="ltr-phrase">ID</span> خاصاً به، ويُحوِّل الأدمن النقاط إلى الحساب عند إتمام الطلبية.</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2437,7 +2498,7 @@
     </div>
   </div>
 
-  <!-- Account Modal (Login / Register + Admin Gate + Customer ID + Points) -->
+  <!-- Account Modal -->
   <div class="overlay-backdrop" id="accountBackdrop">
     <div class="modal-card">
       <div class="side-menu-head" style="margin-bottom:0.85rem;">
@@ -2508,7 +2569,7 @@
           <div class="points-progress-track">
             <div class="points-progress-fill" id="loyaltyProgressFill" style="width:0%;"></div>
           </div>
-          <span style="font-size:0.75rem;color:var(--ink-muted);">تُضاف النقاط عند إتمام الطلبية ويرسلها الأدمن عبر رقم ID الخاص بك.</span>
+          <span style="font-size:0.75rem;color:var(--ink-muted);">يُحوِّل الأدمن النقاط إلى رقم ID الخاص بك عند إتمام الطلبية.</span>
         </div>
 
         <div class="logged-hub-tabs">
@@ -2552,7 +2613,7 @@
         </div>
 
         <div id="hubPointsSection" class="hub-section-box" style="display:none;">
-          <strong style="display:block;margin-bottom:0.5rem;font-size:0.88rem;">سجل النقاط المستلمة عند إتمام الطلبيات</strong>
+          <strong style="display:block;margin-bottom:0.5rem;font-size:0.88rem;">سجل النقاط المحوّلة عند إتمام الطلبيات</strong>
           <div id="accountPointsHistoryList" class="cart-list"></div>
         </div>
 
@@ -2672,7 +2733,7 @@
       };
 
       const CATEGORY_LABELS = {
-        'all': 'المنتجات',
+        'all': 'كل المنتجات',
         'boxes': 'بوكسات',
         'boxes-coffee': 'بوكسات · Coffee',
         'boxes-hot-chocolate': 'بوكسات · Hot Chocolate',
@@ -2843,6 +2904,7 @@
         if (chk) chk.checked = showProductsSection;
         const statusEl = document.getElementById('productsVisibilityStatusText');
         if (statusEl) statusEl.textContent = showProductsSection ? 'ظاهر للجميع الآن' : 'مخفي عن الزوار الآن';
+        renderAdminCustomersHelper();
         renderProducts();
       }
 
@@ -2874,14 +2936,63 @@
       function applyLogo() {
         const box = document.getElementById('brandLogoBox');
         const img = document.getElementById('brandLogoImg');
+        const sideThumb = document.getElementById('sideLogoPreviewThumb');
+        const panelThumb = document.getElementById('panelLogoPreviewThumb');
+        const urlInp = document.getElementById('logoUrlInput');
+        const panelUrlInp = document.getElementById('panelLogoUrlInput');
+
         if (customLogo && customLogo.trim()) {
-          img.src = customLogo.trim();
+          const clean = customLogo.trim();
+          img.src = clean;
           box.classList.remove('is-fallback');
           img.onerror = () => box.classList.add('is-fallback');
+
+          if (sideThumb) {
+            sideThumb.src = clean;
+            sideThumb.style.display = 'block';
+          }
+          if (panelThumb) {
+            panelThumb.src = clean;
+            panelThumb.style.display = 'block';
+          }
+          if (urlInp && !clean.startsWith('data:')) urlInp.value = clean;
+          if (panelUrlInp && !clean.startsWith('data:')) panelUrlInp.value = clean;
         } else {
           img.removeAttribute('src');
           box.classList.add('is-fallback');
+          if (sideThumb) {
+            sideThumb.removeAttribute('src');
+            sideThumb.style.display = 'none';
+          }
+          if (panelThumb) {
+            panelThumb.removeAttribute('src');
+            panelThumb.style.display = 'none';
+          }
         }
+      }
+
+      function setLogoValue(nextVal) {
+        customLogo = (nextVal || '').trim();
+        if (customLogo) {
+          localStorage.setItem(STORAGE_KEYS.logo, customLogo);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.logo);
+          const u1 = document.getElementById('logoUrlInput');
+          const u2 = document.getElementById('panelLogoUrlInput');
+          if (u1) u1.value = '';
+          if (u2) u2.value = '';
+        }
+        applyLogo();
+        showToast(customLogo ? 'تم اختيار وحفظ صورة الشعار' : 'تمت استعادة الشعار الافتراضي');
+      }
+
+      function handleLogoFileSelection(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          setLogoValue(String(reader.result || ''));
+        };
+        reader.readAsDataURL(file);
       }
 
       function getBagTotalDzd() {
@@ -2942,18 +3053,20 @@
         }
 
         const q = searchQuery.trim().toLowerCase();
-        const filtered = products.filter(p => {
-          const catOk = matchesCategory(p.category, activeCategoryFilter);
-          if (!catOk) return false;
-          if (!q) return true;
-          const catText = (CATEGORY_LABELS[p.category] || p.category || '').toLowerCase();
-          return (
-            String(p.name || '').toLowerCase().includes(q) ||
-            String(p.desc || '').toLowerCase().includes(q) ||
-            String(p.stock || '').toLowerCase().includes(q) ||
-            catText.includes(q)
-          );
-        });
+        const filtered = products
+          .filter(p => {
+            const catOk = matchesCategory(p.category, activeCategoryFilter);
+            if (!catOk) return false;
+            if (!q) return true;
+            const catText = (CATEGORY_LABELS[p.category] || p.category || '').toLowerCase();
+            return (
+              String(p.name || '').toLowerCase().includes(q) ||
+              String(p.desc || '').toLowerCase().includes(q) ||
+              String(p.stock || '').toLowerCase().includes(q) ||
+              catText.includes(q)
+            );
+          })
+          .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
 
         const shouldShowHeader = filtered.length > 0 || adminFlag;
         if (headerRow) {
@@ -3013,12 +3126,13 @@
             : '';
 
           return `
-            <article class="product-card" data-prod-id="${p.id}">
+            <article class="product-card ${p.isPinned ? 'pinned-card' : ''}" data-prod-id="${p.id}">
               <div class="product-img-wrap" data-inspect-product="${p.id}">
                 <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-toggle-fav="${p.id}" aria-label="المفضلة">
                   ${heartSvg}
                 </button>
                 ${imgs.length > 1 ? `<span class="img-count-pill">${safeIdx + 1}/${imgs.length}</span>` : ''}
+                ${p.isPinned ? `<span class="pinned-badge">مثبت في الواجهة</span>` : ''}
                 ${mediaHtml}
                 ${arrowsHtml}
               </div>
@@ -3036,6 +3150,7 @@
                 ${smallNoteHtml}
 
                 <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.45rem;">
+                  <button type="button" class="mini-action-btn admin-only" data-pin-prod="${p.id}">${p.isPinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
                   <button type="button" class="mini-action-btn admin-only" data-edit-prod="${p.id}">تعديل</button>
                   <button type="button" class="mini-action-btn admin-only" data-del-prod="${p.id}">حذف</button>
                 </div>
@@ -3404,7 +3519,7 @@
 
         const ptsList = document.getElementById('accountPointsHistoryList');
         if (!user.pointsHistory.length) {
-          ptsList.innerHTML = `<p style="font-size:0.82rem;color:var(--ink-muted);">لم يتم إرسال نقاط بعد. تُمنح النقاط عند إتمام الطلبية.</p>`;
+          ptsList.innerHTML = `<p style="font-size:0.82rem;color:var(--ink-muted);">لم يتم تحويل نقاط بعد.</p>`;
         } else {
           ptsList.innerHTML = user.pointsHistory.slice().reverse().map(h => `
             <div class="shein-bag-card">
@@ -3412,7 +3527,7 @@
                 <span>+${Number(h.amount) || 0} نقطة</span>
                 <span>${escapeHtml(h.date || '')}</span>
               </div>
-              <div style="font-size:0.76rem;color:var(--ink-muted);">${escapeHtml(h.note || 'إتمام طلبية')}</div>
+              <div style="font-size:0.76rem;color:var(--ink-muted);">${escapeHtml(h.note || 'تحويل نقاط عند إتمام الطلبية')}</div>
             </div>
           `).join('');
         }
@@ -3432,8 +3547,8 @@
             summary.textContent = 'لا توجد حسابات زبائن مسجلة بعد.';
           } else {
             summary.innerHTML = 'الحسابات المسجلة: ' + customers.map(u =>
-              `<strong>${escapeHtml(u.customerId || '')}</strong> (${escapeHtml(u.name || '')}: ${Number(u.points) || 0} نقطة)`
-            ).join(' · ');
+              `<button type="button" class="link-pill" style="padding:0.2rem 0.55rem;font-size:0.74rem;margin:0.15rem;" data-pick-customer-id="${escapeHtml(u.customerId || '')}">${escapeHtml(u.customerId || '')} — ${escapeHtml(u.name || '')} (${Number(u.points) || 0} نقطة)</button>`
+            ).join('');
           }
         }
       }
@@ -3451,9 +3566,10 @@
       function resetProductForm() {
         document.getElementById('productForm').reset();
         document.getElementById('editProductId').value = '';
-        document.getElementById('formPanelTitle').textContent = 'إدارة قسم المنتجات وإضافة منتج جديد';
-        document.getElementById('saveProductBtn').textContent = 'حفظ المنتج';
+        document.getElementById('formPanelTitle').textContent = 'إدارة المنتجات في الواجهة والتصنيفات';
+        document.getElementById('saveProductBtn').textContent = 'إضافة وحفظ المنتج';
         document.getElementById('cancelEditBtn').style.display = 'none';
+        document.getElementById('prodIsPinned').checked = false;
         document.getElementById('prodHasCustomPrint').checked = false;
         formGalleryImages = [];
         renderFormGalleryPreview();
@@ -3585,8 +3701,7 @@
 
       document.getElementById('toggleAdminPanelBtn').addEventListener('click', () => {
         if (!isAdminUser()) return;
-        const panel = document.getElementById('manualProductPanel');
-        panel.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('manualProductPanel').scrollIntoView({ behavior: 'smooth' });
       });
 
       document.getElementById('menuJumpAdminBtn').addEventListener('click', () => {
@@ -3615,36 +3730,39 @@
         });
       });
 
-      document.getElementById('applyLogoUrlBtn').addEventListener('click', () => {
-        if (!isAdminUser()) return;
-        customLogo = document.getElementById('logoUrlInput').value.trim();
-        localStorage.setItem(STORAGE_KEYS.logo, customLogo);
-        applyLogo();
-        showToast('تم حفظ شعار المتجر');
-      });
-
+      /* اختيار الشعار من القائمة الجانبية ومن لوحة الأدمن */
       document.getElementById('logoFileInput').addEventListener('change', e => {
         if (!isAdminUser()) return;
         const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          customLogo = String(reader.result || '');
-          localStorage.setItem(STORAGE_KEYS.logo, customLogo);
-          applyLogo();
-          showToast('تم رفع شعار المتجر');
-        };
-        reader.readAsDataURL(file);
+        handleLogoFileSelection(file);
         e.target.value = '';
+      });
+
+      document.getElementById('panelLogoFileInput').addEventListener('change', e => {
+        if (!isAdminUser()) return;
+        const file = e.target.files && e.target.files[0];
+        handleLogoFileSelection(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('applyLogoUrlBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        setLogoValue(document.getElementById('logoUrlInput').value);
+      });
+
+      document.getElementById('panelApplyLogoUrlBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        setLogoValue(document.getElementById('panelLogoUrlInput').value);
       });
 
       document.getElementById('resetLogoBtn').addEventListener('click', () => {
         if (!isAdminUser()) return;
-        customLogo = '';
-        document.getElementById('logoUrlInput').value = '';
-        localStorage.removeItem(STORAGE_KEYS.logo);
-        applyLogo();
-        showToast('تمت استعادة الشعار الافتراضي');
+        setLogoValue('');
+      });
+
+      document.getElementById('panelResetLogoBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        setLogoValue('');
       });
 
       document.getElementById('prodGalleryInput').addEventListener('change', e => {
@@ -3680,9 +3798,13 @@
         const priceDzd = Number(document.getElementById('prodPrice').value) || 0;
         const stock = document.getElementById('prodStock').value.trim();
         const desc = document.getElementById('prodDesc').value.trim();
+        const isPinned = document.getElementById('prodIsPinned').checked;
         const hasCustomPrint = document.getElementById('prodHasCustomPrint').checked;
 
         if (!name) return;
+
+        showProductsSection = true;
+        localStorage.setItem(STORAGE_KEYS.showProducts, 'true');
 
         if (editId) {
           const idx = products.findIndex(p => p.id === editId);
@@ -3694,28 +3816,30 @@
               priceDzd,
               stock,
               desc,
+              isPinned,
               hasCustomPrint,
               images: formGalleryImages.slice()
             };
-            showToast('تم تحديث المنتج');
+            showToast('تم تحديث المنتج وحفظه');
           }
         } else {
-          products.push({
+          products.unshift({
             id: 'prod-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
             name,
             category,
             priceDzd,
             stock,
             desc,
+            isPinned,
             hasCustomPrint,
             images: formGalleryImages.slice()
           });
-          showToast('تمت إضافة المنتج');
+          showToast(isPinned ? 'تمت إضافة المنتج وتثبيته في الواجهة' : 'تمت إضافة المنتج وحفظه');
         }
 
         saveJSON(STORAGE_KEYS.products, products);
         resetProductForm();
-        renderProducts();
+        syncAdminMode();
       });
 
       document.getElementById('cancelEditBtn').addEventListener('click', resetProductForm);
@@ -3760,6 +3884,19 @@
           return;
         }
 
+        const pinBtn = e.target.closest('[data-pin-prod]');
+        if (pinBtn) {
+          e.stopPropagation();
+          if (!isAdminUser()) return;
+          const prod = products.find(p => p.id === pinBtn.dataset.pinProd);
+          if (!prod) return;
+          prod.isPinned = !prod.isPinned;
+          saveJSON(STORAGE_KEYS.products, products);
+          renderProducts();
+          showToast(prod.isPinned ? 'تم تثبيت المنتج في الواجهة' : 'تم إلغاء تثبيت المنتج');
+          return;
+        }
+
         const editBtn = e.target.closest('[data-edit-prod]');
         if (editBtn) {
           e.stopPropagation();
@@ -3768,10 +3905,11 @@
           if (!prod) return;
           document.getElementById('editProductId').value = prod.id;
           document.getElementById('prodName').value = prod.name || '';
-          document.getElementById('prodCategory').value = prod.category || 'boxes-coffee';
+          document.getElementById('prodCategory').value = prod.category || 'all';
           document.getElementById('prodPrice').value = Number(prod.priceDzd) || 0;
           document.getElementById('prodStock').value = prod.stock || '';
           document.getElementById('prodDesc').value = prod.desc || '';
+          document.getElementById('prodIsPinned').checked = !!prod.isPinned;
           document.getElementById('prodHasCustomPrint').checked = !!prod.hasCustomPrint;
           formGalleryImages = Array.isArray(prod.images) ? prod.images.slice() : [];
           renderFormGalleryPreview();
@@ -3832,6 +3970,13 @@
         }
       });
 
+      /* تحويل النقاط عبر ID */
+      document.getElementById('registeredCustomersSummary').addEventListener('click', e => {
+        const pickBtn = e.target.closest('[data-pick-customer-id]');
+        if (!pickBtn) return;
+        document.getElementById('adminTargetCustomerId').value = pickBtn.dataset.pickCustomerId || '';
+      });
+
       document.getElementById('sendPointsToIdBtn').addEventListener('click', () => {
         if (!isAdminUser()) return;
         const targetId = document.getElementById('adminTargetCustomerId').value.trim().toUpperCase();
@@ -3850,14 +3995,14 @@
         customer.pointsHistory.push({
           amount,
           date: new Date().toLocaleDateString('ar-DZ'),
-          note: 'نقاط مرسلة عند إتمام الطلبية'
+          note: 'تحويل نقاط عند إتمام الطلبية'
         });
         saveJSON(STORAGE_KEYS.users, users);
         document.getElementById('adminTargetCustomerId').value = '';
         document.getElementById('adminPointsAmount').value = '';
         renderAdminCustomersHelper();
         renderAccountModal();
-        showToast(`تم إرسال ${amount} نقطة إلى ${customer.customerId}`);
+        showToast(`تم تحويل ${amount} نقطة إلى ${customer.customerId}`);
       });
 
       document.getElementById('addonsCountSelect').addEventListener('change', () => {
@@ -4151,7 +4296,6 @@
         currentUserEmail = user.email;
         localStorage.setItem(STORAGE_KEYS.session, currentUserEmail);
         syncAdminMode();
-        renderAdminCustomersHelper();
         renderAccountModal();
         showToast(isAdminEmail ? 'تم تفعيل وضع الأدمن' : `مرحباً بكِ (${user.customerId})`);
       });
@@ -4188,7 +4332,6 @@
         currentUserEmail = newUser.email;
         localStorage.setItem(STORAGE_KEYS.session, currentUserEmail);
         syncAdminMode();
-        renderAdminCustomersHelper();
         renderAccountModal();
         showToast(`تم إنشاء حسابكِ برقم ${newUser.customerId}`);
       });
@@ -4210,7 +4353,6 @@
         localStorage.setItem(STORAGE_KEYS.session, currentUserEmail);
         saveJSON(STORAGE_KEYS.users, users);
         syncAdminMode();
-        renderAdminCustomersHelper();
         renderAccountModal();
         showToast('تم حفظ تعديلات الحساب');
       });
@@ -4350,7 +4492,6 @@
       applyCurrency();
       applyLogo();
       syncAdminMode();
-      renderAdminCustomersHelper();
       renderAccountModal();
       updateBagBadges();
       renderProducts();
