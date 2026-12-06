@@ -1549,6 +1549,26 @@
       gap: 0.6rem;
     }
 
+    .total-summary-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .total-row-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .shipping-note-sub {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
     .payment-methods-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -2072,9 +2092,12 @@
       </div>
 
       <form class="checkout-form-box" id="checkoutForm">
-        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem;">
-          <span data-i18n="totalLabel">الإجمالي</span>
-          <span id="cartDrawerTotal">0 DZD</span>
+        <div class="total-summary-block">
+          <div class="total-row-line">
+            <span data-i18n="totalLabel">الإجمالي</span>
+            <span id="cartDrawerTotal">0 DZD</span>
+          </div>
+          <span class="shipping-note-sub" data-i18n="shippingExcludedNote">ملاحظة: السعر الإجمالي غير شامل الشحن</span>
         </div>
 
         <div class="field">
@@ -2268,6 +2291,7 @@
           footerContactTitle: "تواصلي معنا",
           footerContactSub: "عبر قسم خدمة العملاء أو عبر إرسال الطلب من السلة.",
           totalLabel: "الإجمالي",
+          shippingExcludedNote: "ملاحظة: السعر الإجمالي غير شامل الشحن",
           cartEmpty: "السلة فارغة حالياً.",
           chkNameLabel: "الاسم الكامل",
           chkPhoneLabel: "رقم الهاتف",
@@ -2355,7 +2379,7 @@
           mazajP3Desc: "Une douceur vient compléter l'instant et équilibrer la dégustation.",
           mazajEnd: "L'idée va au-delà de vendre un produit : nous voulons transmettre un mood et une émotion à chaque fois.",
           faq1Q: "Comment fonctionne Limited editions sips & treats chez Your Mazaj ?",
-          faq1A: "Chaque coffret est proposé avec a thème précis pendant une durée ou quantité limitée.",
+          faq1A: "Chaque coffret est proposé avec un thème précis pendant une durée ou quantité limitée.",
           faq2Q: "Comment commander depuis le panier ?",
           faq2A: "Ajoutez vos coffrets au panier, choisissez vos suppléments puis validez votre commande.",
           faq3Q: "Puis-je ajouter une note ou un cadeau ?",
@@ -2369,6 +2393,7 @@
           footerContactTitle: "Contact",
           footerContactSub: "Via le service client ou le formulaire de commande du panier.",
           totalLabel: "Total",
+          shippingExcludedNote: "Note : Le prix total n'inclut pas la livraison",
           cartEmpty: "Votre panier est vide.",
           chkNameLabel: "Nom complet",
           chkPhoneLabel: "Téléphone",
@@ -2470,6 +2495,7 @@
           footerContactTitle: "Contact Us",
           footerContactSub: "Through Customer Service or your Cart checkout form.",
           totalLabel: "Total",
+          shippingExcludedNote: "Note: Total price excludes shipping",
           cartEmpty: "Your cart is empty.",
           chkNameLabel: "Full Name",
           chkPhoneLabel: "Phone Number",
@@ -3753,7 +3779,7 @@
           `طريقة الدفع: ${payLabel}`,
           "المنتجات والإضافات:",
           ...cart.map((i) => `- ${i.name} × ${i.qty} = ${fmtMoney(i.price * i.qty)}`),
-          `الإجمالي: ${fmtMoney(total)}`,
+          `الإجمالي: ${fmtMoney(total)} (${tr("shippingExcludedNote")})`,
           note ? `ملاحظات: ${note}` : ""
         ]
           .filter(Boolean)
