@@ -759,6 +759,17 @@
       z-index: 2;
     }
 
+    .cat-chip-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--swatch-warm-cream);
+      color: var(--swatch-rose-deep);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: var(--radius-pill);
+    }
+
     .product-img-wrap {
       position: relative;
       width: 100%;
@@ -2018,7 +2029,7 @@
       </div>
 
       <div class="header-right-group">
-        <a href="#top" class="brand-logo-box" id="brandLogoBox" aria-label="Your MAZAJ">
+        <a href="#top" class="brand-logo-box is-fallback" id="brandLogoBox" aria-label="Your MAZAJ">
           <img
             src=""
             alt="Your MAZAJ"
@@ -2187,22 +2198,37 @@
       <div class="container">
         <div class="section-top-row" id="catalogSectionHeader" style="display:none;">
           <h2 class="section-heading" id="activeCategoryTitle">المنتجات</h2>
-          <button type="button" class="link-pill admin-only" id="toggleAdminPanelBtn">+ لوحة الأدمن</button>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="link-pill" id="resetFilterAllBtn" style="display:none;">عرض كل المنتجات</button>
+            <button type="button" class="link-pill admin-only" id="toggleAdminPanelBtn">+ لوحة الأدمن</button>
+          </div>
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
 
-        <!-- لوحة الأدمن الكاملة بجميع الصلاحيات السابقة والجديدة -->
+        <!-- لوحة الأدمن الكاملة -->
         <div class="manual-panel admin-only" id="manualProductPanel">
           <h3 id="formPanelTitle">لوحة تحكم الأدمن الكاملة</h3>
-          <p>تشمل جميع الصلاحيات: إضافة منتج مثبت في الواجهة، إضافة منتج في «كل المنتجات»، إضافة منتج في تصنيف محدد، تعديل/حذف، اختيار صورة الشعار، تحويل النقاط عبر ID، وإدارة إضافات الطلبية.</p>
+          <p>كل منتج تضيفينه يظهر تلقائياً في «كل المنتجات» بالإضافة إلى التصنيف الذي تحددينه له، مع ضغط تلقائي للصور لضمان ثبات الحفظ وعدم اختفائها.</p>
 
-          <div style="background:#FFF9FB;border:1px solid var(--swatch-blush-light);border-radius:10px;padding:0.7rem 0.85rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+          <div style="background:#FFF9FB;border:1px solid var(--swatch-blush-light);border-radius:10px;padding:0.75rem 0.85rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;font-weight:700;color:var(--ink-dark);">
               <input type="checkbox" id="adminShowProductsSectionChk" checked />
               <span>إظهار قسم «المنتجات» ومنتجاته في الواجهة</span>
             </label>
-            <span style="font-size:0.75rem;color:var(--ink-muted);" id="productsVisibilityStatusText">ظاهر الآن</span>
+            <span style="font-size:0.75rem;color:var(--ink-muted);" id="productsVisibilityStatusText">ظاهر للجميع الآن</span>
+          </div>
+
+          <!-- نشر التعديلات على GitHub Pages -->
+          <div class="admin-sub-card" style="background:#FFF3F7;border-color:#F0B6CB;">
+            <strong style="font-size:0.9rem;color:var(--swatch-rose-deep);">نشر التغييرات للزبائن على GitHub Pages</strong>
+            <span style="font-size:0.78rem;color:var(--ink-muted);">
+              التعديلات تُحفظ فوراً في متصفحكِ. ولجعل المنتجات والشعار والإضافات تظهر لجميع الزبائن على الرابط العام، اضغطي الزر أدناه لنسخ أو تنزيل ملف <strong>index.html</strong> المحدّث ثم ارفعيه في GitHub.
+            </span>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="pill-rose-btn" id="downloadPublishedHtmlBtn">تنزيل index.html المحدّث للرفع</button>
+              <button type="button" class="link-pill" id="copyPublishedHtmlBtn">نسخ كود index.html المحدّث</button>
+            </div>
           </div>
 
           <!-- اختيار صورة الشعار -->
@@ -2232,14 +2258,14 @@
             </div>
 
             <div class="field">
-              <label for="prodCategory">مكان / تصنيف الإضافة *</label>
+              <label for="prodCategory">التصنيف (ويظهر تلقائياً في «كل المنتجات» أيضاً) *</label>
               <select id="prodCategory" required>
-                <option value="all">كل المنتجات (الواجهة العامة)</option>
-                <option value="boxes-coffee">تصنيف محدد: بوكسات — Coffee</option>
-                <option value="boxes-hot-chocolate">تصنيف محدد: بوكسات — Hot Chocolate</option>
-                <option value="paper-cups">تصنيف محدد: أكواب ورقية</option>
-                <option value="candy">تصنيف محدد: Candy</option>
-                <option value="custom-print">تصنيف محدد: طباعة مخصصة (Pre-Order)</option>
+                <option value="boxes-coffee">بوكسات — Coffee</option>
+                <option value="boxes-hot-chocolate">بوكسات — Hot Chocolate</option>
+                <option value="paper-cups">أكواب ورقية</option>
+                <option value="candy">Candy</option>
+                <option value="custom-print">طباعة مخصصة (Pre-Order)</option>
+                <option value="all">عام (في «كل المنتجات» فقط)</option>
               </select>
             </div>
 
@@ -2273,7 +2299,7 @@
             </div>
 
             <div class="field full-row">
-              <label>صور المنتج (اختياري — يدعم رفع عدة صور)</label>
+              <label>صور المنتج (اختياري — يدعم رفع عدة صور مع ضغط تلقائي للحفظ)</label>
               <div class="gallery-picker-box">
                 <label for="prodGalleryInput" class="gallery-upload-btn">+ اختيار صور المنتج من الجهاز</label>
                 <input type="file" id="prodGalleryInput" accept="image/*" multiple style="display:none;" />
@@ -2723,6 +2749,9 @@
 
   <div class="toast-note" id="toastNote"></div>
 
+  <!-- بيانات المتجر الافتراضية المدمجة -->
+  <script id="mazajSeedData" type="application/json">{"products":[],"logo":"","addons":[],"showProducts":true}</script>
+
   <script>
     (function () {
       const STORE_EMAIL = 'yourmazaj.alg@gmail.com';
@@ -2759,10 +2788,22 @@
         USD: { rate: 0.0074, symbol: '$', decimals: 2 }
       };
 
+      function getSeedData() {
+        try {
+          const el = document.getElementById('mazajSeedData');
+          if (!el || !el.textContent.trim()) return { products: [], logo: '', addons: [], showProducts: true };
+          return JSON.parse(el.textContent.trim());
+        } catch (e) {
+          return { products: [], logo: '', addons: [], showProducts: true };
+        }
+      }
+
+      const SEED = getSeedData();
+
       function safeParse(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
+          return raw !== null ? JSON.parse(raw) : fallback;
         } catch (e) {
           return fallback;
         }
@@ -2771,14 +2812,75 @@
       function saveJSON(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {}
+          return true;
+        } catch (e) {
+          showToast('تنبيه: مساحة تخزين المتصفح ممتلئة، قلّلي عدد أو حجم الصور.');
+          return false;
+        }
       }
 
-      let products = safeParse(STORAGE_KEYS.products, []);
-      if (!Array.isArray(products)) products = [];
+      function saveString(key, value) {
+        try {
+          if (value) localStorage.setItem(key, value);
+          else localStorage.removeItem(key);
+          return true;
+        } catch (e) {
+          showToast('تنبيه: حجم الصورة كبير جداً للتخزين المحلي، جرّبي صورة أصغر.');
+          return false;
+        }
+      }
+
+      // ضغط الصور تلقائياً قبل الحفظ لتفادي امتلاء localStorage واختفاء الصور/المنتجات
+      function compressImageFile(file, maxSide, quality, keepAlpha) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width || 800;
+              let h = img.height || 800;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!keepAlpha) {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, w, h);
+              }
+              ctx.drawImage(img, 0, 0, w, h);
+              const mime = keepAlpha ? 'image/png' : 'image/jpeg';
+              try {
+                resolve(canvas.toDataURL(mime, quality));
+              } catch (err) {
+                resolve(String(reader.result || ''));
+              }
+            };
+            img.onerror = () => resolve(String(reader.result || ''));
+            img.src = String(reader.result || '');
+          };
+          reader.onerror = () => resolve('');
+          reader.readAsDataURL(file);
+        });
+      }
+
+      let products = safeParse(STORAGE_KEYS.products, null);
+      if (!Array.isArray(products)) {
+        products = Array.isArray(SEED.products) ? SEED.products : [];
+      }
 
       const rawShowProducts = localStorage.getItem(STORAGE_KEYS.showProducts);
-      let showProductsSection = rawShowProducts === null ? true : rawShowProducts === 'true';
+      let showProductsSection = rawShowProducts === null
+        ? (typeof SEED.showProducts === 'boolean' ? SEED.showProducts : true)
+        : rawShowProducts === 'true';
 
       let bag = safeParse(STORAGE_KEYS.bag, []);
       if (!Array.isArray(bag)) bag = [];
@@ -2795,9 +2897,14 @@
 
       let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'ar';
       let currentCurr = localStorage.getItem(STORAGE_KEYS.curr) || 'DZD';
-      let customLogo = localStorage.getItem(STORAGE_KEYS.logo) || '';
-      let checkoutAddons = safeParse(STORAGE_KEYS.addons, []);
-      if (!Array.isArray(checkoutAddons)) checkoutAddons = [];
+
+      const storedLogo = localStorage.getItem(STORAGE_KEYS.logo);
+      let customLogo = storedLogo !== null ? storedLogo : (SEED.logo || '');
+
+      let checkoutAddons = safeParse(STORAGE_KEYS.addons, null);
+      if (!Array.isArray(checkoutAddons)) {
+        checkoutAddons = Array.isArray(SEED.addons) ? SEED.addons : [];
+      }
 
       let activeCategoryFilter = 'all';
       let searchQuery = '';
@@ -2855,7 +2962,7 @@
         toast.textContent = msg;
         toast.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toast.classList.remove('show'), 3200);
+        showToast._t = setTimeout(() => toast.classList.remove('show'), 3400);
       }
 
       function escapeHtml(str) {
@@ -2955,9 +3062,10 @@
 
         if (customLogo && customLogo.trim()) {
           const clean = customLogo.trim();
+          img.onload = () => box.classList.remove('is-fallback');
+          img.onerror = () => box.classList.add('is-fallback');
           img.src = clean;
           box.classList.remove('is-fallback');
-          img.onerror = () => box.classList.add('is-fallback');
 
           if (sideThumb) {
             sideThumb.src = clean;
@@ -2984,27 +3092,25 @@
       }
 
       function setLogoValue(nextVal) {
-        customLogo = (nextVal || '').trim();
-        if (customLogo) {
-          localStorage.setItem(STORAGE_KEYS.logo, customLogo);
-        } else {
-          localStorage.removeItem(STORAGE_KEYS.logo);
+        const clean = (nextVal || '').trim();
+        if (!saveString(STORAGE_KEYS.logo, clean)) return;
+        customLogo = clean;
+        if (!customLogo) {
           const u1 = document.getElementById('logoUrlInput');
           const u2 = document.getElementById('panelLogoUrlInput');
           if (u1) u1.value = '';
           if (u2) u2.value = '';
         }
         applyLogo();
-        showToast(customLogo ? 'تم اختيار وحفظ صورة الشعار' : 'تمت استعادة الشعار الافتراضي');
+        showToast(customLogo ? 'تم حفظ صورة الشعار بنجاح' : 'تمت استعادة الشعار الافتراضي');
       }
 
-      function handleLogoFileSelection(file) {
+      async function handleLogoFileSelection(file) {
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          setLogoValue(String(reader.result || ''));
-        };
-        reader.readAsDataURL(file);
+        const compressed = await compressImageFile(file, 360, 0.9, true);
+        if (compressed) {
+          setLogoValue(compressed);
+        }
       }
 
       function getBagTotalDzd() {
@@ -3024,6 +3130,7 @@
         document.getElementById('bagTotalDisplay').textContent = formatPrice(total);
       }
 
+      // كل منتج يظهر تلقائياً في «كل المنتجات» بالإضافة إلى التصنيف الذي ينتمي إليه
       function matchesCategory(productCategory, filterKey) {
         if (!filterKey || filterKey === 'all') return true;
         if (filterKey === 'boxes') {
@@ -3036,7 +3143,12 @@
         activeCategoryFilter = filterKey || 'all';
 
         document.getElementById('activeCategoryTitle').textContent =
-          activeCategoryFilter === 'all' ? 'المنتجات' : (CATEGORY_LABELS[activeCategoryFilter] || 'المنتجات');
+          activeCategoryFilter === 'all' ? 'كل المنتجات' : (CATEGORY_LABELS[activeCategoryFilter] || 'المنتجات');
+
+        const resetBtn = document.getElementById('resetFilterAllBtn');
+        if (resetBtn) {
+          resetBtn.style.display = activeCategoryFilter === 'all' ? 'none' : 'inline-flex';
+        }
 
         document.querySelectorAll('[data-cat-filter]').forEach(el => {
           el.classList.toggle('active', el.dataset.catFilter === activeCategoryFilter);
@@ -3080,20 +3192,20 @@
           })
           .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
 
-        const shouldShowHeader = filtered.length > 0 || adminFlag;
+        const shouldShowHeader = filtered.length > 0 || adminFlag || activeCategoryFilter !== 'all';
         if (headerRow) {
           headerRow.style.display = shouldShowHeader ? 'flex' : 'none';
         }
 
         if (!filtered.length) {
-          if (!adminFlag) {
+          if (!adminFlag && activeCategoryFilter === 'all') {
             grid.innerHTML = '';
             return;
           }
           grid.innerHTML = `
             <div class="empty-catalog-box">
               <h3>لا توجد منتجات في هذا التصنيف حالياً</h3>
-              <p>أضيفي منتجاً جديداً من لوحة الأدمن بالأسفل ليظهر هنا.</p>
+              <p>${adminFlag ? 'أضيفي منتجاً جديداً من لوحة الأدمن بالأسفل ليظهر هنا وفي «كل المنتجات» تلقائياً.' : 'جرّبي تصفح «كل المنتجات» لمشاهدة جميع الإضافات.'}</p>
             </div>
           `;
           return;
@@ -3111,6 +3223,7 @@
           const safeIdx = imgs.length ? (activeIdx % imgs.length + imgs.length) % imgs.length : 0;
           const isFav = favs.includes(p.id);
           const showPreorder = hasCustomPrintNote(p);
+          const catBadgeText = CATEGORY_LABELS[p.category] && p.category !== 'all' ? CATEGORY_LABELS[p.category] : '';
 
           const mediaHtml = imgs.length
             ? `<img src="${escapeHtml(imgs[safeIdx])}" alt="${escapeHtml(p.name)}" />`
@@ -3150,6 +3263,7 @@
               </div>
 
               <div class="product-info">
+                ${catBadgeText ? `<span class="cat-chip-badge">${escapeHtml(catBadgeText)}</span>` : ''}
                 <div class="product-name">${escapeHtml(p.name)}</div>
                 ${p.stock ? `<div class="product-meta-line"><span>${escapeHtml(p.stock)}</span></div>` : ''}
                 ${p.desc ? `<p class="product-desc-short">${escapeHtml(p.desc)}</p>` : ''}
@@ -3170,6 +3284,28 @@
             </article>
           `;
         }).join('');
+      }
+
+      function buildPublishedHtmlSnapshot() {
+        const clone = document.documentElement.cloneNode(true);
+        const bodyEl = clone.querySelector('body');
+        if (bodyEl) {
+          bodyEl.classList.remove('is-admin-mode', 'is-admin-route');
+        }
+        const gridEl = clone.querySelector('#productsGrid');
+        if (gridEl) gridEl.innerHTML = '';
+
+        const seedPayload = {
+          products,
+          logo: customLogo || '',
+          addons: checkoutAddons,
+          showProducts: showProductsSection
+        };
+        const seedScript = clone.querySelector('#mazajSeedData');
+        if (seedScript) {
+          seedScript.textContent = JSON.stringify(seedPayload).replace(/<\/script>/gi, '<\\/script>');
+        }
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
       }
 
       function openProductDetail(prodId, startSlide) {
@@ -3661,6 +3797,27 @@
         window.location.href = getCustomerRouteUrl();
       });
 
+      document.getElementById('downloadPublishedHtmlBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const htmlText = buildPublishedHtmlSnapshot();
+        const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('تم تنزيل ملف index.html المحدّث وجاهز للرفع على GitHub');
+      });
+
+      document.getElementById('copyPublishedHtmlBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const htmlText = buildPublishedHtmlSnapshot();
+        copyTextToClipboard(htmlText, 'تم نسخ كود index.html المحدّث بالكامل');
+      });
+
       window.addEventListener('hashchange', () => {
         updateRouteLabels();
       });
@@ -3668,7 +3825,7 @@
       document.getElementById('adminShowProductsSectionChk').addEventListener('change', e => {
         if (!isAdminUser()) return;
         showProductsSection = Boolean(e.target.checked);
-        localStorage.setItem(STORAGE_KEYS.showProducts, String(showProductsSection));
+        saveString(STORAGE_KEYS.showProducts, String(showProductsSection));
         syncAdminMode();
         showToast(showProductsSection ? 'تم إظهار قسم المنتجات في الواجهة' : 'تم إخفاء قسم المنتجات عن الزوار');
       });
@@ -3706,6 +3863,10 @@
           setActiveCategory(btn.dataset.catFilter, true);
           document.getElementById('menuBackdrop').classList.remove('open');
         });
+      });
+
+      document.getElementById('resetFilterAllBtn').addEventListener('click', () => {
+        setActiveCategory('all', false);
       });
 
       document.getElementById('globalSearchInput').addEventListener('input', e => {
@@ -3750,17 +3911,17 @@
         });
       });
 
-      document.getElementById('logoFileInput').addEventListener('change', e => {
+      document.getElementById('logoFileInput').addEventListener('change', async e => {
         if (!isAdminUser()) return;
         const file = e.target.files && e.target.files[0];
-        handleLogoFileSelection(file);
+        await handleLogoFileSelection(file);
         e.target.value = '';
       });
 
-      document.getElementById('panelLogoFileInput').addEventListener('change', e => {
+      document.getElementById('panelLogoFileInput').addEventListener('change', async e => {
         if (!isAdminUser()) return;
         const file = e.target.files && e.target.files[0];
-        handleLogoFileSelection(file);
+        await handleLogoFileSelection(file);
         e.target.value = '';
       });
 
@@ -3784,18 +3945,17 @@
         setLogoValue('');
       });
 
-      document.getElementById('prodGalleryInput').addEventListener('change', e => {
+      document.getElementById('prodGalleryInput').addEventListener('change', async e => {
         if (!isAdminUser()) return;
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
-        files.forEach(file => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            formGalleryImages.push(String(reader.result || ''));
-            renderFormGalleryPreview();
-          };
-          reader.readAsDataURL(file);
-        });
+        for (const file of files) {
+          const compressed = await compressImageFile(file, 720, 0.78, false);
+          if (compressed) {
+            formGalleryImages.push(compressed);
+          }
+        }
+        renderFormGalleryPreview();
         e.target.value = '';
       });
 
@@ -3822,14 +3982,13 @@
 
         if (!name) return;
 
-        showProductsSection = true;
-        localStorage.setItem(STORAGE_KEYS.showProducts, 'true');
+        const nextProducts = products.slice();
 
         if (editId) {
-          const idx = products.findIndex(p => p.id === editId);
+          const idx = nextProducts.findIndex(p => p.id === editId);
           if (idx >= 0) {
-            products[idx] = {
-              ...products[idx],
+            nextProducts[idx] = {
+              ...nextProducts[idx],
               name,
               category,
               priceDzd,
@@ -3839,10 +3998,9 @@
               hasCustomPrint,
               images: formGalleryImages.slice()
             };
-            showToast('تم تحديث المنتج وحفظه');
           }
         } else {
-          products.unshift({
+          nextProducts.unshift({
             id: 'prod-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
             name,
             category,
@@ -3853,12 +4011,22 @@
             hasCustomPrint,
             images: formGalleryImages.slice()
           });
-          showToast(isPinned ? 'تمت إضافة المنتج وتثبيته في الواجهة' : 'تمت إضافة المنتج وحفظه');
         }
 
-        saveJSON(STORAGE_KEYS.products, products);
+        if (!saveJSON(STORAGE_KEYS.products, nextProducts)) {
+          return;
+        }
+
+        products = nextProducts;
+        showProductsSection = true;
+        saveString(STORAGE_KEYS.showProducts, 'true');
+
         resetProductForm();
+        setActiveCategory('all', false);
         syncAdminMode();
+        showToast(editId
+          ? 'تم تحديث المنتج وحفظه'
+          : `تمت إضافة «${name}» إلى كل المنتجات و${CATEGORY_LABELS[category] || category}`);
       });
 
       document.getElementById('cancelEditBtn').addEventListener('click', resetProductForm);
@@ -3924,7 +4092,7 @@
           if (!prod) return;
           document.getElementById('editProductId').value = prod.id;
           document.getElementById('prodName').value = prod.name || '';
-          document.getElementById('prodCategory').value = prod.category || 'all';
+          document.getElementById('prodCategory').value = prod.category || 'boxes-coffee';
           document.getElementById('prodPrice').value = Number(prod.priceDzd) || 0;
           document.getElementById('prodStock').value = prod.stock || '';
           document.getElementById('prodDesc').value = prod.desc || '';
@@ -4029,7 +4197,7 @@
         renderAddonsEditorSlots();
       });
 
-      document.getElementById('addonsSlotsEditor').addEventListener('change', e => {
+      document.getElementById('addonsSlotsEditor').addEventListener('change', async e => {
         if (!isAdminUser()) return;
         if (!e.target.classList.contains('addon-file-input')) return;
         const card = e.target.closest('.addon-slot-card');
@@ -4038,15 +4206,14 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         checkoutAddons = collectAddonsFromEditor();
-        const reader = new FileReader();
-        reader.onload = () => {
+        const compressed = await compressImageFile(file, 420, 0.78, false);
+        if (compressed) {
           checkoutAddons[idx] = {
             ...(checkoutAddons[idx] || { title: '', priceDzd: 0 }),
-            img: String(reader.result || '')
+            img: compressed
           };
           renderAddonsEditorSlots();
-        };
-        reader.readAsDataURL(file);
+        }
       });
 
       document.getElementById('addonsSlotsEditor').addEventListener('click', e => {
@@ -4062,8 +4229,9 @@
 
       document.getElementById('saveAddonsConfigBtn').addEventListener('click', () => {
         if (!isAdminUser()) return;
-        checkoutAddons = collectAddonsFromEditor();
-        saveJSON(STORAGE_KEYS.addons, checkoutAddons);
+        const nextAddons = collectAddonsFromEditor();
+        if (!saveJSON(STORAGE_KEYS.addons, nextAddons)) return;
+        checkoutAddons = nextAddons;
         renderCheckoutAddonsSection();
         showToast('تم حفظ إضافات إتمام الطلبية');
       });
@@ -4312,7 +4480,7 @@
         }
 
         currentUserEmail = user.email;
-        localStorage.setItem(STORAGE_KEYS.session, currentUserEmail);
+        saveString(STORAGE_KEYS.session, currentUserEmail);
         syncAdminMode();
         renderAccountModal();
         showToast(isAdminEmail ? 'تم تفعيل وضع الأدمن' : `مرحباً بكِ (${user.customerId})`);
@@ -4348,7 +4516,7 @@
 
         saveJSON(STORAGE_KEYS.users, users);
         currentUserEmail = newUser.email;
-        localStorage.setItem(STORAGE_KEYS.session, currentUserEmail);
+        saveString(STORAGE_KEYS.session, currentUserEmail);
         syncAdminMode();
         renderAccountModal();
         showToast(`تم إنشاء حسابكِ برقم ${newUser.customerId}`);
@@ -4368,7 +4536,7 @@
         user.phone = formatDzPhoneDisplay(document.getElementById('profPhone').value);
         user.address = document.getElementById('profAddress').value.trim();
         currentUserEmail = user.email;
-        localStorage.setItem(STORAGE_KEYS.session, currentUserEmail);
+        saveString(STORAGE_KEYS.session, currentUserEmail);
         saveJSON(STORAGE_KEYS.users, users);
         syncAdminMode();
         renderAccountModal();
@@ -4392,7 +4560,7 @@
         if (user) user.isVerifiedAdmin = false;
         saveJSON(STORAGE_KEYS.users, users);
         currentUserEmail = '';
-        localStorage.removeItem(STORAGE_KEYS.session);
+        saveString(STORAGE_KEYS.session, '');
         syncAdminMode();
         renderAccountModal();
         showToast('تم تسجيل الخروج');
@@ -4424,21 +4592,20 @@
         }
       });
 
-      document.getElementById('poImagesInput').addEventListener('change', e => {
+      document.getElementById('poImagesInput').addEventListener('change', async e => {
         const files = Array.from(e.target.files || []);
-        files.forEach(file => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            preorderUploadedImages.push(String(reader.result || ''));
-            document.getElementById('poImagesPreview').innerHTML = preorderUploadedImages.map((src, i) => `
-              <div class="thumb-item">
-                <img src="${escapeHtml(src)}" alt="" />
-                <button type="button" class="thumb-remove-btn" data-rem-po-img="${i}">&times;</button>
-              </div>
-            `).join('');
-          };
-          reader.readAsDataURL(file);
-        });
+        for (const file of files) {
+          const compressed = await compressImageFile(file, 640, 0.78, false);
+          if (compressed) {
+            preorderUploadedImages.push(compressed);
+          }
+        }
+        document.getElementById('poImagesPreview').innerHTML = preorderUploadedImages.map((src, i) => `
+          <div class="thumb-item">
+            <img src="${escapeHtml(src)}" alt="" />
+            <button type="button" class="thumb-remove-btn" data-rem-po-img="${i}">&times;</button>
+          </div>
+        `).join('');
         e.target.value = '';
       });
 
