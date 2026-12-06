@@ -83,6 +83,30 @@
       display: flex !important;
     }
 
+    .admin-route-banner {
+      display: none;
+      background: #FFF0F5;
+      border-bottom: 1px solid #F3C4D6;
+      padding: 0.45rem 1rem;
+      font-size: 0.78rem;
+      color: var(--swatch-rose-deep);
+      font-weight: 600;
+    }
+
+    body.is-admin-route .admin-route-banner {
+      display: block;
+    }
+
+    .admin-route-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
     .ltr-phrase {
       direction: ltr;
       unicode-bidi: isolate;
@@ -503,6 +527,28 @@
     .admin-side-hint {
       font-size: 0.75rem;
       color: var(--ink-muted);
+    }
+
+    .route-box {
+      background: var(--swatch-warm-cream);
+      border: 1px solid var(--line-subtle);
+      border-radius: 10px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .route-url-code {
+      font-size: 0.72rem;
+      background: var(--bg-white);
+      border: 1px solid var(--line-subtle);
+      border-radius: 7px;
+      padding: 0.38rem 0.5rem;
+      word-break: break-all;
+      color: var(--ink-dark);
+      direction: ltr;
+      text-align: left;
     }
 
     .logo-input-row {
@@ -1876,6 +1922,16 @@
 </head>
 <body data-lang="ar">
 
+  <div class="admin-route-banner" id="adminRouteBanner">
+    <div class="admin-route-banner-inner">
+      <span>مسار الأدمن مفصول (<span class="ltr-phrase">?admin=1</span>) — بصلاحيات الإدارة الكاملة</span>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+        <button type="button" class="link-pill" id="bannerCopyAdminLinkBtn">نسخ رابط الأدمن</button>
+        <button type="button" class="link-pill" id="bannerSwitchCustomerViewBtn">العودة لرابط الزبائن</button>
+      </div>
+    </div>
+  </div>
+
   <header class="store-header">
     <div class="search-strip">
       <div class="search-box">
@@ -2006,8 +2062,23 @@
       </nav>
 
       <div class="admin-side-box admin-only-flex" id="adminSideBox">
-        <span class="admin-side-title">إعدادات الأدمن والشعار</span>
-        <span class="admin-side-hint">تغيير شعار المتجر، التحكم بظهور قسم المنتجات، إضافة منتجات، وإرسال النقاط عبر ID الحساب.</span>
+        <span class="admin-side-title">فصل الروابط وإعدادات الأدمن</span>
+        <span class="admin-side-hint">رابط الزبائن مستقل عن رابط الأدمن (?admin=1).</span>
+
+        <div class="route-box">
+          <span style="font-size:0.75rem;font-weight:700;">رابط الزبائن:</span>
+          <div class="route-url-code" id="customerRouteUrlText"></div>
+          <div class="logo-input-row">
+            <button type="button" class="logo-mini-btn" style="flex:1;" id="copyCustomerLinkBtn">نسخ رابط الزبائن</button>
+            <button type="button" class="logo-mini-btn" style="flex:1;" id="goCustomerRouteBtn">فتح واجهة الزبائن</button>
+          </div>
+
+          <span style="font-size:0.75rem;font-weight:700;margin-top:0.25rem;">رابط الأدمن (الخاص):</span>
+          <div class="route-url-code" id="adminRouteUrlText"></div>
+          <div class="logo-input-row">
+            <button type="button" class="logo-mini-btn" style="flex:1;" id="copyAdminLinkBtn">نسخ رابط الأدمن</button>
+          </div>
+        </div>
 
         <div class="logo-input-row">
           <input
@@ -2077,10 +2148,10 @@
 
         <div class="products-grid" id="productsGrid"></div>
 
-        <!-- لوحة الأدمن: يتحكم منها الأدمن في ظهور أو غياب قسم المنتجات، إضافة المنتجات، النقاط، والإضافات -->
+        <!-- لوحة الأدمن: صلاحيات الإدارة الكاملة والمفصولة عن الزبائن -->
         <div class="manual-panel admin-only" id="manualProductPanel">
           <h3 id="formPanelTitle">إدارة قسم المنتجات وإضافة منتج جديد</h3>
-          <p>تحكمي في ظهور أو غياب قسم «المنتجات» للزوار، وأضيفي المنتجات يدوياً لتظهر في الواجهة.</p>
+          <p>صلاحيات الأدمن: التحكم بظهور أو غياب قسم «المنتجات»، إضافة وتعديل وحذف المنتجات، إرسال النقاط عبر ID الحساب، وضبط الإضافات.</p>
 
           <div style="background:#FFF9FB;border:1px solid var(--swatch-blush-light);border-radius:10px;padding:0.7rem 0.85rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;font-weight:700;color:var(--ink-dark);">
@@ -2366,7 +2437,7 @@
     </div>
   </div>
 
-  <!-- Account Modal (Login / Register + Customer ID + Points) -->
+  <!-- Account Modal (Login / Register + Admin Gate + Customer ID + Points) -->
   <div class="overlay-backdrop" id="accountBackdrop">
     <div class="modal-card">
       <div class="side-menu-head" style="margin-bottom:0.85rem;">
@@ -2583,6 +2654,8 @@
   <script>
     (function () {
       const STORE_EMAIL = 'yourmazaj.alg@gmail.com';
+      const ADMIN_PASS_KEY = 'mazaj_admin_pass_v1';
+      const DEFAULT_ADMIN_PASS = 'MazajAdmin2026';
       const CUSTOM_PRINT_SMALL_NOTE = 'إذا لم يكن لديكِ تصميم، يمكنني تصميمه لكِ ويمكنكِ التواصل معي عبر صفحتي لمزيد من التفاصيل.';
       const STORAGE_KEYS = {
         products: 'mazaj_products_clean_v1',
@@ -2663,6 +2736,48 @@
       let detailProductId = null;
       let detailSlideIndex = 0;
 
+      function isAdminRoute() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('admin') === '1' || window.location.hash.toLowerCase() === '#admin';
+      }
+
+      function getCustomerRouteUrl() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('admin');
+        if (url.hash.toLowerCase() === '#admin') url.hash = '';
+        return url.toString();
+      }
+
+      function getAdminRouteUrl() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('admin', '1');
+        return url.toString();
+      }
+
+      function getAdminPassword() {
+        return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PASS;
+      }
+
+      function updateRouteLabels() {
+        const custUrl = getCustomerRouteUrl();
+        const admUrl = getAdminRouteUrl();
+        const custEl = document.getElementById('customerRouteUrlText');
+        const admEl = document.getElementById('adminRouteUrlText');
+        if (custEl) custEl.textContent = custUrl;
+        if (admEl) admEl.textContent = admUrl;
+        document.body.classList.toggle('is-admin-route', isAdminRoute());
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => {
+            showToast(text);
+          });
+        } else {
+          showToast(text);
+        }
+      }
+
       function showToast(msg) {
         const toast = document.getElementById('toastNote');
         toast.textContent = msg;
@@ -2717,12 +2832,13 @@
 
       function isAdminUser() {
         const user = getCurrentUser();
-        return !!(user && String(user.email || '').toLowerCase() === STORE_EMAIL.toLowerCase());
+        return !!(user && String(user.email || '').toLowerCase() === STORE_EMAIL.toLowerCase() && user.isVerifiedAdmin === true);
       }
 
       function syncAdminMode() {
         const isAdmin = isAdminUser();
         document.body.classList.toggle('is-admin-mode', isAdmin);
+        updateRouteLabels();
         const chk = document.getElementById('adminShowProductsSectionChk');
         if (chk) chk.checked = showProductsSection;
         const statusEl = document.getElementById('productsVisibilityStatusText');
@@ -3237,7 +3353,7 @@
         if (!user) {
           loggedOutView.style.display = 'block';
           loggedInView.style.display = 'none';
-          document.getElementById('menuAccountStatus').textContent = 'أهلاً بكِ في يور مزاج';
+          document.getElementById('menuAccountStatus').textContent = isAdminRoute() ? 'دخول الأدمن (?admin=1)' : 'أهلاً بكِ في يور مزاج';
           return;
         }
 
@@ -3250,7 +3366,9 @@
 
         loggedOutView.style.display = 'none';
         loggedInView.style.display = 'block';
-        document.getElementById('menuAccountStatus').textContent = `${user.name} (${user.customerId})`;
+        document.getElementById('menuAccountStatus').textContent = isAdminUser()
+          ? `أدمن — ${user.customerId}`
+          : `${user.name} (${user.customerId})`;
 
         const pts = Number(user.points) || 0;
         const goal = 100;
@@ -3397,7 +3515,28 @@
         }).catch(() => {});
       }
 
+      document.getElementById('bannerCopyAdminLinkBtn').addEventListener('click', () => {
+        copyTextToClipboard(getAdminRouteUrl(), 'تم نسخ رابط الأدمن');
+      });
+      document.getElementById('copyAdminLinkBtn').addEventListener('click', () => {
+        copyTextToClipboard(getAdminRouteUrl(), 'تم نسخ رابط الأدمن');
+      });
+      document.getElementById('copyCustomerLinkBtn').addEventListener('click', () => {
+        copyTextToClipboard(getCustomerRouteUrl(), 'تم نسخ رابط الزبائن');
+      });
+      document.getElementById('bannerSwitchCustomerViewBtn').addEventListener('click', () => {
+        window.location.href = getCustomerRouteUrl();
+      });
+      document.getElementById('goCustomerRouteBtn').addEventListener('click', () => {
+        window.location.href = getCustomerRouteUrl();
+      });
+
+      window.addEventListener('hashchange', () => {
+        updateRouteLabels();
+      });
+
       document.getElementById('adminShowProductsSectionChk').addEventListener('change', e => {
+        if (!isAdminUser()) return;
         showProductsSection = Boolean(e.target.checked);
         localStorage.setItem(STORAGE_KEYS.showProducts, String(showProductsSection));
         syncAdminMode();
@@ -3445,16 +3584,19 @@
       });
 
       document.getElementById('toggleAdminPanelBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
         const panel = document.getElementById('manualProductPanel');
         panel.scrollIntoView({ behavior: 'smooth' });
       });
 
       document.getElementById('menuJumpAdminBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
         document.getElementById('menuBackdrop').classList.remove('open');
         document.getElementById('manualProductPanel').scrollIntoView({ behavior: 'smooth' });
       });
 
       document.getElementById('menuJumpPointsBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
         document.getElementById('menuBackdrop').classList.remove('open');
         document.getElementById('adminPointsSection').scrollIntoView({ behavior: 'smooth' });
       });
@@ -3474,6 +3616,7 @@
       });
 
       document.getElementById('applyLogoUrlBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
         customLogo = document.getElementById('logoUrlInput').value.trim();
         localStorage.setItem(STORAGE_KEYS.logo, customLogo);
         applyLogo();
@@ -3481,6 +3624,7 @@
       });
 
       document.getElementById('logoFileInput').addEventListener('change', e => {
+        if (!isAdminUser()) return;
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -3495,6 +3639,7 @@
       });
 
       document.getElementById('resetLogoBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
         customLogo = '';
         document.getElementById('logoUrlInput').value = '';
         localStorage.removeItem(STORAGE_KEYS.logo);
@@ -3503,6 +3648,7 @@
       });
 
       document.getElementById('prodGalleryInput').addEventListener('change', e => {
+        if (!isAdminUser()) return;
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
         files.forEach(file => {
@@ -3517,6 +3663,7 @@
       });
 
       document.getElementById('prodGalleryPreview').addEventListener('click', e => {
+        if (!isAdminUser()) return;
         const remBtn = e.target.closest('[data-rem-form-img]');
         if (!remBtn) return;
         const idx = Number(remBtn.dataset.remFormImg);
@@ -3526,6 +3673,7 @@
 
       document.getElementById('productForm').addEventListener('submit', e => {
         e.preventDefault();
+        if (!isAdminUser()) return;
         const editId = document.getElementById('editProductId').value.trim();
         const name = document.getElementById('prodName').value.trim();
         const category = document.getElementById('prodCategory').value;
@@ -3615,6 +3763,7 @@
         const editBtn = e.target.closest('[data-edit-prod]');
         if (editBtn) {
           e.stopPropagation();
+          if (!isAdminUser()) return;
           const prod = products.find(p => p.id === editBtn.dataset.editProd);
           if (!prod) return;
           document.getElementById('editProductId').value = prod.id;
@@ -3636,6 +3785,7 @@
         const delBtn = e.target.closest('[data-del-prod]');
         if (delBtn) {
           e.stopPropagation();
+          if (!isAdminUser()) return;
           const pid = delBtn.dataset.delProd;
           products = products.filter(p => p.id !== pid);
           favs = favs.filter(id => id !== pid);
@@ -3683,6 +3833,7 @@
       });
 
       document.getElementById('sendPointsToIdBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
         const targetId = document.getElementById('adminTargetCustomerId').value.trim().toUpperCase();
         const amount = Number(document.getElementById('adminPointsAmount').value) || 0;
         if (!targetId || amount <= 0) {
@@ -3710,11 +3861,13 @@
       });
 
       document.getElementById('addonsCountSelect').addEventListener('change', () => {
+        if (!isAdminUser()) return;
         checkoutAddons = collectAddonsFromEditor();
         renderAddonsEditorSlots();
       });
 
       document.getElementById('addonsSlotsEditor').addEventListener('change', e => {
+        if (!isAdminUser()) return;
         if (!e.target.classList.contains('addon-file-input')) return;
         const card = e.target.closest('.addon-slot-card');
         if (!card) return;
@@ -3734,6 +3887,7 @@
       });
 
       document.getElementById('addonsSlotsEditor').addEventListener('click', e => {
+        if (!isAdminUser()) return;
         if (!e.target.classList.contains('addon-clear-img-btn')) return;
         const card = e.target.closest('.addon-slot-card');
         if (!card) return;
@@ -3744,6 +3898,7 @@
       });
 
       document.getElementById('saveAddonsConfigBtn').addEventListener('click', () => {
+        if (!isAdminUser()) return;
         checkoutAddons = collectAddonsFromEditor();
         saveJSON(STORAGE_KEYS.addons, checkoutAddons);
         renderCheckoutAddonsSection();
@@ -3957,36 +4112,58 @@
         e.preventDefault();
         const email = document.getElementById('loginEmail').value.trim();
         const password = document.getElementById('loginPassword').value;
+        const isAdminEmail = email.toLowerCase() === STORE_EMAIL.toLowerCase();
+
+        if (isAdminEmail) {
+          if (!isAdminRoute()) {
+            showToast('دخول الأدمن يتم من رابط الأدمن المخصص (?admin=1)');
+            return;
+          }
+          if (password !== getAdminPassword()) {
+            showToast('كلمة مرور الأدمن غير صحيحة');
+            return;
+          }
+        }
+
         let user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
         if (!user) {
           user = {
-            name: email.split('@')[0] || 'حسابي',
+            name: isAdminEmail ? 'Your MAZAJ Admin' : (email.split('@')[0] || 'حسابي'),
             email,
             phone: '',
             address: '',
             password,
-            customerId: generateCustomerId(),
+            customerId: isAdminEmail ? 'ADMIN-01' : generateCustomerId(),
             points: 0,
-            pointsHistory: []
+            pointsHistory: [],
+            isVerifiedAdmin: isAdminEmail
           };
           users.push(user);
           saveJSON(STORAGE_KEYS.users, users);
-        } else if (!user.customerId) {
-          user.customerId = generateCustomerId();
+        } else {
+          if (!user.customerId) {
+            user.customerId = isAdminEmail ? 'ADMIN-01' : generateCustomerId();
+          }
+          user.isVerifiedAdmin = isAdminEmail;
           saveJSON(STORAGE_KEYS.users, users);
         }
+
         currentUserEmail = user.email;
         localStorage.setItem(STORAGE_KEYS.session, currentUserEmail);
         syncAdminMode();
         renderAdminCustomersHelper();
         renderAccountModal();
-        showToast(`مرحباً بكِ (${user.customerId})`);
+        showToast(isAdminEmail ? 'تم تفعيل وضع الأدمن' : `مرحباً بكِ (${user.customerId})`);
       });
 
       document.getElementById('registerAccountForm').addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('regName').value.trim();
         const email = document.getElementById('regEmail').value.trim();
+        if (email.toLowerCase() === STORE_EMAIL.toLowerCase()) {
+          showToast('هذا البريد مخصص لحساب الأدمن');
+          return;
+        }
         const phone = formatDzPhoneDisplay(document.getElementById('regPhone').value);
         const address = document.getElementById('regAddress').value.trim();
         const password = document.getElementById('regPassword').value;
@@ -4000,7 +4177,8 @@
           password,
           customerId: existingIdx >= 0 && users[existingIdx].customerId ? users[existingIdx].customerId : generateCustomerId(),
           points: existingIdx >= 0 ? (Number(users[existingIdx].points) || 0) : 0,
-          pointsHistory: existingIdx >= 0 && Array.isArray(users[existingIdx].pointsHistory) ? users[existingIdx].pointsHistory : []
+          pointsHistory: existingIdx >= 0 && Array.isArray(users[existingIdx].pointsHistory) ? users[existingIdx].pointsHistory : [],
+          isVerifiedAdmin: false
         };
 
         if (existingIdx >= 0) users[existingIdx] = newUser;
@@ -4019,8 +4197,13 @@
         e.preventDefault();
         const user = getCurrentUser();
         if (!user) return;
+        const nextEmail = document.getElementById('profEmail').value.trim();
+        if (!user.isVerifiedAdmin && nextEmail.toLowerCase() === STORE_EMAIL.toLowerCase()) {
+          showToast('لا يمكن استخدام بريد الأدمن لحساب زبون');
+          return;
+        }
         user.name = document.getElementById('profName').value.trim();
-        user.email = document.getElementById('profEmail').value.trim();
+        user.email = nextEmail;
         user.phone = formatDzPhoneDisplay(document.getElementById('profPhone').value);
         user.address = document.getElementById('profAddress').value.trim();
         currentUserEmail = user.email;
@@ -4045,6 +4228,9 @@
       document.getElementById('hubTabPointsBtn').addEventListener('click', () => switchHubTab('points'));
 
       document.getElementById('logoutAccountBtn').addEventListener('click', () => {
+        const user = getCurrentUser();
+        if (user) user.isVerifiedAdmin = false;
+        saveJSON(STORAGE_KEYS.users, users);
         currentUserEmail = '';
         localStorage.removeItem(STORAGE_KEYS.session);
         syncAdminMode();
