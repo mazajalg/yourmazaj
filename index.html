@@ -1633,7 +1633,7 @@
       border: 1px solid var(--line-subtle);
     }
 
-    /* Official Account Modal (Phone + Google + Apple + Points + My Orders) */
+    /* Official Account Modal (Algeria Phone + Google + Apple + Points + My Orders) */
     .account-tabs-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1662,7 +1662,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
 
     .oauth-btn {
@@ -1696,6 +1696,21 @@
       background: #27272A;
     }
 
+    .social-email-box {
+      background: #FFF8FB;
+      border: 1px solid var(--swatch-blush-light);
+      border-radius: 12px;
+      padding: 0.75rem;
+      margin-bottom: 0.75rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .social-email-box.open {
+      display: flex;
+    }
+
     .auth-divider-row {
       display: flex;
       align-items: center;
@@ -1721,16 +1736,20 @@
       direction: ltr;
     }
 
-    .phone-dial-select {
-      width: 96px;
-      padding: 0.55rem 0.5rem;
+    .phone-dial-badge {
+      padding: 0.55rem 0.75rem;
       border-radius: 9px;
       border: 1px solid var(--line-subtle);
       background: var(--swatch-warm-cream);
       color: var(--ink-dark);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
       flex-shrink: 0;
+      user-select: none;
     }
 
     .phone-number-field {
@@ -2375,7 +2394,7 @@
     </aside>
   </div>
 
-  <!-- Official Account Modal (Phone + Google + Apple + Points + My Orders) -->
+  <!-- Official Account Modal (Algeria Phone + Google + Apple + Points + My Orders) -->
   <div class="overlay-backdrop" id="accountBackdrop" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true">
       <div class="side-menu-head" style="margin-bottom: 0.75rem;">
@@ -2426,24 +2445,32 @@
           </button>
         </div>
 
+        <!-- Inline Social Email Form (Google / Apple without external 404) -->
+        <form class="social-email-box" id="socialEmailForm">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="socialFormTitle" style="font-size:0.84rem; color:var(--swatch-rose-deep);">المتابعة عبر حساب Google</strong>
+            <button type="button" id="closeSocialFormBtn" style="font-size:1rem; color:var(--ink-muted);">&times;</button>
+          </div>
+          <div class="field">
+            <label for="socialEmailInput" data-i18n="socialEmailLabel">البريد الإلكتروني</label>
+            <input type="email" id="socialEmailInput" required placeholder="name@gmail.com" style="direction:ltr; text-align:left;" />
+          </div>
+          <div class="field">
+            <label for="socialNameInput" data-i18n="accNameLabel">الاسم الكامل</label>
+            <input type="text" id="socialNameInput" required placeholder="الاسم الكامل" />
+          </div>
+          <button type="submit" class="pill-rose-btn" style="width:100%;" data-i18n="socialConfirmBtn">تأكيد وفتح الحساب</button>
+        </form>
+
         <div class="auth-divider-row">
-          <span data-i18n="orPhoneDivider">أو المتابعة برقم الهاتف</span>
+          <span data-i18n="orPhoneDivider">أو المتابعة برقم الهاتف (الجزائر)</span>
         </div>
 
         <form id="accountForm" style="display: flex; flex-direction: column; gap: 0.72rem;">
           <div class="field">
             <label for="accPhone" data-i18n="accPhoneLabel">رقم الهاتف</label>
             <div class="phone-input-group">
-              <select class="phone-dial-select" id="accDialCode" aria-label="Country code">
-                <option value="+213" selected>🇩🇿 +213</option>
-                <option value="+33">🇫🇷 +33</option>
-                <option value="+966">🇸🇦 +966</option>
-                <option value="+971">🇦🇪 +971</option>
-                <option value="+974">🇶🇦 +974</option>
-                <option value="+212">🇲🇦 +212</option>
-                <option value="+216">🇹🇳 +216</option>
-                <option value="+1">🇺🇸 +1</option>
-              </select>
+              <span class="phone-dial-badge" aria-label="Algeria +213">🇩🇿 +213</span>
               <input type="tel" class="phone-number-field" id="accPhone" required placeholder="550 00 00 00" />
             </div>
           </div>
@@ -2454,10 +2481,10 @@
           </div>
 
           <div class="otp-row-box" id="otpVerificationBox" style="display: none;">
-            <label for="accOtpCode" style="font-size:0.76rem; font-weight:700; color:var(--swatch-rose-deep);" data-i18n="otpSentLabel">تم إرسال رمز التحقق إلى هاتفكِ (رمز التجربة: 4829)</label>
+            <label for="accOtpCode" style="font-size:0.76rem; font-weight:700; color:var(--swatch-rose-deep);" data-i18n="otpSentLabel">أدخلي رمز التحقق المرسل لهاتفكِ (رمز التأكيد: 4829)</label>
             <div style="display:flex; gap:0.4rem; direction:ltr;">
               <input type="text" class="mini-input" id="accOtpCode" maxlength="6" placeholder="4829" style="text-align:center; font-weight:700; letter-spacing:0.15em;" />
-              <button type="button" class="pill-rose-btn" id="verifyOtpBtn" data-i18n="verifyOtpBtn">تأكيد</button>
+              <button type="button" class="pill-rose-btn" id="verifyOtpBtn" data-i18n="verifyOtpBtn">تأكيد الرمز</button>
             </div>
           </div>
 
@@ -2488,6 +2515,7 @@
       const POINTS_PER_ORDER = 20;
       const GIFT_THRESHOLD_POINTS = 100;
       const DEMO_OTP_CODE = "4829";
+      const ALGERIA_DIAL_CODE = "+213";
 
       const HEART_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
       const HEART_OUTLINE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
@@ -2617,7 +2645,9 @@
           myOrdersTab: "طلبياتي",
           continueWithGoogle: "المتابعة باستخدام Google",
           continueWithApple: "المتابعة باستخدام Apple",
-          orPhoneDivider: "أو المتابعة برقم الهاتف",
+          socialEmailLabel: "البريد الإلكتروني",
+          socialConfirmBtn: "تأكيد وفتح الحساب",
+          orPhoneDivider: "أو المتابعة برقم الهاتف (الجزائر)",
           accPhoneLabel: "رقم الهاتف",
           accNameLabel: "الاسم الكامل",
           otpSentLabel: "أدخلي رمز التحقق المرسل لهاتفكِ (رمز التأكيد: 4829)",
@@ -2740,7 +2770,9 @@
           myOrdersTab: "Mes commandes",
           continueWithGoogle: "Continuer avec Google",
           continueWithApple: "Continuer avec Apple",
-          orPhoneDivider: "Ou continuer avec un numéro",
+          socialEmailLabel: "Adresse e-mail",
+          socialConfirmBtn: "Confirmer et ouvrir le compte",
+          orPhoneDivider: "Ou continuer avec un numéro (Algérie)",
           accPhoneLabel: "Numéro de téléphone",
           accNameLabel: "Nom complet",
           otpSentLabel: "Entrez le code de vérification (code démo : 4829)",
@@ -2863,7 +2895,9 @@
           myOrdersTab: "My Orders",
           continueWithGoogle: "Continue with Google",
           continueWithApple: "Continue with Apple",
-          orPhoneDivider: "Or continue with phone number",
+          socialEmailLabel: "Email address",
+          socialConfirmBtn: "Confirm & Open Account",
+          orPhoneDivider: "Or continue with phone number (Algeria)",
           accPhoneLabel: "Phone Number",
           accNameLabel: "Full Name",
           otpSentLabel: "Enter verification code (demo code: 4829)",
@@ -2914,6 +2948,7 @@
       let searchQuery = "";
       let activeFavCategory = "ALL";
       let activeAccountTab = "profile";
+      let activeSocialProvider = null;
       let isOtpStepOpen = false;
       let isApplyingCloudData = false;
 
@@ -3295,7 +3330,7 @@
           if (account.name && !document.getElementById("chkName").value) {
             document.getElementById("chkName").value = account.name;
           }
-          if (account.contact && !document.getElementById("chkPhone").value) {
+          if (account.contact && account.provider === "phone" && !document.getElementById("chkPhone").value) {
             document.getElementById("chkPhone").value = account.contact;
           }
         } else {
@@ -4000,18 +4035,20 @@
       });
 
       const accBackdrop = document.getElementById("accountBackdrop");
+      function closeSocialForm() {
+        activeSocialProvider = null;
+        document.getElementById("socialEmailForm").classList.remove("open");
+      }
+
       function openAccount(initialTab = "profile") {
         isOtpStepOpen = false;
+        closeSocialForm();
         if (account && account.contact) {
           document.getElementById("accName").value = account.name || "";
           const rawContact = String(account.contact || "");
-          const matchDial = Array.from(document.getElementById("accDialCode").options).find((opt) =>
-            rawContact.startsWith(opt.value)
-          );
-          if (matchDial) {
-            document.getElementById("accDialCode").value = matchDial.value;
-            document.getElementById("accPhone").value = rawContact.slice(matchDial.value.length).trim();
-          } else {
+          if (rawContact.startsWith(ALGERIA_DIAL_CODE)) {
+            document.getElementById("accPhone").value = rawContact.slice(ALGERIA_DIAL_CODE.length).trim();
+          } else if (account.provider === "phone") {
             document.getElementById("accPhone").value = rawContact;
           }
         }
@@ -4038,36 +4075,73 @@
         if (e.target === accBackdrop) closeAccount();
       });
 
-      async function handleSocialSignIn(providerName) {
-        if (sbClient && sbClient.auth && typeof sbClient.auth.signInWithOAuth === "function") {
-          try {
-            const { error } = await sbClient.auth.signInWithOAuth({
-              provider: providerName,
-              options: { redirectTo: window.location.href }
-            });
-            if (!error) return;
-          } catch (_) {}
+      function openSocialEmailBox(providerName) {
+        activeSocialProvider = providerName;
+        const box = document.getElementById("socialEmailForm");
+        const titleEl = document.getElementById("socialFormTitle");
+        const emailInput = document.getElementById("socialEmailInput");
+        const nameInput = document.getElementById("socialNameInput");
+
+        if (providerName === "apple") {
+          titleEl.textContent = lang === "ar" ? "المتابعة باستخدام Apple ID" : lang === "fr" ? "Continuer avec Apple ID" : "Continue with Apple ID";
+          emailInput.placeholder = "name@icloud.com";
+        } else {
+          titleEl.textContent = lang === "ar" ? "المتابعة باستخدام Google" : lang === "fr" ? "Continuer avec Google" : "Continue with Google";
+          emailInput.placeholder = "name@gmail.com";
         }
 
-        const providerLabel = providerName === "apple" ? "Apple ID" : "Google";
-        const key = normalizeUserKey(`${providerName}_member@yourmazaj`);
-        const prev = usersDb[key] || {};
-        account = {
-          name: prev.name || `${providerLabel} Member`,
-          contact: prev.contact || `${providerLabel} Account`,
-          provider: providerName,
-          points: Number(prev.points) || getCurrentPoints()
-        };
-        if (Array.isArray(prev.orders) && prev.orders.length) {
-          myOrders = prev.orders.slice();
+        if (account && account.contact && account.contact.includes("@")) {
+          emailInput.value = account.contact;
         }
-        persistLocalCache();
-        renderAccountState();
-        toast(`${tr("toastLoggedIn")} (${providerLabel})`);
+        if (account && account.name) {
+          nameInput.value = account.name;
+        }
+
+        box.classList.add("open");
+        emailInput.focus();
       }
 
-      document.getElementById("googleSignInBtn").addEventListener("click", () => handleSocialSignIn("google"));
-      document.getElementById("appleSignInBtn").addEventListener("click", () => handleSocialSignIn("apple"));
+      document.getElementById("googleSignInBtn").addEventListener("click", () => openSocialEmailBox("google"));
+      document.getElementById("appleSignInBtn").addEventListener("click", () => openSocialEmailBox("apple"));
+      document.getElementById("closeSocialFormBtn").addEventListener("click", closeSocialForm);
+
+      document.getElementById("socialEmailForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById("socialEmailInput").value.trim();
+        const nameVal = document.getElementById("socialNameInput").value.trim();
+        if (!emailVal || !nameVal) return;
+
+        const key = normalizeUserKey(emailVal);
+        const prevRecord = usersDb[key] || {};
+        const prevPts =
+          account && normalizeUserKey(account.contact) === key
+            ? getCurrentPoints()
+            : Number(prevRecord.points) || getCurrentPoints();
+
+        account = {
+          name: nameVal,
+          contact: emailVal,
+          provider: activeSocialProvider || "google",
+          points: prevPts
+        };
+        if (Array.isArray(prevRecord.orders) && prevRecord.orders.length) {
+          myOrders = prevRecord.orders.slice();
+        }
+        if (Array.isArray(prevRecord.favs) && prevRecord.favs.length) {
+          favs = Array.from(new Set([...favs, ...prevRecord.favs]));
+        }
+        if (Array.isArray(prevRecord.cart) && prevRecord.cart.length && !cart.length) {
+          cart = prevRecord.cart.slice();
+        }
+
+        closeSocialForm();
+        persistLocalCache();
+        renderAccountState();
+        renderProducts();
+        renderFavoritesDrawer();
+        renderCart();
+        toast(tr("toastLoggedIn"));
+      });
 
       function finalizePhoneAccount(fullPhone, nameInput) {
         const key = normalizeUserKey(fullPhone);
@@ -4106,9 +4180,11 @@
         syncCurrentUserToDb();
         account = null;
         isOtpStepOpen = false;
+        closeSocialForm();
         localStorage.removeItem(KEY_ACCOUNT);
         localStorage.setItem(KEY_USERS_DB, JSON.stringify(usersDb));
         document.getElementById("accountForm").reset();
+        document.getElementById("socialEmailForm").reset();
         document.getElementById("accOtpCode").value = "";
         renderAccountState();
         toast(tr("toastLoggedOut"));
@@ -4147,19 +4223,17 @@
           toast(tr("toastOtpWrong"));
           return;
         }
-        const dial = document.getElementById("accDialCode").value;
         const rawNum = document.getElementById("accPhone").value.trim().replace(/^0+/, "");
-        const fullPhone = `${dial} ${rawNum}`.trim();
+        const fullPhone = `${ALGERIA_DIAL_CODE} ${rawNum}`.trim();
         const nameInput = document.getElementById("accName").value.trim();
         finalizePhoneAccount(fullPhone, nameInput);
       });
 
       document.getElementById("accountForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const dial = document.getElementById("accDialCode").value;
         const rawNum = document.getElementById("accPhone").value.trim().replace(/^0+/, "");
         if (!rawNum) return;
-        const fullPhone = `${dial} ${rawNum}`.trim();
+        const fullPhone = `${ALGERIA_DIAL_CODE} ${rawNum}`.trim();
         const nameInput = document.getElementById("accName").value.trim();
 
         if (account && normalizeUserKey(account.contact) === normalizeUserKey(fullPhone)) {
