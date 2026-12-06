@@ -1,3 +1,10 @@
+تفضلي، هذا هو الكود الكامل والمحدّث لملف `index.html` مدمجاً بكل التعديلات المطلوبة:
+
+* **حساب بكلمة مرور بأسلوب SHEIN:** إنشاء حساب جديد بكلمة مرور أو تسجيل الدخول بحساب سابق (مع حفظ بيانات الحساب، «طلبياتي»، المفضلة، السلة، والنقاط لكل حساب بشكل مستقل).
+* **قسم «طلبياتي»:** يظهر داخل نافذة الحساب ومن القائمة الجانبية لعرض جميع الطلبات السابقة بالتاريخ والحالة والعناصر والمبلغ الإجمالي.
+* **نظام النقاط والمكافآت (20 نقطة لكل طلبية، وعند 100 نقطة هدية مجانية Surprise):** تُضاف **20 نقطة** تلقائياً بعد كل طلبية، وعند الوصول إلى **100 نقطة** يظهر زر إضافة **هدية مجانية Surprise** إلى السلة بقيمة `0` وتصفير دورة النقاط لبدء التجميع من جديد.
+
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1610,13 +1617,150 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
-      max-height: 85vh;
+      max-width: 450px;
+      max-height: 88vh;
       overflow-y: auto;
       background: var(--bg-white);
       border-radius: var(--radius-card);
       padding: 1.3rem;
       border: 1px solid var(--line-subtle);
+    }
+
+    /* Account Tabs, Password Auth, Points & My Orders */
+    .account-tabs-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .acc-tab-btn {
+      padding: 0.5rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid var(--line-subtle);
+      background: var(--swatch-warm-cream);
+      color: var(--ink-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .acc-tab-btn.active {
+      background: var(--swatch-rose-vivid);
+      border-color: var(--swatch-rose-vivid);
+      color: #FFFFFF;
+    }
+
+    .auth-mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+      background: var(--swatch-warm-cream);
+      padding: 0.25rem;
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+    }
+
+    .auth-mode-btn {
+      padding: 0.42rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .auth-mode-btn.active {
+      background: var(--bg-white);
+      color: var(--swatch-rose-deep);
+      box-shadow: 0 2px 6px rgba(37, 27, 30, 0.06);
+    }
+
+    .points-loyalty-box {
+      background: linear-gradient(135deg, #FFF7FA 0%, var(--swatch-blush-light) 100%);
+      border: 1px solid rgba(240, 90, 148, 0.35);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .points-header-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--swatch-rose-deep);
+    }
+
+    .points-progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(217, 70, 126, 0.25);
+      overflow: hidden;
+    }
+
+    .points-progress-fill {
+      height: 100%;
+      background: var(--swatch-rose-vivid);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .points-sub-hint {
+      font-size: 0.76rem;
+      color: var(--ink-dark);
+    }
+
+    .free-gift-banner {
+      background: #FFFFFF;
+      border: 1px dashed var(--swatch-rose-deep);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .my-order-card {
+      border: 1px solid var(--line-subtle);
+      border-radius: 11px;
+      padding: 0.75rem;
+      background: var(--bg-white);
+      margin-bottom: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .my-order-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .order-status-pill {
+      background: var(--swatch-warm-cream);
+      color: var(--swatch-rose-deep);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+    }
+
+    .my-order-items {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
     }
 
     /* Favorites Categorized Tabs & Groups */
@@ -1778,6 +1922,7 @@
       <nav class="menu-nav-list">
         <a href="#home" class="menu-nav-item menu-close-link" data-i18n="navHome">الرئيسية</a>
         <a href="#products" class="menu-nav-item menu-close-link" data-i18n="navProducts">المنتجات</a>
+        <button type="button" class="menu-nav-item" id="menuMyOrdersLink" data-i18n="myOrdersTab">طلبياتي</button>
         <button type="button" class="menu-nav-item" id="menuFavsLink" data-i18n="navFavs">المفضلة (مصنفة)</button>
         <a href="#what-is-mazaj" class="menu-nav-item menu-close-link" data-i18n="navMazaj">What's Mazaj</a>
         <a href="#customer-service" class="menu-nav-item menu-close-link" data-i18n="navSupport">خدمة العملاء</a>
@@ -2152,24 +2297,63 @@
     </aside>
   </div>
 
-  <!-- Account / Login Modal -->
+  <!-- Account, Password Auth, Points & My Orders Modal -->
   <div class="overlay-backdrop" id="accountBackdrop" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true">
-      <div class="side-menu-head" style="margin-bottom: 0.85rem;">
-        <strong data-i18n="accountModalTitle">فتح حساب / تسجيل الدخول</strong>
+      <div class="side-menu-head" style="margin-bottom: 0.75rem;">
+        <strong data-i18n="accountModalTitle">حسابي وطلباتي</strong>
         <button type="button" class="close-square-btn" id="closeAccountBtn">&times;</button>
       </div>
-      <form id="accountForm" style="display: flex; flex-direction: column; gap: 0.75rem;">
-        <div class="field">
-          <label for="accName" data-i18n="accNameLabel">الاسم الكامل</label>
-          <input type="text" id="accName" required />
+
+      <!-- Loyalty Points Box -->
+      <div class="points-loyalty-box" id="loyaltyPointsBox">
+        <div class="points-header-line">
+          <span data-i18n="pointsTitle">نقاط مزاج (المكافآت)</span>
+          <span id="pointsCounterLabel">0 / 100</span>
         </div>
-        <div class="field">
-          <label for="accEmailOrPhone" data-i18n="accContactLabel">البريد الإلكتروني أو الهاتف</label>
-          <input type="text" id="accEmailOrPhone" required />
+        <div class="points-progress-track">
+          <div class="points-progress-fill" id="pointsProgressBar" style="width: 0%;"></div>
         </div>
-        <button type="submit" class="pill-rose-btn" style="padding: 0.6rem;" data-i18n="accSaveBtn">حفظ الحساب</button>
-      </form>
+        <p class="points-sub-hint" id="pointsHintText"></p>
+        <div class="free-gift-banner" id="freeGiftClaimBox" style="display: none;">
+          <span style="font-size:0.78rem; font-weight:700; color:var(--swatch-rose-deep);" data-i18n="freeGiftUnlockedMsg">مبروك! استحققتِ هدية مجانية Surprise (100 نقطة)</span>
+          <button type="button" class="pill-rose-btn" id="claimFreeGiftBtn" data-i18n="claimGiftBtn">إضافة الهدية للسلة</button>
+        </div>
+      </div>
+
+      <!-- Tabs: Profile vs My Orders -->
+      <div class="account-tabs-row">
+        <button type="button" class="acc-tab-btn active" id="accTabProfileBtn" data-acc-tab="profile" data-i18n="accountTabProfile">بيانات الحساب</button>
+        <button type="button" class="acc-tab-btn" id="accTabOrdersBtn" data-acc-tab="orders" data-i18n="myOrdersTab">طلبياتي</button>
+      </div>
+
+      <div id="accProfileView">
+        <div class="auth-mode-switch" id="authModeSwitch">
+          <button type="button" class="auth-mode-btn active" id="modeRegisterBtn" data-auth-mode="register" data-i18n="createAccountTab">إنشاء حساب جديد</button>
+          <button type="button" class="auth-mode-btn" id="modeLoginBtn" data-auth-mode="login" data-i18n="signInExistingTab">تسجيل دخول</button>
+        </div>
+
+        <form id="accountForm" style="display: flex; flex-direction: column; gap: 0.72rem;">
+          <div class="field" id="accNameFieldWrap">
+            <label for="accName" data-i18n="accNameLabel">الاسم الكامل</label>
+            <input type="text" id="accName" required placeholder="الاسم الكامل" />
+          </div>
+          <div class="field">
+            <label for="accEmailOrPhone" data-i18n="accContactLabel">البريد الإلكتروني أو رقم الهاتف</label>
+            <input type="text" id="accEmailOrPhone" required placeholder="example@mail.com / 05..." />
+          </div>
+          <div class="field">
+            <label for="accPassword" data-i18n="accPasswordLabel">كلمة المرور</label>
+            <input type="password" id="accPassword" required minlength="4" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="pill-rose-btn" id="accSubmitBtn" style="padding: 0.6rem;" data-i18n="accCreateBtn">إنشاء الحساب وحفظه</button>
+          <button type="button" class="link-pill" id="logoutAccountBtn" style="display: none; text-align: center;" data-i18n="logoutBtn">تسجيل الخروج</button>
+        </form>
+      </div>
+
+      <div id="accOrdersView" style="display: none;">
+        <div id="myOrdersListContainer"></div>
+      </div>
     </div>
   </div>
 
@@ -2185,6 +2369,9 @@
       const SUPABASE_KEY = "sb_publishable_nUAPuWLgVeYmHRojmPKF-w_4REDCwRL";
       const SUPABASE_TABLE = "Mazaj store";
       const STORE_STATE_ROW_ID = 1;
+
+      const POINTS_PER_ORDER = 20;
+      const GIFT_THRESHOLD_POINTS = 100;
 
       const sbClient =
         window.supabase && typeof window.supabase.createClient === "function"
@@ -2210,7 +2397,9 @@
       const KEY_FAVS = `mazaj_ref_favs_${ROLE_SCOPE}_v4`;
       const KEY_LANG = "mazaj_ref_lang_v4";
       const KEY_CURRENCY = "mazaj_ref_currency_v4";
-      const KEY_ACCOUNT = "mazaj_ref_account_v4";
+      const KEY_ACCOUNT = `mazaj_ref_account_${ROLE_SCOPE}_v5`;
+      const KEY_USERS_DB = "mazaj_users_accounts_db_v1";
+      const KEY_MY_ORDERS = `mazaj_my_orders_${ROLE_SCOPE}_v1`;
       const KEY_CUSTOM_LOGO = "mazaj_custom_logo_v4";
       const KEY_STORE_CFG = "mazaj_store_cfg_v4";
       const CURRENCIES = ["$", "€", "DZD"];
@@ -2265,6 +2454,8 @@
           clearCartBtn: "تفريغ السلة",
           subtotalLabel: "المجموع",
           addonBadge: "إضافة",
+          freeGiftBadge: "هدية مجانية Surprise",
+          freeGiftItemName: "هدية مجانية من مزاج Surprise (مكافأة 100 نقطة)",
           toastMovedToFav: "تم نقل المنتج إلى المفضلة",
           toastRemovedFromCart: "تم حذف المنتج من السلة",
           toastDoubledOrder: "تمت مضاعفة الطلبية (×2)",
@@ -2302,18 +2493,36 @@
           cartNotePlaceholder: "ملاحظات إضافية...",
           submitOrderBtn: "تأكيد وإرسال الطلب",
           copySummaryBtn: "نسخ ملخص الطلب",
-          accountModalTitle: "فتح حساب / تسجيل الدخول",
+          accountModalTitle: "حسابي وطلباتي",
+          accountTabProfile: "بيانات الحساب",
+          myOrdersTab: "طلبياتي",
+          createAccountTab: "إنشاء حساب جديد",
+          signInExistingTab: "تسجيل دخول",
+          pointsTitle: "نقاط مزاج (المكافآت)",
+          pointsProgressHint: "كل طلبية = 20 نقطة. اجمعي 100 نقطة (5 طلبات) لتحصلي على هدية مجانية Surprise! متبقي {rem} نقطة.",
+          freeGiftUnlockedMsg: "مبروك! استحققتِ هدية مجانية Surprise (100 نقطة)",
+          claimGiftBtn: "إضافة الهدية للسلة",
+          myOrdersEmpty: "لا توجد طلبات مسجلة في حسابكِ بعد.",
+          orderStatusConfirmed: "تم إرسال الطلب",
           accNameLabel: "الاسم الكامل",
-          accContactLabel: "البريد الإلكتروني أو الهاتف",
-          accSaveBtn: "حفظ الحساب",
+          accContactLabel: "البريد الإلكتروني أو رقم الهاتف",
+          accPasswordLabel: "كلمة المرور",
+          accCreateBtn: "إنشاء الحساب وحفظه",
+          accLoginBtn: "تسجيل الدخول",
+          accUpdateBtn: "تحديث بيانات الحساب",
+          logoutBtn: "تسجيل الخروج",
+          toastWrongPassword: "كلمة المرور أو الحساب غير صحيح",
+          toastLoggedIn: "تم تسجيل الدخول بنجاح",
+          toastLoggedOut: "تم تسجيل الخروج",
           toastCartAdded: "تمت الإضافة إلى السلة",
           toastSaved: "تم حفظ البوكس",
           toastUpdated: "تم تحديث البوكس",
           toastDeleted: "تم حذف البوكس",
           toastCopied: "تم نسخ ملخص الطلب",
           toastSent: "تم إرسال رسالتك",
-          toastOrderSent: "تم إرسال طلبك بنجاح! سنتواصل معك قريباً.",
-          toastAccSaved: "تم حفظ بيانات الحساب",
+          toastOrderSent: "تم إرسال طلبك بنجاح وحصلتِ على +20 نقطة!",
+          toastGiftAdded: "تمت إضافة الهدية المجانية Surprise إلى السلة",
+          toastAccSaved: "تم إنشاء وحفظ حسابكِ بكلمة المرور",
           toastEmptyCart: "السلة فارغة",
           toastLogoUpdated: "تم تحديث صورة الشعار",
           toastCurrencyUpdated: "تم تحديث العملة"
@@ -2367,6 +2576,8 @@
           clearCartBtn: "Vider le panier",
           subtotalLabel: "Sous-total",
           addonBadge: "Supplément",
+          freeGiftBadge: "Surprise offerte",
+          freeGiftItemName: "Cadeau Surprise Mazaj (Palier 100 pts)",
           toastMovedToFav: "Déplacé vers les favoris",
           toastRemovedFromCart: "Article supprimé du panier",
           toastDoubledOrder: "Commande doublée (×2)",
@@ -2404,18 +2615,36 @@
           cartNotePlaceholder: "Note supplémentaire...",
           submitOrderBtn: "Confirmer et envoyer la commande",
           copySummaryBtn: "Copier le récapitulatif",
-          accountModalTitle: "Ouvrir un compte / Connexion",
+          accountModalTitle: "Mon compte & Mes commandes",
+          accountTabProfile: "Profil",
+          myOrdersTab: "Mes commandes",
+          createAccountTab: "Créer un compte",
+          signInExistingTab: "Connexion",
+          pointsTitle: "Points Mazaj (Fidélité)",
+          pointsProgressHint: "Chaque commande = 20 pts. Atteignez 100 pts (5 commandes) pour un cadeau Surprise ! Reste {rem} pts.",
+          freeGiftUnlockedMsg: "Bravo ! Cadeau Surprise débloqué (100 pts)",
+          claimGiftBtn: "Ajouter la Surprise",
+          myOrdersEmpty: "Aucune commande enregistrée pour le moment.",
+          orderStatusConfirmed: "Commande envoyée",
           accNameLabel: "Nom complet",
           accContactLabel: "E-mail ou téléphone",
-          accSaveBtn: "Enregistrer le compte",
+          accPasswordLabel: "Mot de passe",
+          accCreateBtn: "Créer le compte",
+          accLoginBtn: "Se connecter",
+          accUpdateBtn: "Mettre à jour",
+          logoutBtn: "Déconnexion",
+          toastWrongPassword: "Mot de passe ou identifiant incorrect",
+          toastLoggedIn: "Connexion réussie",
+          toastLoggedOut: "Déconnecté",
           toastCartAdded: "Ajouté au panier",
           toastSaved: "Coffret enregistré",
           toastUpdated: "Coffret mis à jour",
           toastDeleted: "Coffret supprimé",
           toastCopied: "Récapitulatif copié",
           toastSent: "Message envoyé",
-          toastOrderSent: "Commande envoyée avec succès !",
-          toastAccSaved: "Compte enregistré",
+          toastOrderSent: "Commande envoyée avec succès ! +20 points ajoutés.",
+          toastGiftAdded: "Cadeau Surprise ajouté au panier",
+          toastAccSaved: "Compte créé avec mot de passe",
           toastEmptyCart: "Le panier est vide",
           toastLogoUpdated: "Logo mis à jour",
           toastCurrencyUpdated: "Devise mise à jour"
@@ -2469,6 +2698,8 @@
           clearCartBtn: "Clear Bag",
           subtotalLabel: "Subtotal",
           addonBadge: "Add-on",
+          freeGiftBadge: "Free Surprise",
+          freeGiftItemName: "Mazaj Free Surprise Gift (100 pts Reward)",
           toastMovedToFav: "Moved to Wishlist",
           toastRemovedFromCart: "Removed from Bag",
           toastDoubledOrder: "Order doubled (×2)",
@@ -2506,18 +2737,36 @@
           cartNotePlaceholder: "Additional note...",
           submitOrderBtn: "Confirm & Place Order",
           copySummaryBtn: "Copy Order Summary",
-          accountModalTitle: "Open Account / Sign In",
+          accountModalTitle: "My Account & Orders",
+          accountTabProfile: "Profile",
+          myOrdersTab: "My Orders",
+          createAccountTab: "Create Account",
+          signInExistingTab: "Sign In",
+          pointsTitle: "Mazaj Points (Rewards)",
+          pointsProgressHint: "Each order = 20 pts. Reach 100 pts (5 orders) for a Free Surprise! {rem} pts remaining.",
+          freeGiftUnlockedMsg: "Congrats! Free Surprise unlocked (100 pts)",
+          claimGiftBtn: "Add Surprise",
+          myOrdersEmpty: "No orders recorded in your account yet.",
+          orderStatusConfirmed: "Order Placed",
           accNameLabel: "Full Name",
           accContactLabel: "Email or Phone",
-          accSaveBtn: "Save Account",
+          accPasswordLabel: "Password",
+          accCreateBtn: "Create Account",
+          accLoginBtn: "Sign In",
+          accUpdateBtn: "Update Account",
+          logoutBtn: "Log Out",
+          toastWrongPassword: "Incorrect password or account",
+          toastLoggedIn: "Signed in successfully",
+          toastLoggedOut: "Signed out",
           toastCartAdded: "Added to cart",
           toastSaved: "Box saved",
           toastUpdated: "Box updated",
           toastDeleted: "Box deleted",
           toastCopied: "Summary copied",
           toastSent: "Message sent",
-          toastOrderSent: "Order sent successfully! We will contact you shortly.",
-          toastAccSaved: "Account saved",
+          toastOrderSent: "Order sent successfully! Earned +20 points.",
+          toastGiftAdded: "Free Surprise added to your cart",
+          toastAccSaved: "Account created with password",
           toastEmptyCart: "Your cart is empty",
           toastLogoUpdated: "Logo image updated",
           toastCurrencyUpdated: "Currency updated"
@@ -2532,6 +2781,8 @@
       let products = readJson(KEY_PRODUCTS, DEFAULT_PRODUCTS);
       let cart = readJson(KEY_CART, []);
       let favs = readJson(KEY_FAVS, []);
+      let usersDb = readObject(KEY_USERS_DB, {});
+      let myOrders = readJson(KEY_MY_ORDERS, []);
       let account = readObject(KEY_ACCOUNT, null);
       let customLogo = localStorage.getItem(KEY_CUSTOM_LOGO) || "";
       let editingId = null;
@@ -2540,6 +2791,8 @@
       let selectedPayment = "cod";
       let searchQuery = "";
       let activeFavCategory = "ALL";
+      let activeAccountTab = "profile";
+      let authMode = "register";
       let isApplyingCloudData = false;
 
       function readJson(key, fallback) {
@@ -2560,12 +2813,39 @@
         }
       }
 
+      function normalizeUserKey(contact) {
+        return String(contact || "").trim().toLowerCase();
+      }
+
+      function syncCurrentUserToDb() {
+        if (!account || !account.contact) return;
+        const key = normalizeUserKey(account.contact);
+        if (!key) return;
+        usersDb[key] = {
+          name: account.name || "",
+          contact: account.contact,
+          password: account.password || "",
+          points: Number(account.points) || 0,
+          orders: Array.isArray(myOrders) ? myOrders.slice() : [],
+          favs: Array.isArray(favs) ? favs.slice() : [],
+          cart: Array.isArray(cart) ? cart.slice() : []
+        };
+      }
+
       function persistLocalCache() {
         try {
+          syncCurrentUserToDb();
           localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
           localStorage.setItem(KEY_CART, JSON.stringify(cart));
           localStorage.setItem(KEY_FAVS, JSON.stringify(favs));
+          localStorage.setItem(KEY_MY_ORDERS, JSON.stringify(myOrders));
+          localStorage.setItem(KEY_USERS_DB, JSON.stringify(usersDb));
           localStorage.setItem(KEY_STORE_CFG, JSON.stringify(storeCfg));
+          if (account) {
+            localStorage.setItem(KEY_ACCOUNT, JSON.stringify(account));
+          } else {
+            localStorage.removeItem(KEY_ACCOUNT);
+          }
           if (customLogo) {
             localStorage.setItem(KEY_CUSTOM_LOGO, customLogo);
           } else {
@@ -2574,6 +2854,24 @@
         } catch (err) {
           toast("مساحة التخزين ممتلئة، جربي صور أقل أو أصغر");
         }
+      }
+
+      function getCurrentPoints() {
+        if (account && typeof account.points === "number") {
+          return Math.max(0, account.points);
+        }
+        return (myOrders.length * POINTS_PER_ORDER) % GIFT_THRESHOLD_POINTS;
+      }
+
+      function setCurrentPoints(nextPts) {
+        const safePts = Math.max(0, Number(nextPts) || 0);
+        if (!account) {
+          account = { name: "", contact: "", password: "", points: safePts };
+        } else {
+          account.points = safePts;
+        }
+        persistLocalCache();
+        renderAccountState();
       }
 
       async function pushCatalogToSupabase() {
@@ -2795,12 +3093,91 @@
         }
       }
 
+      function renderLoyaltyWidget() {
+        const pts = getCurrentPoints();
+        const cappedPts = Math.min(GIFT_THRESHOLD_POINTS, pts);
+        const pct = Math.round((cappedPts / GIFT_THRESHOLD_POINTS) * 100);
+        const rem = Math.max(0, GIFT_THRESHOLD_POINTS - pts);
+
+        document.getElementById("pointsCounterLabel").textContent = `${pts} / ${GIFT_THRESHOLD_POINTS}`;
+        document.getElementById("pointsProgressBar").style.width = `${pct}%`;
+        document.getElementById("pointsHintText").textContent = tr("pointsProgressHint").replace(
+          "{rem}",
+          String(rem)
+        );
+        document.getElementById("freeGiftClaimBox").style.display =
+          pts >= GIFT_THRESHOLD_POINTS ? "flex" : "none";
+      }
+
+      function renderMyOrdersList() {
+        const box = document.getElementById("myOrdersListContainer");
+        if (!myOrders.length) {
+          box.innerHTML = `<p style="text-align:center; color:var(--ink-muted); font-size:0.84rem; padding:1.4rem 0;">${esc(tr("myOrdersEmpty"))}</p>`;
+          return;
+        }
+        box.innerHTML = myOrders
+          .map((ord) => {
+            const itemsSummary = (ord.items || [])
+              .map((it) => `${it.name} × ${it.qty}`)
+              .join("، ");
+            return `
+              <div class="my-order-card">
+                <div class="my-order-top">
+                  <span>#${esc(ord.code || "")} • ${esc(ord.dateLabel || "")}</span>
+                  <span class="order-status-pill">${esc(tr("orderStatusConfirmed"))}</span>
+                </div>
+                <div class="my-order-items">${esc(itemsSummary)}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:700; color:var(--swatch-rose-deep);">
+                  <span>${esc(ord.total || "")}</span>
+                  <span>+${POINTS_PER_ORDER} pts</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function applyAuthModeUI() {
+        const isLogin = authMode === "login";
+        document.getElementById("modeRegisterBtn").classList.toggle("active", !isLogin);
+        document.getElementById("modeLoginBtn").classList.toggle("active", isLogin);
+
+        const nameWrap = document.getElementById("accNameFieldWrap");
+        const nameInput = document.getElementById("accName");
+        nameWrap.style.display = isLogin ? "none" : "flex";
+        nameInput.required = !isLogin;
+
+        const submitBtn = document.getElementById("accSubmitBtn");
+        if (account && account.name && !isLogin) {
+          submitBtn.textContent = tr("accUpdateBtn");
+        } else {
+          submitBtn.textContent = isLogin ? tr("accLoginBtn") : tr("accCreateBtn");
+        }
+
+        document.getElementById("logoutAccountBtn").style.display =
+          account && account.name ? "block" : "none";
+      }
+
+      function setAccountTab(tabName) {
+        activeAccountTab = tabName === "orders" ? "orders" : "profile";
+        document.getElementById("accTabProfileBtn").classList.toggle("active", activeAccountTab === "profile");
+        document.getElementById("accTabOrdersBtn").classList.toggle("active", activeAccountTab === "orders");
+        document.getElementById("accProfileView").style.display = activeAccountTab === "profile" ? "block" : "none";
+        document.getElementById("accOrdersView").style.display = activeAccountTab === "orders" ? "block" : "none";
+        if (activeAccountTab === "orders") {
+          renderMyOrdersList();
+        } else {
+          applyAuthModeUI();
+        }
+      }
+
       function renderAccountState() {
         const statusEl = document.getElementById("menuAccountStatus");
         const btnEl = document.getElementById("menuAccountActionBtn");
+        const pts = getCurrentPoints();
         if (account && account.name) {
-          statusEl.textContent = account.name;
-          btnEl.textContent = tr("editBtn");
+          statusEl.textContent = `${account.name} (${pts} pts)`;
+          btnEl.textContent = tr("myOrdersTab");
           if (!document.getElementById("chkName").value) {
             document.getElementById("chkName").value = account.name;
           }
@@ -2808,9 +3185,12 @@
             document.getElementById("chkPhone").value = account.contact;
           }
         } else {
-          statusEl.textContent = tr("accountGuest");
+          statusEl.textContent = `${tr("accountGuest")} (${pts} pts)`;
           btnEl.textContent = tr("loginBtn");
         }
+        applyAuthModeUI();
+        renderLoyaltyWidget();
+        renderMyOrdersList();
       }
 
       function applyCurrency(nextCurr, showToast) {
@@ -2822,6 +3202,7 @@
         renderProducts();
         renderCart();
         renderFavoritesDrawer();
+        renderMyOrdersList();
         if (showToast) toast(tr("toastCurrencyUpdated"));
       }
 
@@ -3027,6 +3408,8 @@
               break;
             }
           }
+        } else if (item.cartKey === "free_gift_100pts") {
+          themeLabel = tr("freeGiftBadge");
         }
         return { prod, thumb, themeLabel };
       }
@@ -3067,12 +3450,13 @@
           .map((i) => {
             const { prod, thumb, themeLabel } = resolveCartItemDisplay(i);
             const isAddon = String(i.cartKey || "").startsWith("addon__");
-            const canMoveToFav = Boolean(prod) && !isAddon;
+            const isGift = i.cartKey === "free_gift_100pts";
+            const canMoveToFav = Boolean(prod) && !isAddon && !isGift;
             const itemSubtotal = (Number(i.price) || 0) * i.qty;
 
             const thumbHtml = thumb
               ? `<img src="${esc(thumb)}" alt="${esc(i.name)}" />`
-              : `<span>MAZAJ</span>`;
+              : `<span>${isGift ? "🎁" : "MAZAJ"}</span>`;
 
             return `
               <div class="shein-bag-card">
@@ -3082,8 +3466,8 @@
                     <div class="shein-bag-title">${esc(i.name)}</div>
                     ${themeLabel ? `<span class="shein-bag-tag">${esc(themeLabel)}</span>` : ""}
                     <div class="shein-bag-price-row">
-                      <span class="shein-unit-price">${esc(fmtMoney(i.price))}</span>
-                      <span class="shein-subtotal-price">${esc(tr("subtotalLabel"))}: ${esc(fmtMoney(itemSubtotal))}</span>
+                      <span class="shein-unit-price">${isGift ? esc(tr("freeGiftBadge")) : esc(fmtMoney(i.price))}</span>
+                      <span class="shein-subtotal-price">${esc(tr("subtotalLabel"))}: ${isGift ? esc(tr("freeGiftBadge")) : esc(fmtMoney(itemSubtotal))}</span>
                     </div>
                   </div>
                 </div>
@@ -3110,17 +3494,21 @@
                     }
                   </div>
 
-                  <div style="display:inline-flex; align-items:center; gap:0.35rem;">
-                    <button type="button" class="shein-double-btn" data-double-cart="${esc(i.cartKey)}" title="${esc(tr("doubleOrderLabel"))}">
-                      ${esc(tr("doubleOrderLabel"))}
-                    </button>
+                  ${
+                    !isGift
+                      ? `<div style="display:inline-flex; align-items:center; gap:0.35rem;">
+                          <button type="button" class="shein-double-btn" data-double-cart="${esc(i.cartKey)}" title="${esc(tr("doubleOrderLabel"))}">
+                            ${esc(tr("doubleOrderLabel"))}
+                          </button>
 
-                    <div class="shein-qty-capsule">
-                      <button type="button" class="shein-qty-btn" data-dec="${esc(i.cartKey)}">−</button>
-                      <span class="shein-qty-val">${i.qty}</span>
-                      <button type="button" class="shein-qty-btn" data-inc="${esc(i.cartKey)}">+</button>
-                    </div>
-                  </div>
+                          <div class="shein-qty-capsule">
+                            <button type="button" class="shein-qty-btn" data-dec="${esc(i.cartKey)}">−</button>
+                            <span class="shein-qty-val">${i.qty}</span>
+                            <button type="button" class="shein-qty-btn" data-inc="${esc(i.cartKey)}">+</button>
+                          </div>
+                        </div>`
+                      : `<span style="font-size:0.75rem; font-weight:700; color:var(--swatch-rose-deep);">100 pts</span>`
+                  }
                 </div>
               </div>
             `;
@@ -3498,11 +3886,17 @@
       });
 
       const accBackdrop = document.getElementById("accountBackdrop");
-      function openAccount() {
-        if (account) {
+      function openAccount(initialTab = "profile") {
+        if (account && account.name) {
+          authMode = "register";
           document.getElementById("accName").value = account.name || "";
           document.getElementById("accEmailOrPhone").value = account.contact || "";
+          document.getElementById("accPassword").value = account.password || "";
+        } else {
+          document.getElementById("accPassword").value = "";
         }
+        renderLoyaltyWidget();
+        setAccountTab(initialTab);
         accBackdrop.classList.add("open");
         accBackdrop.setAttribute("aria-hidden", "false");
       }
@@ -3510,25 +3904,119 @@
         accBackdrop.classList.remove("open");
         accBackdrop.setAttribute("aria-hidden", "true");
       }
-      document.getElementById("openAccountBtn").addEventListener("click", openAccount);
+      document.getElementById("openAccountBtn").addEventListener("click", () => openAccount("profile"));
       document.getElementById("menuAccountActionBtn").addEventListener("click", () => {
         closeMenu();
-        openAccount();
+        openAccount(account && account.name ? "orders" : "profile");
+      });
+      document.getElementById("menuMyOrdersLink").addEventListener("click", () => {
+        closeMenu();
+        openAccount("orders");
       });
       document.getElementById("closeAccountBtn").addEventListener("click", closeAccount);
       accBackdrop.addEventListener("click", (e) => {
         if (e.target === accBackdrop) closeAccount();
       });
 
+      document.getElementById("modeRegisterBtn").addEventListener("click", () => {
+        authMode = "register";
+        applyAuthModeUI();
+      });
+
+      document.getElementById("modeLoginBtn").addEventListener("click", () => {
+        authMode = "login";
+        applyAuthModeUI();
+      });
+
+      document.getElementById("logoutAccountBtn").addEventListener("click", () => {
+        syncCurrentUserToDb();
+        account = null;
+        localStorage.removeItem(KEY_ACCOUNT);
+        localStorage.setItem(KEY_USERS_DB, JSON.stringify(usersDb));
+        document.getElementById("accountForm").reset();
+        renderAccountState();
+        toast(tr("toastLoggedOut"));
+      });
+
+      document.getElementById("accTabProfileBtn").addEventListener("click", () => setAccountTab("profile"));
+      document.getElementById("accTabOrdersBtn").addEventListener("click", () => setAccountTab("orders"));
+
+      document.getElementById("claimFreeGiftBtn").addEventListener("click", () => {
+        const pts = getCurrentPoints();
+        if (pts < GIFT_THRESHOLD_POINTS) return;
+        const giftKey = "free_gift_100pts";
+        const exists = cart.find((c) => c.cartKey === giftKey);
+        if (!exists) {
+          cart.push({
+            cartKey: giftKey,
+            id: giftKey,
+            name: tr("freeGiftItemName"),
+            price: 0,
+            image: customLogo || "",
+            theme: tr("freeGiftBadge"),
+            qty: 1
+          });
+        }
+        setCurrentPoints(Math.max(0, pts - GIFT_THRESHOLD_POINTS));
+        persistLocalCache();
+        renderCart();
+        closeAccount();
+        openCart();
+        toast(tr("toastGiftAdded"));
+      });
+
       document.getElementById("accountForm").addEventListener("submit", (e) => {
         e.preventDefault();
+        const contactInput = document.getElementById("accEmailOrPhone").value.trim();
+        const passwordInput = document.getElementById("accPassword").value;
+        const nameInput = document.getElementById("accName").value.trim();
+        const key = normalizeUserKey(contactInput);
+
+        if (authMode === "login") {
+          const existingUser = usersDb[key];
+          if (!existingUser || existingUser.password !== passwordInput) {
+            toast(tr("toastWrongPassword"));
+            return;
+          }
+          account = {
+            name: existingUser.name,
+            contact: existingUser.contact,
+            password: existingUser.password,
+            points: Number(existingUser.points) || 0
+          };
+          myOrders = Array.isArray(existingUser.orders) ? existingUser.orders.slice() : [];
+          if (Array.isArray(existingUser.favs) && existingUser.favs.length) {
+            favs = Array.from(new Set([...favs, ...existingUser.favs]));
+          }
+          if (Array.isArray(existingUser.cart) && existingUser.cart.length) {
+            cart = existingUser.cart.slice();
+          }
+          persistLocalCache();
+          renderAccountState();
+          renderProducts();
+          renderFavoritesDrawer();
+          renderCart();
+          toast(tr("toastLoggedIn"));
+          return;
+        }
+
+        const prevRecord = usersDb[key] || {};
+        const prevPts =
+          account && normalizeUserKey(account.contact) === key
+            ? getCurrentPoints()
+            : Number(prevRecord.points) || 0;
+
         account = {
-          name: document.getElementById("accName").value.trim(),
-          contact: document.getElementById("accEmailOrPhone").value.trim()
+          name: nameInput,
+          contact: contactInput,
+          password: passwordInput,
+          points: prevPts
         };
-        localStorage.setItem(KEY_ACCOUNT, JSON.stringify(account));
+        if (Array.isArray(prevRecord.orders) && !myOrders.length) {
+          myOrders = prevRecord.orders.slice();
+        }
+        persistLocalCache();
         renderAccountState();
-        closeAccount();
         toast(tr("toastAccSaved"));
       });
 
@@ -3769,6 +4257,7 @@
             ? "Visa / Mastercard"
             : "الدفع عند الاستلام";
         const total = cart.reduce((acc, i) => acc + (Number(i.price) || 0) * i.qty, 0);
+        const earnedPts = getCurrentPoints() + POINTS_PER_ORDER;
 
         return [
           "Your MAZAJ — طلب جديد",
@@ -3778,8 +4267,13 @@
           address ? `العنوان: ${address}` : "",
           `طريقة الدفع: ${payLabel}`,
           "المنتجات والإضافات:",
-          ...cart.map((i) => `- ${i.name} × ${i.qty} = ${fmtMoney(i.price * i.qty)}`),
+          ...cart.map((i) =>
+            i.cartKey === "free_gift_100pts"
+              ? `- ${i.name} × ${i.qty} (${tr("freeGiftBadge")})`
+              : `- ${i.name} × ${i.qty} = ${fmtMoney(i.price * i.qty)}`
+          ),
           `الإجمالي: ${fmtMoney(total)} (${tr("shippingExcludedNote")})`,
+          `نقاط الطلبية: +${POINTS_PER_ORDER} نقطة (الإجمالي المتوقع: ${earnedPts} نقطة)`,
           note ? `ملاحظات: ${note}` : ""
         ]
           .filter(Boolean)
@@ -3811,6 +4305,7 @@
         const customerAddress = document.getElementById("chkAddress").value.trim();
         const customerNote = document.getElementById("cartNoteInput").value.trim();
         const total = cart.reduce((acc, i) => acc + (Number(i.price) || 0) * i.qty, 0);
+        const itemsSnapshot = cart.map((i) => ({ ...i }));
 
         submitBtn.disabled = true;
 
@@ -3822,7 +4317,7 @@
           paymentMethod: selectedPayment,
           total: fmtMoney(total),
           note: customerNote,
-          items: cart,
+          items: itemsSnapshot,
           summary
         });
 
@@ -3848,10 +4343,38 @@
           } catch (_) {}
         }
 
+        const now = new Date();
+        const dateLabel = now.toLocaleDateString(lang === "ar" ? "ar-DZ" : "en-US", {
+          day: "2-digit",
+          month: "short"
+        });
+        const orderCode = String(Date.now()).slice(-5);
+
+        myOrders.unshift({
+          code: orderCode,
+          dateLabel,
+          total: fmtMoney(total),
+          items: itemsSnapshot
+        });
+
+        if (!account || !account.name) {
+          account = {
+            name: customerName,
+            contact: customerPhone,
+            password: account && account.password ? account.password : "",
+            points: getCurrentPoints() + POINTS_PER_ORDER
+          };
+        } else {
+          if (!account.name && customerName) account.name = customerName;
+          if (!account.contact && customerPhone) account.contact = customerPhone;
+          account.points = getCurrentPoints() + POINTS_PER_ORDER;
+        }
+
         submitBtn.disabled = false;
 
         cart = [];
         persistLocalCache();
+        renderAccountState();
         renderCart();
         e.target.reset();
         closeCart();
@@ -4018,3 +4541,4 @@
   </script>
 </body>
 </html>
+
