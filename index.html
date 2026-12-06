@@ -579,7 +579,7 @@
     }
 
     section {
-      padding: 1.75rem 0;
+      padding: 1.5rem 0;
     }
 
     .section-top-row {
@@ -617,17 +617,17 @@
       border-radius: var(--radius-card);
       padding: 1.4rem;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 1.15rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 0.85rem;
     }
 
     .hero-banner-title {
       font-size: clamp(1.3rem, 2.5vw, 1.75rem);
       font-weight: 700;
       color: var(--ink-dark);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
     }
 
     .hero-banner-title span.brand-accent {
@@ -1822,51 +1822,6 @@
       display: block;
     }
 
-    .pinned-section-box {
-      border: 1px solid var(--line-subtle);
-      border-radius: var(--radius-card);
-      padding: 1.15rem;
-      background: #FFFDFD;
-    }
-
-    .pinned-badge-pill {
-      position: absolute;
-      top: 0.55rem;
-      inset-inline-start: 50%;
-      transform: translateX(-50%);
-      background: rgba(37, 27, 30, 0.78);
-      color: #FFFFFF;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 0.14rem 0.55rem;
-      border-radius: var(--radius-pill);
-      z-index: 2;
-      white-space: nowrap;
-    }
-
-    .pin-quick-manager {
-      margin-bottom: 1rem;
-      border: 1px solid var(--swatch-blush-light);
-      background: #FFF9FB;
-      border-radius: 12px;
-      padding: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .pin-checklist-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      background: var(--bg-white);
-      border: 1px solid var(--line-subtle);
-      border-radius: 9px;
-      padding: 0.48rem 0.7rem;
-      font-size: 0.8rem;
-    }
-
     .whats-mazaj-card {
       background: #FFF4F7;
       border: 1px solid #F0CFD8;
@@ -1928,7 +1883,7 @@
           type="search"
           id="globalSearchInput"
           class="search-input"
-          placeholder="ابحث في منتجات Your MAZAJ..."
+          placeholder="ابحث..."
           aria-label="بحث في المنتجات"
         />
         <span class="search-icon" aria-hidden="true">
@@ -1942,7 +1897,7 @@
 
     <div class="top-bar">
       <div class="header-left-group">
-        <span class="header-total-text" id="headerBagTotal">0 د.ج</span>
+        <span class="header-total-text" id="headerBagTotal">DZD 0</span>
 
         <button type="button" class="icon-circle-btn" id="openBagBtn" aria-label="سلة الطلبات">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -2044,7 +1999,6 @@
           </div>
         </div>
 
-        <a href="#pinned-products" class="menu-nav-item close-on-nav">المنتجات المثبته <span class="ltr-phrase">Épinglé</span></a>
         <a href="#whats-mazaj" class="menu-nav-item close-on-nav">ما هو مزاج؟</a>
         <a href="#customer-service" class="menu-nav-item close-on-nav">خدمة العملاء</a>
         <button type="button" class="menu-nav-item admin-only" id="menuJumpAdminBtn">لوحة الأدمن</button>
@@ -2053,7 +2007,7 @@
 
       <div class="admin-side-box admin-only-flex" id="adminSideBox">
         <span class="admin-side-title">إعدادات الأدمن والشعار</span>
-        <span class="admin-side-hint">تغيير شعار المتجر، إضافة منتجات يدوياً، وإرسال النقاط عبر ID الحساب.</span>
+        <span class="admin-side-hint">تغيير شعار المتجر، التحكم بظهور قسم المنتجات، إضافة منتجات، وإرسال النقاط عبر ID الحساب.</span>
 
         <div class="logo-input-row">
           <input
@@ -2096,71 +2050,52 @@
     <section>
       <div class="container">
         <div class="hero-banner">
-          <div>
-            <h1 class="hero-banner-title">
-              <span class="brand-accent ltr-phrase">Your MAZAJ</span>
-            </h1>
-            <p style="font-size:0.95rem;font-weight:700;color:var(--ink-dark);margin-bottom:0.25rem;">
+          <div style="align-self:flex-end;text-align:end;">
+            <div class="hero-banner-title">
+              <span style="color:var(--ink-muted);">—</span> <span class="brand-accent ltr-phrase">Your MAZAJ</span>
+            </div>
+            <p style="font-size:1.05rem;font-weight:700;color:var(--ink-dark);margin-bottom:0.25rem;">
               <span class="ltr-phrase">Limited editions sips &amp; treats</span>
             </p>
             <p class="hero-banner-sub">
-              مزاجك أنت اللي تخلقه وتختاره — تجربة ذوقية مختارة بعناية للمشروبات والحلويات والطباعة المخصصة.
+              بوكسات بإصدارات محدودة وثيم خاص لكل مزاج، تجمع المشروبات والحلويات في لحظة دافئة.
             </p>
           </div>
-          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-            <a href="#catalog" class="pill-rose-btn">تصفّح المنتجات</a>
-            <a href="#pinned-products" class="link-pill">المنتجات المثبته <span class="ltr-phrase">Épinglé</span></a>
+          <div style="align-self:flex-end;">
+            <a href="#catalog" class="pill-rose-btn">المنتجات</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pinned-products">
-      <div class="container">
-        <div class="pinned-section-box">
-          <div class="section-top-row">
-            <div>
-              <h2 class="section-heading">المنتجات المثبته <span class="ltr-phrase">Épinglé</span></h2>
-              <p style="font-size:0.8rem;color:var(--ink-muted);">المنتجات المختارة والمثبتة — يمكنكِ الإضافة أو الحذف في أي وقت</p>
-            </div>
-            <button type="button" class="link-pill" id="togglePinManagerBtn">إضافة / حذف مثبتة</button>
-          </div>
-
-          <div class="pin-quick-manager" id="pinQuickManager" style="display:none;">
-            <strong style="font-size:0.84rem;color:var(--swatch-rose-deep);">إدارة قائمة «المنتجات المثبته Épinglé» (تحديد / إزالة):</strong>
-            <div id="pinChecklistContainer" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
-          </div>
-
-          <div class="products-grid" id="pinnedProductsGrid"></div>
         </div>
       </div>
     </section>
 
     <section id="catalog">
       <div class="container">
-        <div class="section-top-row">
-          <div>
-            <h2 class="section-heading" id="activeCategoryTitle">كل المنتجات</h2>
-            <p style="font-size:0.82rem;color:var(--ink-muted);" id="activeCategorySubtitle">Your MAZAJ</p>
-          </div>
-          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-            <button type="button" class="link-pill admin-only" id="toggleAdminPanelBtn">+ إضافة منتج / نقاط</button>
-            <button type="button" class="link-pill" id="resetFiltersBtn">الكل</button>
-          </div>
+        <div class="section-top-row" id="catalogSectionHeader" style="display:none;">
+          <h2 class="section-heading" id="activeCategoryTitle">المنتجات</h2>
+          <button type="button" class="link-pill admin-only" id="toggleAdminPanelBtn">+ إضافة منتج / نقاط</button>
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
 
+        <!-- لوحة الأدمن: يتحكم منها الأدمن في ظهور أو غياب قسم المنتجات، إضافة المنتجات، النقاط، والإضافات -->
         <div class="manual-panel admin-only" id="manualProductPanel">
-          <h3 id="formPanelTitle">إضافة منتج جديد وتصنيفه</h3>
-          <p>أضيفي كل منتج يدوياً في التصنيف المناسب ليظهر في تصنيفه الخاص وفي «كل المنتجات»، أو أرسلي نقاطاً لزبون عبر <span class="ltr-phrase">ID</span> الحساب.</p>
+          <h3 id="formPanelTitle">إدارة قسم المنتجات وإضافة منتج جديد</h3>
+          <p>تحكمي في ظهور أو غياب قسم «المنتجات» للزوار، وأضيفي المنتجات يدوياً لتظهر في الواجهة.</p>
+
+          <div style="background:#FFF9FB;border:1px solid var(--swatch-blush-light);border-radius:10px;padding:0.7rem 0.85rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;font-weight:700;color:var(--ink-dark);">
+              <input type="checkbox" id="adminShowProductsSectionChk" checked />
+              <span>إظهار قسم «المنتجات» ومنتجاته في الواجهة</span>
+            </label>
+            <span style="font-size:0.75rem;color:var(--ink-muted);" id="productsVisibilityStatusText">ظاهر الآن</span>
+          </div>
 
           <form id="productForm" class="form-grid">
             <input type="hidden" id="editProductId" />
 
             <div class="field">
               <label for="prodName">اسم المنتج *</label>
-              <input type="text" id="prodName" placeholder="مثال: بوكس هوت شوكلت الشتوي" required />
+              <input type="text" id="prodName" placeholder="مثال: Cozy kitty" required />
             </div>
 
             <div class="field">
@@ -2181,7 +2116,7 @@
 
             <div class="field">
               <label for="prodStock">الحالة / التوفر</label>
-              <input type="text" id="prodStock" placeholder="متوفر / Pre-Order" />
+              <input type="text" id="prodStock" placeholder="شتوي . هوت شوكلت" />
             </div>
 
             <div class="field full-row">
@@ -2193,13 +2128,6 @@
               <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;color:var(--ink-dark);font-weight:700;">
                 <input type="checkbox" id="prodHasCustomPrint" />
                 <span>إرفاق ملاحظة التصميم أسفل المنتج بخط صغير (إذا لم يكن لدى الزبون تصميم أنا أصمم له ويتواصل معي عبر صفحتي لمزيد من التفاصيل)</span>
-              </label>
-            </div>
-
-            <div class="field full-row">
-              <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;color:var(--ink-dark);font-weight:700;">
-                <input type="checkbox" id="prodIsPinned" />
-                <span>تثبيت في «المنتجات المثبته Épinglé»</span>
               </label>
             </div>
 
@@ -2352,7 +2280,119 @@
     <div class="footer-bottom">
       &copy; <span id="footerYear">2026</span> <span class="ltr-phrase">Your MAZAJ</span>. جميع الحقوق محفوظة.
     </div>
-  </footer> <form id="registerAccountForm" style="display:none;flex-direction:column;gap:0.75rem;">
+  </footer>
+
+  <!-- Cart / Bag Drawer -->
+  <div class="overlay-backdrop drawer-mode" id="bagBackdrop">
+    <aside class="cart-panel" aria-label="سلة الطلبات">
+      <div class="side-menu-head">
+        <strong>سلة الطلبات</strong>
+        <button type="button" class="close-square-btn" id="closeBagBtn">&times;</button>
+      </div>
+
+      <div class="cart-header-summary" id="bagHeaderSummary" style="display:none;">
+        <span id="bagItemsSummaryText">0 منتج</span>
+        <button type="button" class="clear-cart-link" id="clearBagBtn">تفريغ السلة</button>
+      </div>
+
+      <div class="cart-list" id="bagItemsList"></div>
+
+      <div class="checkout-addons-section" id="checkoutAddonsSection" style="display:none;">
+        <div class="checkout-addons-title">إضافات إتمام الطلبية</div>
+        <div class="checkout-addons-grid" id="checkoutAddonsGrid"></div>
+      </div>
+
+      <form class="checkout-form-box" id="checkoutForm">
+        <div class="total-summary-block">
+          <div class="total-row-line">
+            <span>الإجمالي</span>
+            <span id="bagTotalDisplay">DZD 0</span>
+          </div>
+          <span class="shipping-note-sub" id="shippingNoteDisplay">التوصيل يُحسب حسب الولاية أو يظهر عند تأكيد الطلب</span>
+        </div>
+
+        <div class="field">
+          <label for="custName">الاسم الكامل *</label>
+          <input type="text" id="custName" placeholder="الاسم الكامل" required />
+        </div>
+
+        <div class="field">
+          <label for="custPhone">رقم الهاتف *</label>
+          <div class="phone-input-group">
+            <span class="phone-dial-badge">🇩🇿 +213</span>
+            <input
+              type="tel"
+              id="custPhone"
+              class="phone-number-field"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="5XXXXXXXX أو 05XXXXXXXX"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="custAddress">الولاية / العنوان *</label>
+          <input type="text" id="custAddress" placeholder="الولاية والبلدية أو العنوان" required />
+        </div>
+
+        <div class="field">
+          <label>طريقة الدفع</label>
+          <div class="payment-methods-grid" id="paymentMethodsGrid">
+            <button type="button" class="pay-method-option active" data-pay="cod">الدفع عند الاستلام</button>
+            <button type="button" class="pay-method-option" data-pay="baridimob">بريدي موب</button>
+            <button type="button" class="pay-method-option" data-pay="ccp">CCP</button>
+          </div>
+        </div>
+
+        <div class="pay-info-card" id="payInfoCard"></div>
+
+        <button type="submit" class="pill-rose-btn" id="confirmOrderBtn" style="width:100%;padding:0.7rem;">
+          إتمام وتأكيد الطلبية
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div class="overlay-backdrop" id="favBackdrop">
+    <div class="modal-card">
+      <div class="side-menu-head" style="margin-bottom:0.85rem;">
+        <strong>المفضلة</strong>
+        <button type="button" class="close-square-btn" id="closeFavBtn">&times;</button>
+      </div>
+      <div class="cart-list" id="favItemsList"></div>
+    </div>
+  </div>
+
+  <!-- Account Modal (Login / Register + Customer ID + Points) -->
+  <div class="overlay-backdrop" id="accountBackdrop">
+    <div class="modal-card">
+      <div class="side-menu-head" style="margin-bottom:0.85rem;">
+        <strong id="accountModalTitle">حسابي</strong>
+        <button type="button" class="close-square-btn" id="closeAccountBtn">&times;</button>
+      </div>
+
+      <div id="loggedOutAccountView">
+        <div class="account-tabs-row">
+          <button type="button" class="acc-tab-btn active" id="tabLoginBtn">تسجيل الدخول</button>
+          <button type="button" class="acc-tab-btn" id="tabRegisterBtn">إنشاء حساب جديد</button>
+        </div>
+
+        <form id="loginAccountForm" style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="field">
+            <label for="loginEmail">البريد الإلكتروني</label>
+            <input type="email" id="loginEmail" placeholder="name@example.com" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">كلمة المرور</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="pill-rose-btn" style="width:100%;padding:0.65rem;">دخول إلى حسابي</button>
+        </form>
+
+        <form id="registerAccountForm" style="display:none;flex-direction:column;gap:0.75rem;">
           <div class="field">
             <label for="regName">الاسم الكامل *</label>
             <input type="text" id="regName" placeholder="الاسم الكامل" required />
@@ -2546,6 +2586,7 @@
       const CUSTOM_PRINT_SMALL_NOTE = 'إذا لم يكن لديكِ تصميم، يمكنني تصميمه لكِ ويمكنكِ التواصل معي عبر صفحتي لمزيد من التفاصيل.';
       const STORAGE_KEYS = {
         products: 'mazaj_products_clean_v1',
+        showProducts: 'mazaj_show_products_section_v1',
         bag: 'mazaj_bag_v1',
         favs: 'mazaj_favs_v1',
         users: 'mazaj_users_v2',
@@ -2558,7 +2599,7 @@
       };
 
       const CATEGORY_LABELS = {
-        'all': 'كل المنتجات',
+        'all': 'المنتجات',
         'boxes': 'بوكسات',
         'boxes-coffee': 'بوكسات · Coffee',
         'boxes-hot-chocolate': 'بوكسات · Hot Chocolate',
@@ -2568,7 +2609,7 @@
       };
 
       const CURRENCY_RATES = {
-        DZD: { rate: 1, symbol: 'د.ج', decimals: 0 },
+        DZD: { rate: 1, symbol: 'DZD', decimals: 0 },
         EUR: { rate: 0.0068, symbol: '€', decimals: 2 },
         USD: { rate: 0.0074, symbol: '$', decimals: 2 }
       };
@@ -2590,6 +2631,9 @@
 
       let products = safeParse(STORAGE_KEYS.products, []);
       if (!Array.isArray(products)) products = [];
+
+      const rawShowProducts = localStorage.getItem(STORAGE_KEYS.showProducts);
+      let showProductsSection = rawShowProducts === null ? true : rawShowProducts === 'true';
 
       let bag = safeParse(STORAGE_KEYS.bag, []);
       if (!Array.isArray(bag)) bag = [];
@@ -2639,9 +2683,9 @@
         const cfg = CURRENCY_RATES[currentCurr] || CURRENCY_RATES.DZD;
         const converted = Number(dzdAmount || 0) * cfg.rate;
         const formatted = cfg.decimals === 0
-          ? Math.round(converted).toLocaleString('en-US')
+          ? Math.round(converted).toLocaleString('en-US').replace(/,/g, ' ')
           : converted.toFixed(cfg.decimals);
-        return `${formatted} ${cfg.symbol}`;
+        return `${cfg.symbol} ${formatted}`;
       }
 
       function normalizeDzPhone(raw) {
@@ -2671,10 +2715,19 @@
         return users.find(u => u.email.toLowerCase() === currentUserEmail.toLowerCase()) || null;
       }
 
-      function syncAdminMode() {
+      function isAdminUser() {
         const user = getCurrentUser();
-        const isAdmin = !!(user && String(user.email || '').toLowerCase() === STORE_EMAIL.toLowerCase());
+        return !!(user && String(user.email || '').toLowerCase() === STORE_EMAIL.toLowerCase());
+      }
+
+      function syncAdminMode() {
+        const isAdmin = isAdminUser();
         document.body.classList.toggle('is-admin-mode', isAdmin);
+        const chk = document.getElementById('adminShowProductsSectionChk');
+        if (chk) chk.checked = showProductsSection;
+        const statusEl = document.getElementById('productsVisibilityStatusText');
+        if (statusEl) statusEl.textContent = showProductsSection ? 'ظاهر للجميع الآن' : 'مخفي عن الزوار الآن';
+        renderProducts();
       }
 
       function applyLanguage() {
@@ -2743,11 +2796,8 @@
       function setActiveCategory(filterKey, shouldScroll) {
         activeCategoryFilter = filterKey || 'all';
 
-        document.getElementById('activeCategoryTitle').textContent = CATEGORY_LABELS[activeCategoryFilter] || 'كل المنتجات';
-        document.getElementById('activeCategorySubtitle').textContent =
-          activeCategoryFilter === 'all'
-            ? 'Your MAZAJ'
-            : `${CATEGORY_LABELS[activeCategoryFilter]}`;
+        document.getElementById('activeCategoryTitle').textContent =
+          activeCategoryFilter === 'all' ? 'المنتجات' : (CATEGORY_LABELS[activeCategoryFilter] || 'المنتجات');
 
         document.querySelectorAll('[data-cat-filter]').forEach(el => {
           el.classList.toggle('active', el.dataset.catFilter === activeCategoryFilter);
@@ -2760,143 +2810,22 @@
         }
       }
 
-      function togglePinProduct(prodId) {
-        const prod = products.find(p => p.id === prodId);
-        if (!prod) return;
-        prod.isPinned = !prod.isPinned;
-        saveJSON(STORAGE_KEYS.products, products);
-        renderProducts();
-        renderPinnedProducts();
-        renderPinChecklist();
-        showToast(prod.isPinned ? 'تمت الإضافة إلى المنتجات المثبته Épinglé' : 'تمت الإزالة من المنتجات المثبته Épinglé');
-      }
-
-      function renderPinChecklist() {
-        const container = document.getElementById('pinChecklistContainer');
-        if (!container) return;
-        if (!products.length) {
-          container.innerHTML = '<p style="font-size:0.78rem;color:var(--ink-muted);">لا توجد منتجات بعد لإضافتها أو حذفها من القائمة المثبتة.</p>';
-          return;
-        }
-        container.innerHTML = products.map(p => `
-          <label class="pin-checklist-row">
-            <span style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
-              <input type="checkbox" class="quick-pin-chk" data-quick-pin="${escapeHtml(p.id)}" ${p.isPinned ? 'checked' : ''} />
-              <strong>${escapeHtml(p.name)}</strong>
-            </span>
-            <span style="font-size:0.74rem;color:var(--ink-muted);">${escapeHtml(CATEGORY_LABELS[p.category] || p.category)}</span>
-          </label>
-        `).join('');
-      }
-
-      function buildProductCardHtml(p, options) {
-        const opts = options || {};
-        const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
-        const activeIdx = cardSlideIndex[p.id] || 0;
-        const safeIdx = imgs.length ? (activeIdx % imgs.length + imgs.length) % imgs.length : 0;
-        const isFav = favs.includes(p.id);
-        const showPreorder = hasCustomPrintNote(p);
-
-        const heartSvg = `
-          <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        `;
-
-        const mediaHtml = imgs.length
-          ? `<img src="${escapeHtml(imgs[safeIdx])}" alt="${escapeHtml(p.name)}" />`
-          : `<div class="product-img-empty">${escapeHtml(p.name)}</div>`;
-
-        const arrowsHtml = imgs.length > 1
-          ? `
-            <button type="button" class="slide-nav-btn prev-slide" data-slide-prev="${p.id}" aria-label="الصورة السابقة">‹</button>
-            <button type="button" class="slide-nav-btn next-slide" data-slide-next="${p.id}" aria-label="الصورة التالية">›</button>
-            <div class="slide-dots-bar">
-              ${imgs.map((_, i) => `<span class="slide-dot ${i === safeIdx ? 'active' : ''}"></span>`).join('')}
-            </div>
-          `
-          : '';
-
-        const pinnedPillHtml = p.isPinned
-          ? `<span class="pinned-badge-pill ltr-phrase">Épinglé</span>`
-          : '';
-
-        const actionButtonsHtml = showPreorder
-          ? `
-            <button type="button" class="add-cart-outline-btn" data-add-bag="${p.id}">أضف إلى السلة</button>
-            <button type="button" class="preorder-btn" data-open-preorder="${p.id}">طلب مسبق (Pre-Order)</button>
-          `
-          : `<button type="button" class="add-cart-outline-btn" data-add-bag="${p.id}">أضف إلى السلة</button>`;
-
-        const smallNoteHtml = showPreorder
-          ? `<p class="product-custom-note-small">${escapeHtml(CUSTOM_PRINT_SMALL_NOTE)}</p>`
-          : '';
-
-        const pinControlHtml = opts.allowPinAction
-          ? `<button type="button" class="mini-action-btn" data-toggle-pin="${p.id}">${p.isPinned ? 'حذف من المثبتة' : 'تثبيت Épinglé'}</button>`
-          : `<button type="button" class="mini-action-btn admin-only" data-toggle-pin="${p.id}">${p.isPinned ? 'إلغاء التثبيت' : 'تثبيت Épinglé'}</button>`;
-
-        return `
-          <article class="product-card" data-prod-id="${p.id}">
-            <div class="product-img-wrap" data-inspect-product="${p.id}">
-              <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-toggle-fav="${p.id}" aria-label="المفضلة">
-                ${heartSvg}
-              </button>
-              ${pinnedPillHtml}
-              ${imgs.length > 1 ? `<span class="img-count-pill">${safeIdx + 1}/${imgs.length}</span>` : ''}
-              ${mediaHtml}
-              ${arrowsHtml}
-            </div>
-
-            <div class="product-info">
-              <div class="product-name">${escapeHtml(p.name)}</div>
-              <div class="product-meta-line">
-                <span>${escapeHtml(CATEGORY_LABELS[p.category] || p.category)}</span>
-                <span>${escapeHtml(p.stock || '')}</span>
-              </div>
-              <p class="product-desc-short">${escapeHtml(p.desc || '')}</p>
-              <div class="product-price-val">${formatPrice(p.priceDzd)}</div>
-
-              <div class="card-actions-stack">
-                ${actionButtonsHtml}
-              </div>
-
-              ${smallNoteHtml}
-
-              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.45rem;">
-                ${pinControlHtml}
-                <button type="button" class="mini-action-btn admin-only" data-edit-prod="${p.id}">تعديل</button>
-                <button type="button" class="mini-action-btn admin-only" data-del-prod="${p.id}">حذف</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      function renderPinnedProducts() {
-        const pinnedGrid = document.getElementById('pinnedProductsGrid');
-        if (!pinnedGrid) return;
-        const pinnedItems = products.filter(p => Boolean(p.isPinned));
-        if (!pinnedItems.length) {
-          pinnedGrid.innerHTML = `
-            <div class="empty-catalog-box">
-              <h3>لا توجد منتجات مثبتة حالياً</h3>
-              <p>اضغطي على «إضافة / حذف مثبتة» لتثبيت أي منتج في قائمة المنتجات المثبته Épinglé.</p>
-            </div>
-          `;
-          return;
-        }
-        pinnedGrid.innerHTML = pinnedItems.map(p => buildProductCardHtml(p, { allowPinAction: true })).join('');
-      }
-
       function hasCustomPrintNote(product) {
         return !!(product && (product.hasCustomPrint || product.category === 'custom-print'));
       }
 
       function renderProducts() {
         const grid = document.getElementById('productsGrid');
-        const q = searchQuery.trim().toLowerCase();
+        const headerRow = document.getElementById('catalogSectionHeader');
+        const adminFlag = isAdminUser();
 
+        if (!showProductsSection && !adminFlag) {
+          if (headerRow) headerRow.style.display = 'none';
+          grid.innerHTML = '';
+          return;
+        }
+
+        const q = searchQuery.trim().toLowerCase();
         const filtered = products.filter(p => {
           const catOk = matchesCategory(p.category, activeCategoryFilter);
           if (!catOk) return false;
@@ -2905,23 +2834,99 @@
           return (
             String(p.name || '').toLowerCase().includes(q) ||
             String(p.desc || '').toLowerCase().includes(q) ||
+            String(p.stock || '').toLowerCase().includes(q) ||
             catText.includes(q)
           );
         });
 
+        const shouldShowHeader = filtered.length > 0 || adminFlag;
+        if (headerRow) {
+          headerRow.style.display = shouldShowHeader ? 'flex' : 'none';
+        }
+
         if (!filtered.length) {
+          if (!adminFlag) {
+            grid.innerHTML = '';
+            return;
+          }
           grid.innerHTML = `
             <div class="empty-catalog-box">
               <h3>لا توجد منتجات في هذا التصنيف حالياً</h3>
-              <p>يمكنكِ إضافة المنتجات يدوياً من لوحة الأدمن لتظهر هنا وفي كل المنتجات.</p>
+              <p>أضيفي منتجاً جديداً من لوحة الأدمن بالأسفل ليظهر هنا.</p>
             </div>
           `;
           return;
         }
 
-        grid.innerHTML = filtered.map(p => buildProductCardHtml(p, { allowPinAction: false })).join('');
-        renderPinnedProducts();
-        renderPinChecklist();
+        const heartSvg = `
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        `;
+
+        grid.innerHTML = filtered.map(p => {
+          const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+          const activeIdx = cardSlideIndex[p.id] || 0;
+          const safeIdx = imgs.length ? (activeIdx % imgs.length + imgs.length) % imgs.length : 0;
+          const isFav = favs.includes(p.id);
+          const showPreorder = hasCustomPrintNote(p);
+
+          const mediaHtml = imgs.length
+            ? `<img src="${escapeHtml(imgs[safeIdx])}" alt="${escapeHtml(p.name)}" />`
+            : `<div class="product-img-empty">${escapeHtml(p.name)}</div>`;
+
+          const arrowsHtml = imgs.length > 1
+            ? `
+              <button type="button" class="slide-nav-btn prev-slide" data-slide-prev="${p.id}" aria-label="الصورة السابقة">‹</button>
+              <button type="button" class="slide-nav-btn next-slide" data-slide-next="${p.id}" aria-label="الصورة التالية">›</button>
+              <div class="slide-dots-bar">
+                ${imgs.map((_, i) => `<span class="slide-dot ${i === safeIdx ? 'active' : ''}"></span>`).join('')}
+              </div>
+            `
+            : '';
+
+          const actionButtonsHtml = showPreorder
+            ? `
+              <button type="button" class="add-cart-outline-btn" data-add-bag="${p.id}">أضف إلى السلة</button>
+              <button type="button" class="preorder-btn" data-open-preorder="${p.id}">طلب مسبق (Pre-Order)</button>
+            `
+            : `<button type="button" class="add-cart-outline-btn" data-add-bag="${p.id}">أضف إلى السلة</button>`;
+
+          const smallNoteHtml = showPreorder
+            ? `<p class="product-custom-note-small">${escapeHtml(CUSTOM_PRINT_SMALL_NOTE)}</p>`
+            : '';
+
+          return `
+            <article class="product-card" data-prod-id="${p.id}">
+              <div class="product-img-wrap" data-inspect-product="${p.id}">
+                <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-toggle-fav="${p.id}" aria-label="المفضلة">
+                  ${heartSvg}
+                </button>
+                ${imgs.length > 1 ? `<span class="img-count-pill">${safeIdx + 1}/${imgs.length}</span>` : ''}
+                ${mediaHtml}
+                ${arrowsHtml}
+              </div>
+
+              <div class="product-info">
+                <div class="product-name">${escapeHtml(p.name)}</div>
+                ${p.stock ? `<div class="product-meta-line"><span>${escapeHtml(p.stock)}</span></div>` : ''}
+                ${p.desc ? `<p class="product-desc-short">${escapeHtml(p.desc)}</p>` : ''}
+                <div class="product-price-val">${formatPrice(p.priceDzd)}</div>
+
+                <div class="card-actions-stack">
+                  ${actionButtonsHtml}
+                </div>
+
+                ${smallNoteHtml}
+
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.45rem;">
+                  <button type="button" class="mini-action-btn admin-only" data-edit-prod="${p.id}">تعديل</button>
+                  <button type="button" class="mini-action-btn admin-only" data-del-prod="${p.id}">حذف</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
       }
 
       function openProductDetail(prodId, startSlide) {
@@ -3328,11 +3333,10 @@
       function resetProductForm() {
         document.getElementById('productForm').reset();
         document.getElementById('editProductId').value = '';
-        document.getElementById('formPanelTitle').textContent = 'إضافة منتج جديد وتصنيفه';
+        document.getElementById('formPanelTitle').textContent = 'إدارة قسم المنتجات وإضافة منتج جديد';
         document.getElementById('saveProductBtn').textContent = 'حفظ المنتج';
         document.getElementById('cancelEditBtn').style.display = 'none';
         document.getElementById('prodHasCustomPrint').checked = false;
-        document.getElementById('prodIsPinned').checked = false;
         formGalleryImages = [];
         renderFormGalleryPreview();
       }
@@ -3393,6 +3397,13 @@
         }).catch(() => {});
       }
 
+      document.getElementById('adminShowProductsSectionChk').addEventListener('change', e => {
+        showProductsSection = Boolean(e.target.checked);
+        localStorage.setItem(STORAGE_KEYS.showProducts, String(showProductsSection));
+        syncAdminMode();
+        showToast(showProductsSection ? 'تم إظهار قسم المنتجات في الواجهة' : 'تم إخفاء قسم المنتجات عن الزوار');
+      });
+
       document.getElementById('openMenuBtn').addEventListener('click', () => {
         document.getElementById('menuBackdrop').classList.add('open');
       });
@@ -3426,12 +3437,6 @@
           setActiveCategory(btn.dataset.catFilter, true);
           document.getElementById('menuBackdrop').classList.remove('open');
         });
-      });
-
-      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-        searchQuery = '';
-        document.getElementById('globalSearchInput').value = '';
-        setActiveCategory('all', false);
       });
 
       document.getElementById('globalSearchInput').addEventListener('input', e => {
@@ -3528,7 +3533,6 @@
         const stock = document.getElementById('prodStock').value.trim();
         const desc = document.getElementById('prodDesc').value.trim();
         const hasCustomPrint = document.getElementById('prodHasCustomPrint').checked;
-        const isPinned = document.getElementById('prodIsPinned').checked;
 
         if (!name) return;
 
@@ -3543,7 +3547,6 @@
               stock,
               desc,
               hasCustomPrint,
-              isPinned,
               images: formGalleryImages.slice()
             };
             showToast('تم تحديث المنتج');
@@ -3557,7 +3560,6 @@
             stock,
             desc,
             hasCustomPrint,
-            isPinned,
             images: formGalleryImages.slice()
           });
           showToast('تمت إضافة المنتج');
@@ -3586,13 +3588,6 @@
           const pid = nextBtn.dataset.slideNext;
           cardSlideIndex[pid] = (cardSlideIndex[pid] || 0) + 1;
           renderProducts();
-          return;
-        }
-
-        const pinBtn = e.target.closest('[data-toggle-pin]');
-        if (pinBtn) {
-          e.stopPropagation();
-          togglePinProduct(pinBtn.dataset.togglePin);
           return;
         }
 
@@ -3629,7 +3624,6 @@
           document.getElementById('prodStock').value = prod.stock || '';
           document.getElementById('prodDesc').value = prod.desc || '';
           document.getElementById('prodHasCustomPrint').checked = !!prod.hasCustomPrint;
-          document.getElementById('prodIsPinned').checked = !!prod.isPinned;
           formGalleryImages = Array.isArray(prod.images) ? prod.images.slice() : [];
           renderFormGalleryPreview();
           document.getElementById('formPanelTitle').textContent = 'تعديل المنتج';
@@ -4163,107 +4157,6 @@
 
         document.getElementById('supportForm').reset();
         showToast('تم إرسال رسالتكِ بنجاح');
-      });
-
-      document.getElementById('togglePinManagerBtn').addEventListener('click', () => {
-        const mgr = document.getElementById('pinQuickManager');
-        const opening = mgr.style.display === 'none';
-        mgr.style.display = opening ? 'flex' : 'none';
-        if (opening) renderPinChecklist();
-      });
-
-      document.getElementById('pinChecklistContainer').addEventListener('change', e => {
-        const chk = e.target.closest('[data-quick-pin]');
-        if (!chk) return;
-        const pid = chk.dataset.quickPin;
-        const prod = products.find(p => p.id === pid);
-        if (!prod) return;
-        prod.isPinned = chk.checked;
-        saveJSON(STORAGE_KEYS.products, products);
-        renderProducts();
-        renderPinnedProducts();
-        showToast(prod.isPinned ? 'تمت الإضافة إلى المنتجات المثبته Épinglé' : 'تمت الإزالة من المنتجات المثبته Épinglé');
-      });
-
-      document.getElementById('pinnedProductsGrid').addEventListener('click', e => {
-        const prevBtn = e.target.closest('[data-slide-prev]');
-        if (prevBtn) {
-          e.stopPropagation();
-          const pid = prevBtn.dataset.slidePrev;
-          cardSlideIndex[pid] = (cardSlideIndex[pid] || 0) - 1;
-          renderPinnedProducts();
-          return;
-        }
-        const nextBtn = e.target.closest('[data-slide-next]');
-        if (nextBtn) {
-          e.stopPropagation();
-          const pid = nextBtn.dataset.slideNext;
-          cardSlideIndex[pid] = (cardSlideIndex[pid] || 0) + 1;
-          renderPinnedProducts();
-          return;
-        }
-        const favBtn = e.target.closest('[data-toggle-fav]');
-        if (favBtn) {
-          e.stopPropagation();
-          toggleFavorite(favBtn.dataset.toggleFav);
-          return;
-        }
-        const addBagBtn = e.target.closest('[data-add-bag]');
-        if (addBagBtn) {
-          e.stopPropagation();
-          addProductToBag(addBagBtn.dataset.addBag);
-          return;
-        }
-        const preBtn = e.target.closest('[data-open-preorder]');
-        if (preBtn) {
-          e.stopPropagation();
-          openPreorderModal(preBtn.dataset.openPreorder);
-          return;
-        }
-        const pinBtn = e.target.closest('[data-toggle-pin]');
-        if (pinBtn) {
-          e.stopPropagation();
-          togglePinProduct(pinBtn.dataset.togglePin);
-          return;
-        }
-        const editBtn = e.target.closest('[data-edit-prod]');
-        if (editBtn) {
-          e.stopPropagation();
-          const prod = products.find(p => p.id === editBtn.dataset.editProd);
-          if (!prod) return;
-          document.getElementById('editProductId').value = prod.id;
-          document.getElementById('prodName').value = prod.name || '';
-          document.getElementById('prodCategory').value = prod.category || 'boxes-coffee';
-          document.getElementById('prodPrice').value = Number(prod.priceDzd) || 0;
-          document.getElementById('prodStock').value = prod.stock || '';
-          document.getElementById('prodDesc').value = prod.desc || '';
-          document.getElementById('prodHasCustomPrint').checked = !!prod.hasCustomPrint;
-          document.getElementById('prodIsPinned').checked = !!prod.isPinned;
-          formGalleryImages = Array.isArray(prod.images) ? prod.images.slice() : [];
-          renderFormGalleryPreview();
-          document.getElementById('formPanelTitle').textContent = 'تعديل المنتج';
-          document.getElementById('saveProductBtn').textContent = 'حفظ التعديلات';
-          document.getElementById('cancelEditBtn').style.display = 'inline-flex';
-          document.getElementById('manualProductPanel').scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-        const delBtn = e.target.closest('[data-del-prod]');
-        if (delBtn) {
-          e.stopPropagation();
-          const pid = delBtn.dataset.delProd;
-          products = products.filter(p => p.id !== pid);
-          favs = favs.filter(id => id !== pid);
-          saveJSON(STORAGE_KEYS.products, products);
-          saveJSON(STORAGE_KEYS.favs, favs);
-          updateBagBadges();
-          renderProducts();
-          showToast('تم حذف المنتج');
-          return;
-        }
-        const inspectWrap = e.target.closest('[data-inspect-product]');
-        if (inspectWrap) {
-          openProductDetail(inspectWrap.dataset.inspectProduct);
-        }
       });
 
       document.getElementById('footerYear').textContent = String(new Date().getFullYear());
