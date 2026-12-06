@@ -91,6 +91,126 @@
       display: flex !important;
     }
 
+    body.catalog-page-view .home-only-section,
+    body.product-page-view .home-only-section,
+    body.product-page-view #catalogSectionHeader,
+    body.product-page-view #catalogFilterBar,
+    body.product-page-view #productsGrid,
+    body.product-page-view #manualProductPanel {
+      display: none !important;
+    }
+
+    .product-standalone-page {
+      display: none;
+      padding: 0.5rem 0 1.5rem;
+    }
+
+    body.product-page-view .product-standalone-page {
+      display: block;
+    }
+
+    .product-page-card {
+      background: var(--bg-white);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-card);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .product-page-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .product-page-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (min-width: 780px) {
+      .product-page-grid {
+        grid-template-columns: 1fr 1.1fr;
+      }
+    }
+
+    .similar-products-section {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line-subtle);
+      padding-top: 1.2rem;
+    }
+
+    .reviews-section-box {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line-subtle);
+      padding-top: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .review-form-card {
+      background: #FFF9FB;
+      border: 1px solid var(--swatch-blush-light);
+      border-radius: 12px;
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .review-locked-note {
+      background: var(--swatch-warm-cream);
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .review-item-card {
+      border: 1px solid var(--line-subtle);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .review-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .review-verified-pill {
+      background: var(--swatch-blush-light);
+      color: var(--swatch-rose-deep);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .review-photo-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--line-subtle);
+      background: var(--swatch-warm-cream);
+      cursor: zoom-in;
+    }
+
     .admin-route-banner {
       display: none;
       background: #FFF0F5;
@@ -677,6 +797,66 @@
       color: var(--swatch-rose-deep);
     }
 
+    .catalog-filter-bar {
+      display: none;
+      flex-direction: column;
+      gap: 0.7rem;
+      background: #FFF9FB;
+      border: 1px solid var(--swatch-blush-light);
+      border-radius: var(--radius-card);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .catalog-filter-bar.visible {
+      display: flex;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-row-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      min-width: 72px;
+    }
+
+    .filter-chip-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip-btn:hover,
+    .filter-chip-btn.active {
+      border-color: var(--swatch-rose-vivid);
+      background: var(--swatch-blush-light);
+      color: var(--swatch-rose-deep);
+      font-weight: 700;
+    }
+
+    .color-dot-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
     .hero-banner {
       background: var(--swatch-warm-cream);
       border-radius: var(--radius-card);
@@ -779,7 +959,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      cursor: zoom-in;
+      cursor: pointer;
     }
 
     .product-img-wrap img {
@@ -908,6 +1088,7 @@
       font-size: 0.95rem;
       font-weight: 700;
       color: var(--ink-dark);
+      cursor: pointer;
     }
 
     .product-meta-line {
@@ -1262,20 +1443,6 @@
       color: var(--swatch-rose-deep);
     }
 
-    .product-detail-card {
-      width: 100%;
-      max-width: 480px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bg-white);
-      border-radius: var(--radius-card);
-      border: 1px solid var(--line-subtle);
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
     .detail-square-stage {
       position: relative;
       width: 100%;
@@ -1323,17 +1490,17 @@
       display: block;
     }
 
-    .other-products-strip {
-      border-top: 1px solid var(--line-subtle);
-      padding-top: 0.75rem;
-      margin-top: 0.25rem;
-    }
-
     .other-products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem;
-      margin-top: 0.5rem;
+      gap: 0.7rem;
+      margin-top: 0.65rem;
+    }
+
+    @media (min-width: 780px) {
+      .other-products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
 
     .other-mini-card {
@@ -1344,6 +1511,11 @@
       text-align: start;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.18s ease;
+    }
+
+    .other-mini-card:hover {
+      border-color: var(--swatch-rose-vivid);
     }
 
     .other-mini-card img {
@@ -2029,7 +2201,7 @@
       </div>
 
       <div class="header-right-group">
-        <a href="#top" class="brand-logo-box is-fallback" id="brandLogoBox" aria-label="Your MAZAJ">
+        <button type="button" class="brand-logo-box is-fallback" id="brandLogoBox" aria-label="Your MAZAJ">
           <img
             src=""
             alt="Your MAZAJ"
@@ -2040,7 +2212,7 @@
             <span class="script-your">Your</span>
             <span class="caps-mazaj">MAZAJ</span>
           </span>
-        </a>
+        </button>
 
         <button type="button" class="hamburger-btn" id="openMenuBtn" aria-label="فتح القائمة">
           <span></span>
@@ -2064,7 +2236,7 @@
       </div>
 
       <nav class="menu-nav-list">
-        <a href="#top" class="menu-nav-item close-on-nav">الرئيسية</a>
+        <button type="button" class="menu-nav-item" id="navGoHomeBtn">الرئيسية</button>
 
         <div class="dropdown-group">
           <button type="button" class="dropdown-trigger-btn open" id="productsDropdownBtn" aria-expanded="true">
@@ -2104,8 +2276,8 @@
           </div>
         </div>
 
-        <a href="#whats-mazaj" class="menu-nav-item close-on-nav">ما هو مزاج؟</a>
-        <a href="#customer-service" class="menu-nav-item close-on-nav">خدمة العملاء</a>
+        <a href="#whats-mazaj" class="menu-nav-item close-on-nav" id="navGoMazajLink">ما هو مزاج؟</a>
+        <a href="#customer-service" class="menu-nav-item close-on-nav" id="navGoSupportLink">خدمة العملاء</a>
         <button type="button" class="menu-nav-item admin-only" id="menuJumpAdminBtn">لوحة الأدمن الكاملة</button>
         <button type="button" class="menu-nav-item admin-only" id="menuJumpPointsBtn">تحويل نقاط (ID)</button>
         <button type="button" class="menu-nav-item admin-only" id="menuJumpAddonsBtn">إضافات الطلبية</button>
@@ -2173,7 +2345,7 @@
   </div>
 
   <main id="top">
-    <section>
+    <section class="home-only-section">
       <div class="container">
         <div class="hero-banner">
           <div style="align-self:flex-end;text-align:end;">
@@ -2188,7 +2360,7 @@
             </p>
           </div>
           <div style="align-self:flex-end;">
-            <a href="#catalog" class="pill-rose-btn">المنتجات</a>
+            <button type="button" class="pill-rose-btn" id="heroOpenProductsPageBtn">المنتجات</button>
           </div>
         </div>
       </div>
@@ -2197,29 +2369,108 @@
     <section id="catalog">
       <div class="container">
         <div class="section-top-row" id="catalogSectionHeader" style="display:none;">
-          <h2 class="section-heading" id="activeCategoryTitle">المنتجات</h2>
+          <h2 class="section-heading" id="activeCategoryTitle">المنتجات المثبتة</h2>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="link-pill" id="resetFilterAllBtn" style="display:none;">عرض كل المنتجات</button>
+            <button type="button" class="link-pill" id="backToHomeFromCatalogBtn" style="display:none;">العودة للرئيسية</button>
             <button type="button" class="link-pill admin-only" id="toggleAdminPanelBtn">+ لوحة الأدمن</button>
+          </div>
+        </div>
+
+        <!-- شريط الفلاتر المستقل لصفحة المنتجات وكل تصنيف -->
+        <div class="catalog-filter-bar" id="catalogFilterBar">
+          <div class="filter-row">
+            <span class="filter-row-label">التصنيف:</span>
+            <button type="button" class="filter-chip-btn active" data-filter-cat-chip="all">كل المنتجات</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes">بوكسات</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes-coffee"><span class="ltr-phrase">Coffee</span></button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes-hot-chocolate"><span class="ltr-phrase">Hot Chocolate</span></button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="paper-cups">أكواب ورقية</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="candy"><span class="ltr-phrase">Candy</span></button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="custom-print">طباعة مخصصة</button>
+          </div>
+
+          <div class="filter-row">
+            <span class="filter-row-label">السعر:</span>
+            <button type="button" class="filter-chip-btn active" data-filter-price-chip="all">الكل</button>
+            <button type="button" class="filter-chip-btn" data-filter-price-chip="under-1500">أقل من 1500 DZD</button>
+            <button type="button" class="filter-chip-btn" data-filter-price-chip="1500-3000">1500 – 3000 DZD</button>
+            <button type="button" class="filter-chip-btn" data-filter-price-chip="over-3000">أعلى من 3000 DZD</button>
+          </div>
+
+          <div class="filter-row">
+            <span class="filter-row-label">اللون:</span>
+            <button type="button" class="filter-chip-btn active" data-filter-color-chip="all">كل الألوان</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="pink"><span class="color-dot-swatch" style="background:#F05A94;"></span>وردي</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="beige"><span class="color-dot-swatch" style="background:#F4EAE6;"></span>بيج</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="blue"><span class="color-dot-swatch" style="background:#7CC4FA;"></span>أزرق سماوي</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="brown"><span class="color-dot-swatch" style="background:#6F4E37;"></span>بني / شوكولاتة</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="white"><span class="color-dot-swatch" style="background:#FFFFFF;"></span>أبيض</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="black"><span class="color-dot-swatch" style="background:#251B1E;"></span>أسود</button>
+            <button type="button" class="link-pill" id="resetAllCatalogFiltersBtn" style="margin-inline-start:auto;">إعادة ضبط الفلاتر</button>
           </div>
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
 
+        <!-- صفحة المنتج المستقلة + أشياء مشابهة + آراء العملاء Reviews -->
+        <div class="product-standalone-page" id="productStandalonePage">
+          <div class="product-page-card">
+            <div class="product-page-top-bar">
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button type="button" class="link-pill" id="backFromProductToCatalogBtn">← العودة إلى المنتجات</button>
+                <button type="button" class="link-pill" id="backFromProductToHomeBtn">الرئيسية</button>
+              </div>
+              <span class="cat-chip-badge" id="pageProductCategoryBadge"></span>
+            </div>
+
+            <div class="product-page-grid">
+              <div style="display:flex;flex-direction:column;gap:0.55rem;">
+                <div class="detail-square-stage" id="pageProductStage"></div>
+                <div class="detail-thumbs-strip" id="pageProductThumbs"></div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:0.65rem;">
+                <h2 style="font-size:1.35rem;font-weight:700;" id="pageProductTitle"></h2>
+                <div style="font-size:1.05rem;font-weight:700;color:var(--swatch-rose-deep);" id="pageProductPrice"></div>
+                <div style="font-size:0.8rem;color:var(--ink-muted);" id="pageProductMeta"></div>
+                <p style="font-size:0.88rem;color:var(--ink-muted);" id="pageProductDesc"></p>
+                <p style="font-size:0.72rem;color:var(--ink-muted);" id="pageProductCustomNote"></p>
+                <div id="pageProductActions" style="display:flex;flex-direction:column;gap:0.45rem;margin-top:0.35rem;"></div>
+              </div>
+            </div>
+
+            <!-- أشياء مشابهة تحت المنتج -->
+            <div class="similar-products-section">
+              <h3 style="font-size:1.02rem;font-weight:700;">أشياء مشابهة</h3>
+              <div class="other-products-grid" id="pageSimilarProductsGrid"></div>
+            </div>
+
+            <!-- قسم آراء العملاء Reviews -->
+            <div class="reviews-section-box" id="productReviewsSection">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+                <h3 style="font-size:1.05rem;font-weight:700;">آراء العملاء <span class="ltr-phrase">Reviews</span></h3>
+                <span style="font-size:0.78rem;color:var(--ink-muted);" id="reviewsCountLabel">0 تقييم</span>
+              </div>
+
+              <div id="reviewComposerContainer"></div>
+              <div id="productReviewsList" class="cart-list"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- لوحة الأدمن الكاملة -->
         <div class="manual-panel admin-only" id="manualProductPanel">
           <h3 id="formPanelTitle">لوحة تحكم الأدمن الكاملة</h3>
-          <p>كل منتج تضيفينه يظهر تلقائياً في «كل المنتجات» بالإضافة إلى التصنيف الذي تحددينه له، مع ضغط تلقائي للصور لضمان ثبات الحفظ وعدم اختفائها.</p>
+          <p>كل منتج تضيفينه يظهر تلقائياً في «كل المنتجات» بالإضافة إلى التصنيف الذي تحددينه له، وتبقى الرئيسية مخصصة للمنتجات المثبتة فقط ما لم تختاري عرضها.</p>
 
           <div style="background:#FFF9FB;border:1px solid var(--swatch-blush-light);border-radius:10px;padding:0.75rem 0.85rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;font-weight:700;color:var(--ink-dark);">
               <input type="checkbox" id="adminShowProductsSectionChk" checked />
-              <span>إظهار قسم «المنتجات» ومنتجاته في الواجهة</span>
+              <span>تفعيل قسم المنتجات المثبتة في الواجهة الرئيسية</span>
             </label>
-            <span style="font-size:0.75rem;color:var(--ink-muted);" id="productsVisibilityStatusText">ظاهر للجميع الآن</span>
+            <span style="font-size:0.75rem;color:var(--ink-muted);" id="productsVisibilityStatusText">مفعل في الرئيسية الآن</span>
           </div>
 
-          <!-- نشر التعديلات على GitHub Pages -->
           <div class="admin-sub-card" style="background:#FFF3F7;border-color:#F0B6CB;">
             <strong style="font-size:0.9rem;color:var(--swatch-rose-deep);">نشر التغييرات للزبائن على GitHub Pages</strong>
             <span style="font-size:0.78rem;color:var(--ink-muted);">
@@ -2231,7 +2482,6 @@
             </div>
           </div>
 
-          <!-- اختيار صورة الشعار -->
           <div class="admin-sub-card" id="adminLogoSection">
             <strong style="font-size:0.9rem;color:var(--swatch-rose-deep);">اختيار صورة الشعار</strong>
             <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
@@ -2248,7 +2498,6 @@
             </div>
           </div>
 
-          <!-- إضافة / تعديل منتج -->
           <form id="productForm" class="form-grid" style="margin-top:1rem;">
             <input type="hidden" id="editProductId" />
 
@@ -2275,6 +2524,19 @@
             </div>
 
             <div class="field">
+              <label for="prodColor">اللون (لفلاتر الألوان)</label>
+              <select id="prodColor">
+                <option value="">غير محدد</option>
+                <option value="pink">وردي</option>
+                <option value="beige">بيج</option>
+                <option value="blue">أزرق سماوي</option>
+                <option value="brown">بني / شوكولاتة</option>
+                <option value="white">أبيض</option>
+                <option value="black">أسود</option>
+              </select>
+            </div>
+
+            <div class="field">
               <label for="prodStock">الحالة / التوفر</label>
               <input type="text" id="prodStock" placeholder="شتوي . هوت شوكلت" />
             </div>
@@ -2287,7 +2549,7 @@
             <div class="field full-row">
               <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;color:var(--swatch-rose-deep);font-weight:700;">
                 <input type="checkbox" id="prodIsPinned" />
-                <span>تثبيت المنتج في أعلى الواجهة (منتج مثبت)</span>
+                <span>تثبيت في الصفحة الرئيسية (يظهر في الرئيسية فقط إذا كان مثبتاً)</span>
               </label>
             </div>
 
@@ -2313,11 +2575,10 @@
             </div>
           </form>
 
-          <!-- تحويل النقاط عبر ID -->
           <div class="admin-sub-card" id="adminPointsSection">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
               <strong style="font-size:0.92rem;color:var(--swatch-rose-deep);">تحويل النقاط إلى حساب زبون عبر ID</strong>
-              <span style="font-size:0.75rem;color:var(--ink-muted);">تُحوَّل وتُضاف لرصيد الزبون فوراً</span>
+              <span style="font-size:0.75rem;color:var(--ink-muted);">يُفعّل للزبون إمكانية إضافة تقييم وصورة في آراء العملاء Reviews</span>
             </div>
 
             <div class="form-grid" style="grid-template-columns:1fr 1fr auto;align-items:end;">
@@ -2336,7 +2597,6 @@
             <div id="registeredCustomersSummary" style="font-size:0.78rem;color:var(--ink-muted);"></div>
           </div>
 
-          <!-- إضافات إتمام الطلبية -->
           <div class="addons-admin-box" id="adminAddonsSection">
             <strong style="font-size:0.88rem;color:var(--swatch-rose-deep);">إضافات إتمام الطلبية (تظهر للزبون عند الطلب)</strong>
             <div class="addons-count-row">
@@ -2356,7 +2616,7 @@
       </div>
     </section>
 
-    <section id="whats-mazaj">
+    <section id="whats-mazaj" class="home-only-section">
       <div class="container">
         <div class="whats-mazaj-card">
           <h2 class="whats-mazaj-heading ltr-phrase">What's Mazaj</h2>
@@ -2392,7 +2652,7 @@
       </div>
     </section>
 
-    <section id="customer-service">
+    <section id="customer-service" class="home-only-section">
       <div class="container">
         <div class="section-top-row">
           <h2 class="section-heading">خدمة العملاء</h2>
@@ -2402,7 +2662,7 @@
           <div class="faq-card-list">
             <details class="faq-box" open>
               <summary>كيف يتم احتساب وتحويل النقاط في حسابي؟</summary>
-              <p>يُحوِّل الأدمن النقاط إلى رقم <span class="ltr-phrase">ID</span> الخاص بحسابك عند إتمام الطلبية وتظهر فوراً في رصيدك وسجل نقاطك.</p>
+              <p>يُحوِّل الأدمن النقاط إلى رقم <span class="ltr-phrase">ID</span> الخاص بحسابك عند إتمام الطلبية وتظهر فوراً في رصيدك وسجل نقاطك وتفتح لكِ إمكانية ترك رأي وصورة في <span class="ltr-phrase">Reviews</span>.</p>
             </details>
             <details class="faq-box">
               <summary>كيف يمكنني طلب طباعة مخصصة؟</summary>
@@ -2718,39 +2978,20 @@
     </div>
   </div>
 
-  <!-- Product Photo & Details Inspector Modal -->
-  <div class="overlay-backdrop" id="productDetailBackdrop">
-    <div class="product-detail-card" role="dialog" aria-modal="true">
-      <div class="side-menu-head">
-        <strong id="detailModalTitle">معاينة المنتج</strong>
-        <button type="button" class="close-square-btn" id="closeProductDetailBtn">&times;</button>
+  <!-- Lightbox Modal for Photo Zoom -->
+  <div class="overlay-backdrop" id="photoZoomBackdrop">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="side-menu-head" style="margin-bottom:0.75rem;">
+        <strong>معاينة الصورة</strong>
+        <button type="button" class="close-square-btn" id="closePhotoZoomBtn">&times;</button>
       </div>
-
-      <div class="detail-square-stage" id="detailSquareStage"></div>
-      <div class="detail-thumbs-strip" id="detailThumbsStrip"></div>
-
-      <div style="display:flex;flex-direction:column;gap:0.35rem;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-          <span style="font-size:0.78rem;color:var(--swatch-rose-deep);font-weight:700;" id="detailCategoryLabel"></span>
-          <span style="font-size:0.98rem;font-weight:700;" id="detailPriceLabel"></span>
-        </div>
-        <p style="font-size:0.84rem;color:var(--ink-muted);" id="detailDescLabel"></p>
-        <p style="font-size:0.69rem;color:var(--ink-muted);" id="detailCustomNoteLabel"></p>
-      </div>
-
-      <div id="detailActionButtons" style="display:flex;gap:0.5rem;flex-wrap:wrap;"></div>
-
-      <div class="other-products-strip">
-        <strong style="font-size:0.85rem;">منتجات أخرى</strong>
-        <div class="other-products-grid" id="detailOtherProductsGrid"></div>
-      </div>
+      <img src="" alt="" id="photoZoomImg" style="width:100%;border-radius:10px;display:block;max-height:70vh;object-fit:contain;background:var(--swatch-warm-cream);" />
     </div>
   </div>
 
   <div class="toast-note" id="toastNote"></div>
 
-  <!-- بيانات المتجر الافتراضية المدمجة -->
-  <script id="mazajSeedData" type="application/json">{"products":[],"logo":"","addons":[],"showProducts":true}</script>
+  <script id="mazajSeedData" type="application/json">{"products":[],"logo":"","addons":[],"showProducts":true,"reviews":{}}</script>
 
   <script>
     (function () {
@@ -2769,7 +3010,8 @@
         lang: 'mazaj_lang_v1',
         curr: 'mazaj_curr_v1',
         logo: 'mazaj_custom_logo_v1',
-        addons: 'mazaj_checkout_addons_v1'
+        addons: 'mazaj_checkout_addons_v1',
+        reviews: 'mazaj_product_reviews_v1'
       };
 
       const CATEGORY_LABELS = {
@@ -2782,6 +3024,15 @@
         'custom-print': 'طباعة مخصصة'
       };
 
+      const COLOR_LABELS = {
+        'pink': 'وردي',
+        'beige': 'بيج',
+        'blue': 'أزرق سماوي',
+        'brown': 'بني / شوكولاتة',
+        'white': 'أبيض',
+        'black': 'أسود'
+      };
+
       const CURRENCY_RATES = {
         DZD: { rate: 1, symbol: 'DZD', decimals: 0 },
         EUR: { rate: 0.0068, symbol: '€', decimals: 2 },
@@ -2791,10 +3042,10 @@
       function getSeedData() {
         try {
           const el = document.getElementById('mazajSeedData');
-          if (!el || !el.textContent.trim()) return { products: [], logo: '', addons: [], showProducts: true };
+          if (!el || !el.textContent.trim()) return { products: [], logo: '', addons: [], showProducts: true, reviews: {} };
           return JSON.parse(el.textContent.trim());
         } catch (e) {
-          return { products: [], logo: '', addons: [], showProducts: true };
+          return { products: [], logo: '', addons: [], showProducts: true, reviews: {} };
         }
       }
 
@@ -2830,7 +3081,6 @@
         }
       }
 
-      // ضغط الصور تلقائياً قبل الحفظ لتفادي امتلاء localStorage واختفاء الصور/المنتجات
       function compressImageFile(file, maxSide, quality, keepAlpha) {
         return new Promise((resolve) => {
           const reader = new FileReader();
@@ -2895,6 +3145,11 @@
       let orders = safeParse(STORAGE_KEYS.orders, []);
       if (!Array.isArray(orders)) orders = [];
 
+      let reviewsByProduct = safeParse(STORAGE_KEYS.reviews, null);
+      if (!reviewsByProduct || typeof reviewsByProduct !== 'object') {
+        reviewsByProduct = (SEED.reviews && typeof SEED.reviews === 'object') ? SEED.reviews : {};
+      }
+
       let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'ar';
       let currentCurr = localStorage.getItem(STORAGE_KEYS.curr) || 'DZD';
 
@@ -2906,14 +3161,19 @@
         checkoutAddons = Array.isArray(SEED.addons) ? SEED.addons : [];
       }
 
+      // viewMode: 'home' (الرئيسية - منتجات مثبتة فقط) | 'catalog' (صفحة المنتجات / التصنيف المستقلة) | 'product' (صفحة المنتج المستقلة)
+      let viewMode = 'home';
       let activeCategoryFilter = 'all';
+      let activePriceFilter = 'all';
+      let activeColorFilter = 'all';
       let searchQuery = '';
       let selectedPaymentMethod = 'cod';
       let formGalleryImages = [];
       let preorderUploadedImages = [];
+      let reviewPhotoDataUrl = '';
       const cardSlideIndex = {};
-      let detailProductId = null;
-      let detailSlideIndex = 0;
+      let currentPageProductId = null;
+      let pageSlideIndex = 0;
 
       function isAdminRoute() {
         const params = new URLSearchParams(window.location.search);
@@ -3014,6 +3274,28 @@
         return !!(user && String(user.email || '').toLowerCase() === STORE_EMAIL.toLowerCase() && user.isVerifiedAdmin === true);
       }
 
+      function canUserLeaveReview(user) {
+        if (!user || user.isVerifiedAdmin) return false;
+        const pts = Number(user.points) || 0;
+        const historyCount = Array.isArray(user.pointsHistory) ? user.pointsHistory.length : 0;
+        return pts > 0 || historyCount > 0;
+      }
+
+      function syncViewBodyClasses() {
+        document.body.classList.toggle('catalog-page-view', viewMode === 'catalog');
+        document.body.classList.toggle('product-page-view', viewMode === 'product');
+
+        const filterBar = document.getElementById('catalogFilterBar');
+        if (filterBar) {
+          filterBar.classList.toggle('visible', viewMode === 'catalog');
+        }
+
+        const backHomeBtn = document.getElementById('backToHomeFromCatalogBtn');
+        if (backHomeBtn) {
+          backHomeBtn.style.display = viewMode === 'catalog' ? 'inline-flex' : 'none';
+        }
+      }
+
       function syncAdminMode() {
         const isAdmin = isAdminUser();
         document.body.classList.toggle('is-admin-mode', isAdmin);
@@ -3021,10 +3303,13 @@
         const chk = document.getElementById('adminShowProductsSectionChk');
         if (chk) chk.checked = showProductsSection;
         const statusEl = document.getElementById('productsVisibilityStatusText');
-        if (statusEl) statusEl.textContent = showProductsSection ? 'ظاهر للجميع الآن' : 'مخفي عن الزوار الآن';
+        if (statusEl) statusEl.textContent = showProductsSection ? 'مفعل في الرئيسية الآن' : 'معطل في الرئيسية الآن';
         renderAdminCustomersHelper();
         renderAddonsEditorSlots();
         renderProducts();
+        if (viewMode === 'product' && currentPageProductId) {
+          renderStandaloneProductPage();
+        }
       }
 
       function applyLanguage() {
@@ -3044,6 +3329,9 @@
         });
         updateBagBadges();
         renderProducts();
+        if (viewMode === 'product' && currentPageProductId) {
+          renderStandaloneProductPage();
+        }
         if (document.getElementById('bagBackdrop').classList.contains('open')) {
           renderBagDrawer();
         }
@@ -3130,7 +3418,6 @@
         document.getElementById('bagTotalDisplay').textContent = formatPrice(total);
       }
 
-      // كل منتج يظهر تلقائياً في «كل المنتجات» بالإضافة إلى التصنيف الذي ينتمي إليه
       function matchesCategory(productCategory, filterKey) {
         if (!filterKey || filterKey === 'all') return true;
         if (filterKey === 'boxes') {
@@ -3139,26 +3426,65 @@
         return productCategory === filterKey;
       }
 
-      function setActiveCategory(filterKey, shouldScroll) {
-        activeCategoryFilter = filterKey || 'all';
+      function matchesPriceFilter(priceDzd, priceKey) {
+        const price = Number(priceDzd) || 0;
+        if (!priceKey || priceKey === 'all') return true;
+        if (priceKey === 'under-1500') return price < 1500;
+        if (priceKey === '1500-3000') return price >= 1500 && price <= 3000;
+        if (priceKey === 'over-3000') return price > 3000;
+        return true;
+      }
 
-        document.getElementById('activeCategoryTitle').textContent =
-          activeCategoryFilter === 'all' ? 'كل المنتجات' : (CATEGORY_LABELS[activeCategoryFilter] || 'المنتجات');
+      function matchesColorFilter(productColor, colorKey) {
+        if (!colorKey || colorKey === 'all') return true;
+        return String(productColor || '').toLowerCase() === String(colorKey).toLowerCase();
+      }
 
-        const resetBtn = document.getElementById('resetFilterAllBtn');
-        if (resetBtn) {
-          resetBtn.style.display = activeCategoryFilter === 'all' ? 'none' : 'inline-flex';
-        }
-
+      function syncFilterChipStates() {
+        document.querySelectorAll('[data-filter-cat-chip]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.filterCatChip === activeCategoryFilter);
+        });
         document.querySelectorAll('[data-cat-filter]').forEach(el => {
           el.classList.toggle('active', el.dataset.catFilter === activeCategoryFilter);
         });
+        document.querySelectorAll('[data-filter-price-chip]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.filterPriceChip === activePriceFilter);
+        });
+        document.querySelectorAll('[data-filter-color-chip]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.filterColorChip === activeColorFilter);
+        });
+      }
 
+      function openHomeView() {
+        viewMode = 'home';
+        currentPageProductId = null;
+        syncViewBodyClasses();
         renderProducts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 
-        if (shouldScroll) {
-          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
-        }
+      function openCatalogPage(filterKey) {
+        viewMode = 'catalog';
+        currentPageProductId = null;
+        activeCategoryFilter = filterKey || 'all';
+        syncViewBodyClasses();
+        syncFilterChipStates();
+        document.getElementById('activeCategoryTitle').textContent =
+          activeCategoryFilter === 'all' ? 'كل المنتجات' : (CATEGORY_LABELS[activeCategoryFilter] || 'المنتجات');
+        renderProducts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openStandaloneProductPage(prodId, startSlide) {
+        const prod = products.find(p => p.id === prodId);
+        if (!prod) return;
+        viewMode = 'product';
+        currentPageProductId = prod.id;
+        pageSlideIndex = typeof startSlide === 'number' ? startSlide : (cardSlideIndex[prod.id] || 0);
+        reviewPhotoDataUrl = '';
+        syncViewBodyClasses();
+        renderStandaloneProductPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function hasCustomPrintNote(product) {
@@ -3170,17 +3496,45 @@
         const headerRow = document.getElementById('catalogSectionHeader');
         const adminFlag = isAdminUser();
 
-        if (!showProductsSection && !adminFlag) {
+        if (viewMode === 'product') {
           if (headerRow) headerRow.style.display = 'none';
           grid.innerHTML = '';
           return;
         }
 
+        if (viewMode === 'home') {
+          if (!showProductsSection) {
+            if (headerRow) headerRow.style.display = 'none';
+            grid.innerHTML = '';
+            return;
+          }
+
+          const pinnedList = products.filter(p => !!p.isPinned);
+          if (headerRow) {
+            headerRow.style.display = (pinnedList.length > 0 || adminFlag) ? 'flex' : 'none';
+          }
+          document.getElementById('activeCategoryTitle').textContent = 'منتجات مختارة';
+
+          if (!pinnedList.length) {
+            grid.innerHTML = '';
+            return;
+          }
+
+          grid.innerHTML = renderProductCardsHtml(pinnedList);
+          return;
+        }
+
+        // وضع صفحة المنتجات / التصنيف المستقلة
+        if (headerRow) headerRow.style.display = 'flex';
+        document.getElementById('activeCategoryTitle').textContent =
+          activeCategoryFilter === 'all' ? 'كل المنتجات' : (CATEGORY_LABELS[activeCategoryFilter] || 'المنتجات');
+
         const q = searchQuery.trim().toLowerCase();
         const filtered = products
           .filter(p => {
-            const catOk = matchesCategory(p.category, activeCategoryFilter);
-            if (!catOk) return false;
+            if (!matchesCategory(p.category, activeCategoryFilter)) return false;
+            if (!matchesPriceFilter(p.priceDzd, activePriceFilter)) return false;
+            if (!matchesColorFilter(p.color, activeColorFilter)) return false;
             if (!q) return true;
             const catText = (CATEGORY_LABELS[p.category] || p.category || '').toLowerCase();
             return (
@@ -3192,38 +3546,34 @@
           })
           .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
 
-        const shouldShowHeader = filtered.length > 0 || adminFlag || activeCategoryFilter !== 'all';
-        if (headerRow) {
-          headerRow.style.display = shouldShowHeader ? 'flex' : 'none';
-        }
-
         if (!filtered.length) {
-          if (!adminFlag && activeCategoryFilter === 'all') {
-            grid.innerHTML = '';
-            return;
-          }
           grid.innerHTML = `
             <div class="empty-catalog-box">
-              <h3>لا توجد منتجات في هذا التصنيف حالياً</h3>
-              <p>${adminFlag ? 'أضيفي منتجاً جديداً من لوحة الأدمن بالأسفل ليظهر هنا وفي «كل المنتجات» تلقائياً.' : 'جرّبي تصفح «كل المنتجات» لمشاهدة جميع الإضافات.'}</p>
+              <h3>لا توجد منتجات مطابقة للفلاتر الحالية</h3>
+              <p>${adminFlag ? 'أضيفي منتجاً جديداً من لوحة الأدمن أو أعدّلي الفلاتر.' : 'جرّبي تغيير التصنيف أو السعر أو اللون.'}</p>
             </div>
           `;
           return;
         }
 
+        grid.innerHTML = renderProductCardsHtml(filtered);
+      }
+
+      function renderProductCardsHtml(list) {
         const heartSvg = `
           <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
         `;
 
-        grid.innerHTML = filtered.map(p => {
+        return list.map(p => {
           const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
           const activeIdx = cardSlideIndex[p.id] || 0;
           const safeIdx = imgs.length ? (activeIdx % imgs.length + imgs.length) % imgs.length : 0;
           const isFav = favs.includes(p.id);
           const showPreorder = hasCustomPrintNote(p);
           const catBadgeText = CATEGORY_LABELS[p.category] && p.category !== 'all' ? CATEGORY_LABELS[p.category] : '';
+          const colorLabel = p.color && COLOR_LABELS[p.color] ? COLOR_LABELS[p.color] : '';
 
           const mediaHtml = imgs.length
             ? `<img src="${escapeHtml(imgs[safeIdx])}" alt="${escapeHtml(p.name)}" />`
@@ -3250,6 +3600,10 @@
             ? `<p class="product-custom-note-small">${escapeHtml(CUSTOM_PRINT_SMALL_NOTE)}</p>`
             : '';
 
+          const metaParts = [];
+          if (p.stock) metaParts.push(`<span>${escapeHtml(p.stock)}</span>`);
+          if (colorLabel) metaParts.push(`<span>اللون: ${escapeHtml(colorLabel)}</span>`);
+
           return `
             <article class="product-card ${p.isPinned ? 'pinned-card' : ''}" data-prod-id="${p.id}">
               <div class="product-img-wrap" data-inspect-product="${p.id}">
@@ -3257,15 +3611,15 @@
                   ${heartSvg}
                 </button>
                 ${imgs.length > 1 ? `<span class="img-count-pill">${safeIdx + 1}/${imgs.length}</span>` : ''}
-                ${p.isPinned ? `<span class="pinned-badge">مثبت في الواجهة</span>` : ''}
+                ${p.isPinned ? `<span class="pinned-badge">مثبت في الرئيسية</span>` : ''}
                 ${mediaHtml}
                 ${arrowsHtml}
               </div>
 
               <div class="product-info">
                 ${catBadgeText ? `<span class="cat-chip-badge">${escapeHtml(catBadgeText)}</span>` : ''}
-                <div class="product-name">${escapeHtml(p.name)}</div>
-                ${p.stock ? `<div class="product-meta-line"><span>${escapeHtml(p.stock)}</span></div>` : ''}
+                <div class="product-name" data-inspect-product="${p.id}">${escapeHtml(p.name)}</div>
+                ${metaParts.length ? `<div class="product-meta-line">${metaParts.join('')}</div>` : ''}
                 ${p.desc ? `<p class="product-desc-short">${escapeHtml(p.desc)}</p>` : ''}
                 <div class="product-price-val">${formatPrice(p.priceDzd)}</div>
 
@@ -3276,7 +3630,7 @@
                 ${smallNoteHtml}
 
                 <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.45rem;">
-                  <button type="button" class="mini-action-btn admin-only" data-pin-prod="${p.id}">${p.isPinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
+                  <button type="button" class="mini-action-btn admin-only" data-pin-prod="${p.id}">${p.isPinned ? 'إلغاء التثبيت' : 'تثبيت بالرئيسية'}</button>
                   <button type="button" class="mini-action-btn admin-only" data-edit-prod="${p.id}">تعديل</button>
                   <button type="button" class="mini-action-btn admin-only" data-del-prod="${p.id}">حذف</button>
                 </div>
@@ -3286,11 +3640,159 @@
         }).join('');
       }
 
+      function renderStandaloneProductPage() {
+        const prod = products.find(p => p.id === currentPageProductId);
+        if (!prod) {
+          openHomeView();
+          return;
+        }
+
+        const imgs = Array.isArray(prod.images) ? prod.images.filter(Boolean) : [];
+        const safeIdx = imgs.length ? (pageSlideIndex % imgs.length + imgs.length) % imgs.length : 0;
+        pageSlideIndex = safeIdx;
+        const showPreorder = hasCustomPrintNote(prod);
+        const colorLabel = prod.color && COLOR_LABELS[prod.color] ? `اللون: ${COLOR_LABELS[prod.color]}` : '';
+        const metaLine = [prod.stock || '', colorLabel].filter(Boolean).join(' · ');
+
+        document.getElementById('pageProductCategoryBadge').textContent = CATEGORY_LABELS[prod.category] || prod.category;
+        document.getElementById('pageProductTitle').textContent = prod.name;
+        document.getElementById('pageProductPrice').textContent = formatPrice(prod.priceDzd);
+        document.getElementById('pageProductMeta').textContent = metaLine;
+        document.getElementById('pageProductDesc').textContent = prod.desc || '';
+        document.getElementById('pageProductCustomNote').textContent = showPreorder ? CUSTOM_PRINT_SMALL_NOTE : '';
+
+        const stage = document.getElementById('pageProductStage');
+        stage.innerHTML = imgs.length
+          ? `
+            <img src="${escapeHtml(imgs[safeIdx])}" alt="${escapeHtml(prod.name)}" />
+            ${imgs.length > 1 ? `
+              <button type="button" class="slide-nav-btn prev-slide" id="pagePrevSlideBtn">‹</button>
+              <button type="button" class="slide-nav-btn next-slide" id="pageNextSlideBtn">›</button>
+            ` : ''}
+          `
+          : `<div class="product-img-empty">${escapeHtml(prod.name)}</div>`;
+
+        const thumbs = document.getElementById('pageProductThumbs');
+        thumbs.innerHTML = imgs.length > 1
+          ? imgs.map((src, i) => `
+              <button type="button" class="detail-thumb-btn ${i === safeIdx ? 'active' : ''}" data-page-thumb="${i}">
+                <img src="${escapeHtml(src)}" alt="" />
+              </button>
+            `).join('')
+          : '';
+
+        const actionsBox = document.getElementById('pageProductActions');
+        const isFav = favs.includes(prod.id);
+        actionsBox.innerHTML = `
+          <button type="button" class="add-cart-outline-btn" id="pageAddBagBtn">أضف إلى السلة</button>
+          ${showPreorder ? `<button type="button" class="preorder-btn" id="pagePreorderBtn">طلب مسبق (Pre-Order)</button>` : ''}
+          <button type="button" class="link-pill" id="pageToggleFavBtn">${isFav ? '♥ موجود في المفضلة' : '♡ إضافة إلى المفضلة'}</button>
+        `;
+
+        // أشياء مشابهة تحت المنتج
+        const sameCategory = products.filter(x => x.id !== prod.id && x.category === prod.category);
+        const otherCategory = products.filter(x => x.id !== prod.id && x.category !== prod.category);
+        const similarList = sameCategory.concat(otherCategory).slice(0, 4);
+        const similarGrid = document.getElementById('pageSimilarProductsGrid');
+
+        if (!similarList.length) {
+          similarGrid.innerHTML = `<p style="font-size:0.82rem;color:var(--ink-muted);grid-column:1/-1;">لا توجد منتجات أخرى متاحة حالياً.</p>`;
+        } else {
+          similarGrid.innerHTML = similarList.map(o => {
+            const oImg = Array.isArray(o.images) && o.images[0] ? o.images[0] : '';
+            return `
+              <button type="button" class="other-mini-card" data-open-similar-page="${o.id}">
+                ${oImg ? `<img src="${escapeHtml(oImg)}" alt="${escapeHtml(o.name)}" />` : `<div class="checkout-addon-placeholder">${escapeHtml(o.name)}</div>`}
+                <div style="padding:0.45rem;">
+                  <div style="font-size:0.8rem;font-weight:700;">${escapeHtml(o.name)}</div>
+                  <div style="font-size:0.75rem;color:var(--swatch-rose-deep);font-weight:700;">${formatPrice(o.priceDzd)}</div>
+                </div>
+              </button>
+            `;
+          }).join('');
+        }
+
+        renderProductReviews(prod.id);
+      }
+
+      function renderProductReviews(prodId) {
+        const listEl = document.getElementById('productReviewsList');
+        const composerEl = document.getElementById('reviewComposerContainer');
+        const countLabel = document.getElementById('reviewsCountLabel');
+        const prodReviews = Array.isArray(reviewsByProduct[prodId]) ? reviewsByProduct[prodId] : [];
+
+        countLabel.textContent = `${prodReviews.length} تقييم`;
+
+        const user = getCurrentUser();
+        const eligible = canUserLeaveReview(user);
+
+        if (eligible) {
+          composerEl.innerHTML = `
+            <form class="review-form-card" id="productReviewForm">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;flex-wrap:wrap;">
+                <strong style="font-size:0.88rem;color:var(--swatch-rose-deep);">اتركي رأيكِ وصورتكِ عن المنتج</strong>
+                <span class="review-verified-pill">حساب حاصل على نقاط طلبية (${escapeHtml(user.customerId || '')})</span>
+              </div>
+
+              <div class="field">
+                <label for="reviewCommentInput">تعليقكِ عن المنتج *</label>
+                <textarea id="reviewCommentInput" placeholder="اكتبي تجربتكِ ورأيكِ في المنتج..." required></textarea>
+              </div>
+
+              <div class="field">
+                <label>إرفاق صورة من تجربتكِ (اختياري)</label>
+                <div class="gallery-picker-box">
+                  <label for="reviewPhotoInput" class="gallery-upload-btn">+ اختيار صورة للرأي</label>
+                  <input type="file" id="reviewPhotoInput" accept="image/*" style="display:none;" />
+                  <div id="reviewPhotoPreviewBox" style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                    ${reviewPhotoDataUrl ? `
+                      <img src="${escapeHtml(reviewPhotoDataUrl)}" alt="" class="review-photo-thumb" />
+                      <button type="button" class="logo-mini-btn" id="clearReviewPhotoBtn">حذف الصورة</button>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="pill-rose-btn" style="align-self:flex-start;">نشر الرأي في Reviews</button>
+            </form>
+          `;
+        } else {
+          composerEl.innerHTML = `
+            <div class="review-locked-note">
+              إضافة تعليق وصورة في <span class="ltr-phrase">Reviews</span> متاحة للزبائن الذين تم إرسال نقاط طلبية إلى حسابهم (<span class="ltr-phrase">ID</span>).
+            </div>
+          `;
+        }
+
+        if (!prodReviews.length) {
+          listEl.innerHTML = `<p style="font-size:0.84rem;color:var(--ink-muted);">لا توجد آراء منشورة لهذا المنتج بعد.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = prodReviews.slice().reverse().map(rev => `
+          <div class="review-item-card">
+            <div class="review-item-head">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <strong style="font-size:0.86rem;">${escapeHtml(rev.authorName || 'زبون')}</strong>
+                ${rev.customerId ? `<span class="review-verified-pill">ID: ${escapeHtml(rev.customerId)}</span>` : ''}
+              </div>
+              <span style="font-size:0.74rem;color:var(--ink-muted);">${escapeHtml(rev.date || '')}</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--ink-dark);">${escapeHtml(rev.comment || '')}</p>
+            ${rev.photo ? `
+              <div>
+                <img src="${escapeHtml(rev.photo)}" alt="صورة رأي العميل" class="review-photo-thumb" data-zoom-src="${escapeHtml(rev.photo)}" />
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+
       function buildPublishedHtmlSnapshot() {
         const clone = document.documentElement.cloneNode(true);
         const bodyEl = clone.querySelector('body');
         if (bodyEl) {
-          bodyEl.classList.remove('is-admin-mode', 'is-admin-route');
+          bodyEl.classList.remove('is-admin-mode', 'is-admin-route', 'catalog-page-view', 'product-page-view');
         }
         const gridEl = clone.querySelector('#productsGrid');
         if (gridEl) gridEl.innerHTML = '';
@@ -3299,82 +3801,14 @@
           products,
           logo: customLogo || '',
           addons: checkoutAddons,
-          showProducts: showProductsSection
+          showProducts: showProductsSection,
+          reviews: reviewsByProduct
         };
         const seedScript = clone.querySelector('#mazajSeedData');
         if (seedScript) {
           seedScript.textContent = JSON.stringify(seedPayload).replace(/<\/script>/gi, '<\\/script>');
         }
         return '<!DOCTYPE html>\n' + clone.outerHTML;
-      }
-
-      function openProductDetail(prodId, startSlide) {
-        const prod = products.find(p => p.id === prodId);
-        if (!prod) return;
-        detailProductId = prod.id;
-        detailSlideIndex = typeof startSlide === 'number' ? startSlide : (cardSlideIndex[prod.id] || 0);
-        renderProductDetailModal();
-        document.getElementById('productDetailBackdrop').classList.add('open');
-      }
-
-      function renderProductDetailModal() {
-        const prod = products.find(p => p.id === detailProductId);
-        if (!prod) return;
-        const imgs = Array.isArray(prod.images) ? prod.images.filter(Boolean) : [];
-        const safeIdx = imgs.length ? (detailSlideIndex % imgs.length + imgs.length) % imgs.length : 0;
-        detailSlideIndex = safeIdx;
-        const showPreorder = hasCustomPrintNote(prod);
-
-        document.getElementById('detailModalTitle').textContent = prod.name;
-        document.getElementById('detailCategoryLabel').textContent = CATEGORY_LABELS[prod.category] || prod.category;
-        document.getElementById('detailPriceLabel').textContent = formatPrice(prod.priceDzd);
-        document.getElementById('detailDescLabel').textContent = prod.desc || '';
-        document.getElementById('detailCustomNoteLabel').textContent = showPreorder ? CUSTOM_PRINT_SMALL_NOTE : '';
-
-        const stage = document.getElementById('detailSquareStage');
-        stage.innerHTML = imgs.length
-          ? `
-            <img src="${escapeHtml(imgs[safeIdx])}" alt="${escapeHtml(prod.name)}" />
-            ${imgs.length > 1 ? `
-              <button type="button" class="slide-nav-btn prev-slide" id="detailPrevBtn">‹</button>
-              <button type="button" class="slide-nav-btn next-slide" id="detailNextBtn">›</button>
-            ` : ''}
-          `
-          : `<div class="product-img-empty">${escapeHtml(prod.name)}</div>`;
-
-        const thumbsStrip = document.getElementById('detailThumbsStrip');
-        thumbsStrip.innerHTML = imgs.length > 1
-          ? imgs.map((src, i) => `
-              <button type="button" class="detail-thumb-btn ${i === safeIdx ? 'active' : ''}" data-detail-thumb="${i}">
-                <img src="${escapeHtml(src)}" alt="" />
-              </button>
-            `).join('')
-          : '';
-
-        const actBox = document.getElementById('detailActionButtons');
-        if (showPreorder) {
-          actBox.innerHTML = `
-            <button type="button" class="add-cart-outline-btn" style="flex:1;" id="detailAddBagBtn">أضف إلى السلة</button>
-            <button type="button" class="preorder-btn" style="flex:1;" id="detailPreorderBtn">طلب مسبق (Pre-Order)</button>
-          `;
-        } else {
-          actBox.innerHTML = `<button type="button" class="pill-rose-btn" style="flex:1;padding:0.6rem;" id="detailAddBagBtn">أضف إلى السلة</button>`;
-        }
-
-        const others = products.filter(x => x.id !== prod.id).slice(0, 4);
-        const othersGrid = document.getElementById('detailOtherProductsGrid');
-        othersGrid.innerHTML = others.map(o => {
-          const oImg = Array.isArray(o.images) && o.images[0] ? o.images[0] : '';
-          return `
-            <button type="button" class="other-mini-card" data-jump-detail="${o.id}">
-              ${oImg ? `<img src="${escapeHtml(oImg)}" alt="${escapeHtml(o.name)}" />` : `<div class="checkout-addon-placeholder">${escapeHtml(o.name)}</div>`}
-              <div style="padding:0.4rem;">
-                <div style="font-size:0.78rem;font-weight:700;">${escapeHtml(o.name)}</div>
-                <div style="font-size:0.74rem;color:var(--swatch-rose-deep);font-weight:700;">${formatPrice(o.priceDzd)}</div>
-              </div>
-            </button>
-          `;
-        }).join('');
       }
 
       function addProductToBag(prodId) {
@@ -3563,6 +3997,9 @@
         saveJSON(STORAGE_KEYS.favs, favs);
         updateBagBadges();
         renderProducts();
+        if (viewMode === 'product' && currentPageProductId === prodId) {
+          renderStandaloneProductPage();
+        }
         if (document.getElementById('favBackdrop').classList.contains('open')) {
           renderFavoritesModal();
         }
@@ -3717,6 +4154,7 @@
         document.getElementById('formPanelTitle').textContent = 'لوحة تحكم الأدمن الكاملة';
         document.getElementById('saveProductBtn').textContent = 'إضافة وحفظ المنتج';
         document.getElementById('cancelEditBtn').style.display = 'none';
+        document.getElementById('prodColor').value = '';
         document.getElementById('prodIsPinned').checked = false;
         document.getElementById('prodHasCustomPrint').checked = false;
         formGalleryImages = [];
@@ -3781,6 +4219,75 @@
         }).catch(() => {});
       }
 
+      document.getElementById('brandLogoBox').addEventListener('click', openHomeView);
+      document.getElementById('navGoHomeBtn').addEventListener('click', () => {
+        document.getElementById('menuBackdrop').classList.remove('open');
+        openHomeView();
+      });
+      document.getElementById('heroOpenProductsPageBtn').addEventListener('click', () => {
+        openCatalogPage('all');
+      });
+      document.getElementById('backToHomeFromCatalogBtn').addEventListener('click', openHomeView);
+      document.getElementById('backFromProductToCatalogBtn').addEventListener('click', () => {
+        const prod = products.find(p => p.id === currentPageProductId);
+        openCatalogPage(prod && prod.category ? prod.category : 'all');
+      });
+      document.getElementById('backFromProductToHomeBtn').addEventListener('click', openHomeView);
+
+      document.getElementById('navGoMazajLink').addEventListener('click', () => {
+        if (viewMode !== 'home') {
+          viewMode = 'home';
+          currentPageProductId = null;
+          syncViewBodyClasses();
+          renderProducts();
+        }
+      });
+      document.getElementById('navGoSupportLink').addEventListener('click', () => {
+        if (viewMode !== 'home') {
+          viewMode = 'home';
+          currentPageProductId = null;
+          syncViewBodyClasses();
+          renderProducts();
+        }
+      });
+
+      document.querySelectorAll('[data-filter-cat-chip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategoryFilter = btn.dataset.filterCatChip || 'all';
+          syncFilterChipStates();
+          document.getElementById('activeCategoryTitle').textContent =
+            activeCategoryFilter === 'all' ? 'كل المنتجات' : (CATEGORY_LABELS[activeCategoryFilter] || 'المنتجات');
+          renderProducts();
+        });
+      });
+
+      document.querySelectorAll('[data-filter-price-chip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePriceFilter = btn.dataset.filterPriceChip || 'all';
+          syncFilterChipStates();
+          renderProducts();
+        });
+      });
+
+      document.querySelectorAll('[data-filter-color-chip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeColorFilter = btn.dataset.filterColorChip || 'all';
+          syncFilterChipStates();
+          renderProducts();
+        });
+      });
+
+      document.getElementById('resetAllCatalogFiltersBtn').addEventListener('click', () => {
+        activeCategoryFilter = 'all';
+        activePriceFilter = 'all';
+        activeColorFilter = 'all';
+        searchQuery = '';
+        document.getElementById('globalSearchInput').value = '';
+        syncFilterChipStates();
+        document.getElementById('activeCategoryTitle').textContent = 'كل المنتجات';
+        renderProducts();
+      });
+
       document.getElementById('bannerCopyAdminLinkBtn').addEventListener('click', () => {
         copyTextToClipboard(getAdminRouteUrl(), 'تم نسخ رابط الأدمن');
       });
@@ -3827,7 +4334,7 @@
         showProductsSection = Boolean(e.target.checked);
         saveString(STORAGE_KEYS.showProducts, String(showProductsSection));
         syncAdminMode();
-        showToast(showProductsSection ? 'تم إظهار قسم المنتجات في الواجهة' : 'تم إخفاء قسم المنتجات عن الزوار');
+        showToast(showProductsSection ? 'تم تفعيل قسم المنتجات في الرئيسية' : 'تم تعطيل قسم المنتجات في الرئيسية');
       });
 
       document.getElementById('openMenuBtn').addEventListener('click', () => {
@@ -3860,17 +4367,17 @@
 
       document.querySelectorAll('[data-cat-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
-          setActiveCategory(btn.dataset.catFilter, true);
           document.getElementById('menuBackdrop').classList.remove('open');
+          openCatalogPage(btn.dataset.catFilter);
         });
-      });
-
-      document.getElementById('resetFilterAllBtn').addEventListener('click', () => {
-        setActiveCategory('all', false);
       });
 
       document.getElementById('globalSearchInput').addEventListener('input', e => {
         searchQuery = e.target.value || '';
+        if (searchQuery.trim() && viewMode === 'home') {
+          openCatalogPage('all');
+          return;
+        }
         renderProducts();
       });
 
@@ -3975,6 +4482,7 @@
         const name = document.getElementById('prodName').value.trim();
         const category = document.getElementById('prodCategory').value;
         const priceDzd = Number(document.getElementById('prodPrice').value) || 0;
+        const color = document.getElementById('prodColor').value;
         const stock = document.getElementById('prodStock').value.trim();
         const desc = document.getElementById('prodDesc').value.trim();
         const isPinned = document.getElementById('prodIsPinned').checked;
@@ -3992,6 +4500,7 @@
               name,
               category,
               priceDzd,
+              color,
               stock,
               desc,
               isPinned,
@@ -4005,6 +4514,7 @@
             name,
             category,
             priceDzd,
+            color,
             stock,
             desc,
             isPinned,
@@ -4018,11 +4528,7 @@
         }
 
         products = nextProducts;
-        showProductsSection = true;
-        saveString(STORAGE_KEYS.showProducts, 'true');
-
         resetProductForm();
-        setActiveCategory('all', false);
         syncAdminMode();
         showToast(editId
           ? 'تم تحديث المنتج وحفظه'
@@ -4080,7 +4586,7 @@
           prod.isPinned = !prod.isPinned;
           saveJSON(STORAGE_KEYS.products, products);
           renderProducts();
-          showToast(prod.isPinned ? 'تم تثبيت المنتج في الواجهة' : 'تم إلغاء تثبيت المنتج');
+          showToast(prod.isPinned ? 'تم تثبيت المنتج في الرئيسية' : 'تم إلغاء التثبيت من الرئيسية');
           return;
         }
 
@@ -4094,6 +4600,7 @@
           document.getElementById('prodName').value = prod.name || '';
           document.getElementById('prodCategory').value = prod.category || 'boxes-coffee';
           document.getElementById('prodPrice').value = Number(prod.priceDzd) || 0;
+          document.getElementById('prodColor').value = prod.color || '';
           document.getElementById('prodStock').value = prod.stock || '';
           document.getElementById('prodDesc').value = prod.desc || '';
           document.getElementById('prodIsPinned').checked = !!prod.isPinned;
@@ -4124,36 +4631,88 @@
 
         const inspectWrap = e.target.closest('[data-inspect-product]');
         if (inspectWrap) {
-          openProductDetail(inspectWrap.dataset.inspectProduct);
+          openStandaloneProductPage(inspectWrap.dataset.inspectProduct);
         }
       });
 
-      document.getElementById('closeProductDetailBtn').addEventListener('click', () => {
-        document.getElementById('productDetailBackdrop').classList.remove('open');
-      });
-      document.getElementById('productDetailBackdrop').addEventListener('click', e => {
-        if (e.target === document.getElementById('productDetailBackdrop')) {
-          document.getElementById('productDetailBackdrop').classList.remove('open');
+      // أحداث صفحة المنتج المستقلة + أشياء مشابهة + آراء العملاء Reviews
+      document.getElementById('productStandalonePage').addEventListener('click', e => {
+        if (e.target.closest('#pagePrevSlideBtn')) {
+          pageSlideIndex -= 1;
+          renderStandaloneProductPage();
+        } else if (e.target.closest('#pageNextSlideBtn')) {
+          pageSlideIndex += 1;
+          renderStandaloneProductPage();
+        } else if (e.target.closest('[data-page-thumb]')) {
+          pageSlideIndex = Number(e.target.closest('[data-page-thumb]').dataset.pageThumb) || 0;
+          renderStandaloneProductPage();
+        } else if (e.target.closest('#pageAddBagBtn')) {
+          addProductToBag(currentPageProductId);
+        } else if (e.target.closest('#pagePreorderBtn')) {
+          openPreorderModal(currentPageProductId);
+        } else if (e.target.closest('#pageToggleFavBtn')) {
+          toggleFavorite(currentPageProductId);
+        } else if (e.target.closest('[data-open-similar-page]')) {
+          openStandaloneProductPage(e.target.closest('[data-open-similar-page]').dataset.openSimilarPage, 0);
+        } else if (e.target.closest('#clearReviewPhotoBtn')) {
+          reviewPhotoDataUrl = '';
+          renderProductReviews(currentPageProductId);
+        } else if (e.target.closest('[data-zoom-src]')) {
+          document.getElementById('photoZoomImg').src = e.target.closest('[data-zoom-src]').dataset.zoomSrc || '';
+          document.getElementById('photoZoomBackdrop').classList.add('open');
         }
       });
-      document.getElementById('productDetailBackdrop').addEventListener('click', e => {
-        if (e.target.closest('#detailPrevBtn')) {
-          detailSlideIndex -= 1;
-          renderProductDetailModal();
-        } else if (e.target.closest('#detailNextBtn')) {
-          detailSlideIndex += 1;
-          renderProductDetailModal();
-        } else if (e.target.closest('[data-detail-thumb]')) {
-          detailSlideIndex = Number(e.target.closest('[data-detail-thumb]').dataset.detailThumb) || 0;
-          renderProductDetailModal();
-        } else if (e.target.closest('#detailAddBagBtn')) {
-          addProductToBag(detailProductId);
-        } else if (e.target.closest('#detailPreorderBtn')) {
-          const pid = detailProductId;
-          document.getElementById('productDetailBackdrop').classList.remove('open');
-          openPreorderModal(pid);
-        } else if (e.target.closest('[data-jump-detail]')) {
-          openProductDetail(e.target.closest('[data-jump-detail]').dataset.jumpDetail, 0);
+
+      document.getElementById('productStandalonePage').addEventListener('change', async e => {
+        if (e.target.id === 'reviewPhotoInput') {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const compressed = await compressImageFile(file, 640, 0.78, false);
+          if (compressed) {
+            reviewPhotoDataUrl = compressed;
+            renderProductReviews(currentPageProductId);
+          }
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('productStandalonePage').addEventListener('submit', e => {
+        if (e.target.id !== 'productReviewForm') return;
+        e.preventDefault();
+        const user = getCurrentUser();
+        if (!canUserLeaveReview(user)) {
+          showToast('إضافة الرأي متاحة للزبائن الذين تم تحويل نقاط طلبية إلى حسابهم');
+          return;
+        }
+        const commentInput = document.getElementById('reviewCommentInput');
+        const comment = commentInput ? commentInput.value.trim() : '';
+        if (!comment || !currentPageProductId) return;
+
+        if (!Array.isArray(reviewsByProduct[currentPageProductId])) {
+          reviewsByProduct[currentPageProductId] = [];
+        }
+
+        reviewsByProduct[currentPageProductId].push({
+          id: 'rev-' + Date.now(),
+          authorName: user.name || 'زبون',
+          customerId: user.customerId || '',
+          comment,
+          photo: reviewPhotoDataUrl || '',
+          date: new Date().toLocaleDateString('ar-DZ')
+        });
+
+        if (!saveJSON(STORAGE_KEYS.reviews, reviewsByProduct)) return;
+        reviewPhotoDataUrl = '';
+        renderProductReviews(currentPageProductId);
+        showToast('تم نشر رأيكِ في Reviews');
+      });
+
+      document.getElementById('closePhotoZoomBtn').addEventListener('click', () => {
+        document.getElementById('photoZoomBackdrop').classList.remove('open');
+      });
+      document.getElementById('photoZoomBackdrop').addEventListener('click', e => {
+        if (e.target === document.getElementById('photoZoomBackdrop')) {
+          document.getElementById('photoZoomBackdrop').classList.remove('open');
         }
       });
 
@@ -4188,6 +4747,9 @@
         document.getElementById('adminPointsAmount').value = '';
         renderAdminCustomersHelper();
         renderAccountModal();
+        if (viewMode === 'product' && currentPageProductId) {
+          renderProductReviews(currentPageProductId);
+        }
         showToast(`تم تحويل ${amount} نقطة إلى ${customer.customerId}`);
       });
 
@@ -4676,6 +5238,8 @@
       applyLanguage();
       applyCurrency();
       applyLogo();
+      syncViewBodyClasses();
+      syncFilterChipStates();
       document.getElementById('addonsCountSelect').value = String(Math.min(4, checkoutAddons.length || 0));
       syncAdminMode();
       renderAccountModal();
