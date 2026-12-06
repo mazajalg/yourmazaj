@@ -94,7 +94,6 @@
     body.catalog-page-view .home-only-section,
     body.product-page-view .home-only-section,
     body.product-page-view #catalogSectionHeader,
-    body.product-page-view #catalogFilterBar,
     body.product-page-view #productsGrid,
     body.product-page-view #manualProductPanel {
       display: none !important;
@@ -782,52 +781,82 @@
       color: var(--ink-dark);
     }
 
-    .link-pill {
-      padding: 0.38rem 0.85rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--line-subtle);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink-dark);
-      background: var(--bg-white);
-    }
-
-    .link-pill:hover {
-      border-color: var(--swatch-rose-vivid);
-      color: var(--swatch-rose-deep);
-    }
-
-    .catalog-filter-bar {
-      display: none;
-      flex-direction: column;
-      gap: 0.7rem;
-      background: #FFF9FB;
-      border: 1px solid var(--swatch-blush-light);
-      border-radius: var(--radius-card);
-      padding: 0.9rem 1rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .catalog-filter-bar.visible {
-      display: flex;
-    }
-
-    .filter-row {
+    .catalog-toolbar-right {
       display: flex;
       align-items: center;
       gap: 0.45rem;
       flex-wrap: wrap;
     }
 
-    .filter-row-label {
-      font-size: 0.78rem;
+    .layout-switcher-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-pill);
+      background: var(--swatch-warm-cream);
+      padding: 0.16rem;
+      gap: 0.15rem;
+    }
+
+    .layout-mode-btn {
+      padding: 0.28rem 0.62rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--ink-muted);
-      min-width: 72px;
+      color: var(--ink-dark);
+      transition: all 0.18s ease;
+    }
+
+    .layout-mode-btn.active {
+      background: var(--swatch-rose-vivid);
+      color: #FFFFFF;
+    }
+
+    .filter-drawer-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--swatch-rose-vivid);
+      background: var(--swatch-blush-light);
+      color: var(--swatch-rose-deep);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .filter-drawer-btn:hover {
+      background: var(--swatch-rose-vivid);
+      color: #FFFFFF;
+    }
+
+    .filter-drawer-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .filter-row-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--swatch-rose-deep);
+    }
+
+    .filter-chips-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
     .filter-chip-btn {
-      padding: 0.35rem 0.75rem;
+      padding: 0.36rem 0.75rem;
       border-radius: var(--radius-pill);
       border: 1px solid var(--line-subtle);
       background: var(--bg-white);
@@ -855,6 +884,21 @@
       border: 1px solid rgba(0, 0, 0, 0.18);
       display: inline-block;
       flex-shrink: 0;
+    }
+
+    .link-pill {
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      background: var(--bg-white);
+    }
+
+    .link-pill:hover {
+      border-color: var(--swatch-rose-vivid);
+      color: var(--swatch-rose-deep);
     }
 
     .hero-banner {
@@ -885,24 +929,41 @@
       max-width: 600px;
     }
 
-    .products-grid {
+    /* حجم متوسط ومرتب للمنتجات المثبتة في الرئيسية حتى لا تأخذ عرض الصفحة بالكامل */
+    body:not(.catalog-page-view):not(.product-page-view) .products-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+      justify-content: center;
+      gap: 1rem;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
-    @media (min-width: 580px) {
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.15rem;
+    body.catalog-page-view .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    body.catalog-page-view[data-grid-mode="1"] .products-grid {
+      grid-template-columns: minmax(0, 420px);
+      justify-content: center;
+    }
+
+    body.catalog-page-view[data-grid-mode="4"] .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 780px) {
+      body.catalog-page-view[data-grid-mode="4"] .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
       }
     }
 
-    @media (min-width: 920px) {
-      .products-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.35rem;
-      }
+    body.catalog-page-view[data-grid-mode="9"] .products-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
     }
 
     .product-card {
@@ -1077,22 +1138,22 @@
     }
 
     .product-info {
-      padding: 0.85rem;
+      padding: 0.8rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.32rem;
       flex: 1;
     }
 
     .product-name {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink-dark);
       cursor: pointer;
     }
 
     .product-meta-line {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
@@ -1101,40 +1162,40 @@
     }
 
     .product-desc-short {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
       flex: 1;
     }
 
     .product-custom-note-small {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--ink-muted);
       line-height: 1.45;
       margin-top: 0.2rem;
     }
 
     .product-price-val {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink-dark);
-      margin-top: 0.25rem;
+      margin-top: 0.22rem;
     }
 
     .card-actions-stack {
-      margin-top: 0.45rem;
+      margin-top: 0.4rem;
       display: flex;
       flex-direction: column;
-      gap: 0.38rem;
+      gap: 0.35rem;
     }
 
     .add-cart-outline-btn {
       width: 100%;
-      padding: 0.5rem 0.65rem;
+      padding: 0.46rem 0.6rem;
       border-radius: 9px;
       border: 1px solid var(--swatch-rose-vivid);
       background: var(--bg-white);
       color: var(--swatch-rose-deep);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -1146,12 +1207,12 @@
 
     .preorder-btn {
       width: 100%;
-      padding: 0.5rem 0.65rem;
+      padding: 0.46rem 0.6rem;
       border-radius: 9px;
       border: 1px solid var(--swatch-rose-deep);
       background: var(--swatch-blush-light);
       color: var(--swatch-rose-deep);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -2141,7 +2202,7 @@
     }
   </style>
 </head>
-<body data-lang="ar">
+<body data-lang="ar" data-grid-mode="4">
 
   <div class="admin-route-banner" id="adminRouteBanner">
     <div class="admin-route-banner-inner">
@@ -2270,6 +2331,22 @@
               <span class="ltr-phrase">Candy</span>
             </button>
 
+            <div class="cat-boxes-block">
+              <button type="button" class="cat-main-link" data-cat-filter="our-bakery">
+                <span class="ltr-phrase">Our Bakery</span>
+                <span>▾</span>
+              </button>
+              <button type="button" class="cat-sub-link" data-cat-filter="bakery-cake">
+                <span>كيك</span>
+              </button>
+              <button type="button" class="cat-sub-link" data-cat-filter="bakery-biscuit">
+                <span>بسكويت</span>
+              </button>
+              <button type="button" class="cat-sub-link" data-cat-filter="bakery-cupcake">
+                <span>كب كيك</span>
+              </button>
+            </div>
+
             <button type="button" class="cat-main-link" data-cat-filter="custom-print">
               <span>طباعة مخصصة</span>
             </button>
@@ -2344,6 +2421,63 @@
     </aside>
   </div>
 
+  <!-- لوحة Filter الجانبية (مخفية افتراضياً وتُفتح عند الضغط على زر Filter) -->
+  <div class="overlay-backdrop drawer-mode" id="filterDrawerBackdrop">
+    <aside class="cart-panel" aria-label="Filter">
+      <div class="side-menu-head">
+        <strong>Filter</strong>
+        <button type="button" class="close-square-btn" id="closeFilterDrawerBtn">&times;</button>
+      </div>
+
+      <div class="filter-drawer-panel">
+        <div class="filter-row">
+          <span class="filter-row-label">التصنيف</span>
+          <div class="filter-chips-wrap">
+            <button type="button" class="filter-chip-btn active" data-filter-cat-chip="all">كل المنتجات</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes">بوكسات</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes-coffee"><span class="ltr-phrase">Coffee</span></button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes-hot-chocolate"><span class="ltr-phrase">Hot Chocolate</span></button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="paper-cups">أكواب ورقية</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="candy"><span class="ltr-phrase">Candy</span></button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="our-bakery"><span class="ltr-phrase">Our Bakery</span></button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="bakery-cake">كيك</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="bakery-biscuit">بسكويت</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="bakery-cupcake">كب كيك</button>
+            <button type="button" class="filter-chip-btn" data-filter-cat-chip="custom-print">طباعة مخصصة</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-row-label">السعر</span>
+          <div class="filter-chips-wrap">
+            <button type="button" class="filter-chip-btn active" data-filter-price-chip="all">الكل</button>
+            <button type="button" class="filter-chip-btn" data-filter-price-chip="under-1500">أقل من 1500 DZD</button>
+            <button type="button" class="filter-chip-btn" data-filter-price-chip="1500-3000">1500 – 3000 DZD</button>
+            <button type="button" class="filter-chip-btn" data-filter-price-chip="over-3000">أعلى من 3000 DZD</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-row-label">الألوان</span>
+          <div class="filter-chips-wrap">
+            <button type="button" class="filter-chip-btn active" data-filter-color-chip="all">كل الألوان</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="pink"><span class="color-dot-swatch" style="background:#F05A94;"></span>وردي</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="beige"><span class="color-dot-swatch" style="background:#F4EAE6;"></span>بيج</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="blue"><span class="color-dot-swatch" style="background:#7CC4FA;"></span>أزرق سماوي</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="brown"><span class="color-dot-swatch" style="background:#6F4E37;"></span>بني / شوكولاتة</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="white"><span class="color-dot-swatch" style="background:#FFFFFF;"></span>أبيض</button>
+            <button type="button" class="filter-chip-btn" data-filter-color-chip="black"><span class="color-dot-swatch" style="background:#251B1E;"></span>أسود</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.5rem;margin-top:0.4rem;">
+          <button type="button" class="pill-rose-btn" style="flex:1;" id="applyAndCloseFilterBtn">عرض النتائج</button>
+          <button type="button" class="link-pill" id="resetAllCatalogFiltersBtn">إعادة ضبط</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
   <main id="top">
     <section class="home-only-section">
       <div class="container">
@@ -2370,43 +2504,21 @@
       <div class="container">
         <div class="section-top-row" id="catalogSectionHeader" style="display:none;">
           <h2 class="section-heading" id="activeCategoryTitle">المنتجات المثبتة</h2>
-          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+
+          <div class="catalog-toolbar-right">
+            <button type="button" class="filter-drawer-btn" id="openFilterDrawerBtn" style="display:none;">
+              <span>Filter</span>
+              <span>▾</span>
+            </button>
+
+            <div class="layout-switcher-group" id="gridLayoutSwitcher" style="display:none;" aria-label="نمط عرض المنتجات">
+              <button type="button" class="layout-mode-btn" data-grid-mode="1" title="مربع كبير واحد">1</button>
+              <button type="button" class="layout-mode-btn active" data-grid-mode="4" title="4 مربعات">4</button>
+              <button type="button" class="layout-mode-btn" data-grid-mode="9" title="9 مربعات">9</button>
+            </div>
+
             <button type="button" class="link-pill" id="backToHomeFromCatalogBtn" style="display:none;">العودة للرئيسية</button>
             <button type="button" class="link-pill admin-only" id="toggleAdminPanelBtn">+ لوحة الأدمن</button>
-          </div>
-        </div>
-
-        <!-- شريط الفلاتر المستقل لصفحة المنتجات وكل تصنيف -->
-        <div class="catalog-filter-bar" id="catalogFilterBar">
-          <div class="filter-row">
-            <span class="filter-row-label">التصنيف:</span>
-            <button type="button" class="filter-chip-btn active" data-filter-cat-chip="all">كل المنتجات</button>
-            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes">بوكسات</button>
-            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes-coffee"><span class="ltr-phrase">Coffee</span></button>
-            <button type="button" class="filter-chip-btn" data-filter-cat-chip="boxes-hot-chocolate"><span class="ltr-phrase">Hot Chocolate</span></button>
-            <button type="button" class="filter-chip-btn" data-filter-cat-chip="paper-cups">أكواب ورقية</button>
-            <button type="button" class="filter-chip-btn" data-filter-cat-chip="candy"><span class="ltr-phrase">Candy</span></button>
-            <button type="button" class="filter-chip-btn" data-filter-cat-chip="custom-print">طباعة مخصصة</button>
-          </div>
-
-          <div class="filter-row">
-            <span class="filter-row-label">السعر:</span>
-            <button type="button" class="filter-chip-btn active" data-filter-price-chip="all">الكل</button>
-            <button type="button" class="filter-chip-btn" data-filter-price-chip="under-1500">أقل من 1500 DZD</button>
-            <button type="button" class="filter-chip-btn" data-filter-price-chip="1500-3000">1500 – 3000 DZD</button>
-            <button type="button" class="filter-chip-btn" data-filter-price-chip="over-3000">أعلى من 3000 DZD</button>
-          </div>
-
-          <div class="filter-row">
-            <span class="filter-row-label">اللون:</span>
-            <button type="button" class="filter-chip-btn active" data-filter-color-chip="all">كل الألوان</button>
-            <button type="button" class="filter-chip-btn" data-filter-color-chip="pink"><span class="color-dot-swatch" style="background:#F05A94;"></span>وردي</button>
-            <button type="button" class="filter-chip-btn" data-filter-color-chip="beige"><span class="color-dot-swatch" style="background:#F4EAE6;"></span>بيج</button>
-            <button type="button" class="filter-chip-btn" data-filter-color-chip="blue"><span class="color-dot-swatch" style="background:#7CC4FA;"></span>أزرق سماوي</button>
-            <button type="button" class="filter-chip-btn" data-filter-color-chip="brown"><span class="color-dot-swatch" style="background:#6F4E37;"></span>بني / شوكولاتة</button>
-            <button type="button" class="filter-chip-btn" data-filter-color-chip="white"><span class="color-dot-swatch" style="background:#FFFFFF;"></span>أبيض</button>
-            <button type="button" class="filter-chip-btn" data-filter-color-chip="black"><span class="color-dot-swatch" style="background:#251B1E;"></span>أسود</button>
-            <button type="button" class="link-pill" id="resetAllCatalogFiltersBtn" style="margin-inline-start:auto;">إعادة ضبط الفلاتر</button>
           </div>
         </div>
 
@@ -2439,13 +2551,11 @@
               </div>
             </div>
 
-            <!-- أشياء مشابهة تحت المنتج -->
             <div class="similar-products-section">
               <h3 style="font-size:1.02rem;font-weight:700;">أشياء مشابهة</h3>
               <div class="other-products-grid" id="pageSimilarProductsGrid"></div>
             </div>
 
-            <!-- قسم آراء العملاء Reviews -->
             <div class="reviews-section-box" id="productReviewsSection">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
                 <h3 style="font-size:1.05rem;font-weight:700;">آراء العملاء <span class="ltr-phrase">Reviews</span></h3>
@@ -2461,7 +2571,7 @@
         <!-- لوحة الأدمن الكاملة -->
         <div class="manual-panel admin-only" id="manualProductPanel">
           <h3 id="formPanelTitle">لوحة تحكم الأدمن الكاملة</h3>
-          <p>كل منتج تضيفينه يظهر تلقائياً في «كل المنتجات» بالإضافة إلى التصنيف الذي تحددينه له، وتبقى الرئيسية مخصصة للمنتجات المثبتة فقط ما لم تختاري عرضها.</p>
+          <p>كل منتج تضيفينه يظهر تلقائياً في «كل المنتجات» بالإضافة إلى التصنيف الذي تحددينه له، وتبقى الرئيسية مخصصة للمنتجات المثبتة بحجم متوسط ومرتب.</p>
 
           <div style="background:#FFF9FB;border:1px solid var(--swatch-blush-light);border-radius:10px;padding:0.75rem 0.85rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
             <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;font-weight:700;color:var(--ink-dark);">
@@ -2513,6 +2623,9 @@
                 <option value="boxes-hot-chocolate">بوكسات — Hot Chocolate</option>
                 <option value="paper-cups">أكواب ورقية</option>
                 <option value="candy">Candy</option>
+                <option value="bakery-cake">Our Bakery — كيك</option>
+                <option value="bakery-biscuit">Our Bakery — بسكويت</option>
+                <option value="bakery-cupcake">Our Bakery — كب كيك</option>
                 <option value="custom-print">طباعة مخصصة (Pre-Order)</option>
                 <option value="all">عام (في «كل المنتجات» فقط)</option>
               </select>
@@ -2549,14 +2662,14 @@
             <div class="field full-row">
               <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;color:var(--swatch-rose-deep);font-weight:700;">
                 <input type="checkbox" id="prodIsPinned" />
-                <span>تثبيت في الصفحة الرئيسية (يظهر في الرئيسية فقط إذا كان مثبتاً)</span>
+                <span>تثبيت في الصفحة الرئيسية (حجم متوسط ومرتب)</span>
               </label>
             </div>
 
             <div class="field full-row">
               <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;color:var(--ink-dark);font-weight:700;">
                 <input type="checkbox" id="prodHasCustomPrint" />
-                <span>إرفاق ملاحظة التصميم أسفل المنتج بخط صغير (إذا لم يكن لدى الزبون تصميم أنا أصمم له ويتواصل معي عبر صفحتي لمزيد من التفاصيل)</span>
+                <span>إرفاق ملاحظة التصميم أسفل المنتج بخط صغير (ان لم يكن للزبون تصميم ، يمكننا التصميم له ولمزيد من التفاصيل يرجى مراسلتنا)</span>
               </label>
             </div>
 
@@ -2666,7 +2779,7 @@
             </details>
             <details class="faq-box">
               <summary>كيف يمكنني طلب طباعة مخصصة؟</summary>
-              <p>يمكنكِ اختيار المنتج المخصص وإرسال تفاصيل طلبكِ عبر <span class="ltr-phrase">Pre-Order</span>، وإذا لم يكن لديكِ تصميم يمكنني تصميمه لكِ ويمكنكِ التواصل معي عبر صفحتي لمزيد من التفاصيل.</p>
+              <p>يمكنكِ اختيار المنتج المخصص وإرسال تفاصيل طلبكِ عبر <span class="ltr-phrase">Pre-Order</span>، وان لم يكن للزبون تصميم ، يمكننا التصميم له ولمزيد من التفاصيل يرجى مراسلتنا.</p>
             </details>
           </div>
 
@@ -2695,7 +2808,7 @@
     <div class="footer-grid">
       <div class="footer-col">
         <h4 class="ltr-phrase">Your MAZAJ</h4>
-        <p>بوكسات <span class="ltr-phrase">Coffee</span> و <span class="ltr-phrase">Hot Chocolate</span>، أكواب ورقية، <span class="ltr-phrase">Candy</span>، وطباعة مخصصة <span class="ltr-phrase">Pre-Order</span>.</p>
+        <p>بوكسات <span class="ltr-phrase">Coffee</span> و <span class="ltr-phrase">Hot Chocolate</span>، أكواب ورقية، <span class="ltr-phrase">Candy</span>، <span class="ltr-phrase">Our Bakery</span>، وطباعة مخصصة <span class="ltr-phrase">Pre-Order</span>.</p>
       </div>
       <div class="footer-col">
         <h4>مزاج</h4>
@@ -2998,7 +3111,7 @@
       const STORE_EMAIL = 'yourmazaj.alg@gmail.com';
       const ADMIN_PASS_KEY = 'mazaj_admin_pass_v1';
       const DEFAULT_ADMIN_PASS = 'MazajAdmin2026';
-      const CUSTOM_PRINT_SMALL_NOTE = 'إذا لم يكن لديكِ تصميم، يمكنني تصميمه لكِ ويمكنكِ التواصل معي عبر صفحتي لمزيد من التفاصيل.';
+      const CUSTOM_PRINT_SMALL_NOTE = 'ان لم يكن للزبون تصميم ، يمكننا التصميم له ولمزيد من التفاصيل يرجى مراسلتنا';
       const STORAGE_KEYS = {
         products: 'mazaj_products_clean_v1',
         showProducts: 'mazaj_show_products_section_v1',
@@ -3011,7 +3124,8 @@
         curr: 'mazaj_curr_v1',
         logo: 'mazaj_custom_logo_v1',
         addons: 'mazaj_checkout_addons_v1',
-        reviews: 'mazaj_product_reviews_v1'
+        reviews: 'mazaj_product_reviews_v1',
+        gridMode: 'mazaj_grid_mode_v1'
       };
 
       const CATEGORY_LABELS = {
@@ -3021,6 +3135,10 @@
         'boxes-hot-chocolate': 'بوكسات · Hot Chocolate',
         'paper-cups': 'أكواب ورقية',
         'candy': 'Candy',
+        'our-bakery': 'Our Bakery',
+        'bakery-cake': 'Our Bakery · كيك',
+        'bakery-biscuit': 'Our Bakery · بسكويت',
+        'bakery-cupcake': 'Our Bakery · كب كيك',
         'custom-print': 'طباعة مخصصة'
       };
 
@@ -3152,6 +3270,8 @@
 
       let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'ar';
       let currentCurr = localStorage.getItem(STORAGE_KEYS.curr) || 'DZD';
+      let currentGridMode = localStorage.getItem(STORAGE_KEYS.gridMode) || '4';
+      if (!['1', '4', '9'].includes(currentGridMode)) currentGridMode = '4';
 
       const storedLogo = localStorage.getItem(STORAGE_KEYS.logo);
       let customLogo = storedLogo !== null ? storedLogo : (SEED.logo || '');
@@ -3161,7 +3281,6 @@
         checkoutAddons = Array.isArray(SEED.addons) ? SEED.addons : [];
       }
 
-      // viewMode: 'home' (الرئيسية - منتجات مثبتة فقط) | 'catalog' (صفحة المنتجات / التصنيف المستقلة) | 'product' (صفحة المنتج المستقلة)
       let viewMode = 'home';
       let activeCategoryFilter = 'all';
       let activePriceFilter = 'all';
@@ -3281,19 +3400,25 @@
         return pts > 0 || historyCount > 0;
       }
 
+      function applyGridMode() {
+        document.body.setAttribute('data-grid-mode', currentGridMode);
+        localStorage.setItem(STORAGE_KEYS.gridMode, currentGridMode);
+        document.querySelectorAll('[data-grid-mode]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.gridMode === currentGridMode);
+        });
+      }
+
       function syncViewBodyClasses() {
         document.body.classList.toggle('catalog-page-view', viewMode === 'catalog');
         document.body.classList.toggle('product-page-view', viewMode === 'product');
 
-        const filterBar = document.getElementById('catalogFilterBar');
-        if (filterBar) {
-          filterBar.classList.toggle('visible', viewMode === 'catalog');
-        }
-
+        const filterBtn = document.getElementById('openFilterDrawerBtn');
+        const gridSwitcher = document.getElementById('gridLayoutSwitcher');
         const backHomeBtn = document.getElementById('backToHomeFromCatalogBtn');
-        if (backHomeBtn) {
-          backHomeBtn.style.display = viewMode === 'catalog' ? 'inline-flex' : 'none';
-        }
+
+        if (filterBtn) filterBtn.style.display = viewMode === 'catalog' ? 'inline-flex' : 'none';
+        if (gridSwitcher) gridSwitcher.style.display = viewMode === 'catalog' ? 'inline-flex' : 'none';
+        if (backHomeBtn) backHomeBtn.style.display = viewMode === 'catalog' ? 'inline-flex' : 'none';
       }
 
       function syncAdminMode() {
@@ -3423,6 +3548,9 @@
         if (filterKey === 'boxes') {
           return productCategory === 'boxes' || productCategory === 'boxes-coffee' || productCategory === 'boxes-hot-chocolate';
         }
+        if (filterKey === 'our-bakery') {
+          return productCategory === 'our-bakery' || productCategory === 'bakery-cake' || productCategory === 'bakery-biscuit' || productCategory === 'bakery-cupcake';
+        }
         return productCategory === filterKey;
       }
 
@@ -3524,7 +3652,6 @@
           return;
         }
 
-        // وضع صفحة المنتجات / التصنيف المستقلة
         if (headerRow) headerRow.style.display = 'flex';
         document.getElementById('activeCategoryTitle').textContent =
           activeCategoryFilter === 'all' ? 'كل المنتجات' : (CATEGORY_LABELS[activeCategoryFilter] || 'المنتجات');
@@ -3550,7 +3677,7 @@
           grid.innerHTML = `
             <div class="empty-catalog-box">
               <h3>لا توجد منتجات مطابقة للفلاتر الحالية</h3>
-              <p>${adminFlag ? 'أضيفي منتجاً جديداً من لوحة الأدمن أو أعدّلي الفلاتر.' : 'جرّبي تغيير التصنيف أو السعر أو اللون.'}</p>
+              <p>${adminFlag ? 'أضيفي منتجاً جديداً من لوحة الأدمن أو أعدّلي الفلاتر.' : 'جرّبي تغيير التصنيف أو السعر أو اللون من Filter.'}</p>
             </div>
           `;
           return;
@@ -3611,7 +3738,7 @@
                   ${heartSvg}
                 </button>
                 ${imgs.length > 1 ? `<span class="img-count-pill">${safeIdx + 1}/${imgs.length}</span>` : ''}
-                ${p.isPinned ? `<span class="pinned-badge">مثبت في الرئيسية</span>` : ''}
+                ${p.isPinned ? `<span class="pinned-badge">مثبت</span>` : ''}
                 ${mediaHtml}
                 ${arrowsHtml}
               </div>
@@ -3689,7 +3816,6 @@
           <button type="button" class="link-pill" id="pageToggleFavBtn">${isFav ? '♥ موجود في المفضلة' : '♡ إضافة إلى المفضلة'}</button>
         `;
 
-        // أشياء مشابهة تحت المنتج
         const sameCategory = products.filter(x => x.id !== prod.id && x.category === prod.category);
         const otherCategory = products.filter(x => x.id !== prod.id && x.category !== prod.category);
         const similarList = sameCategory.concat(otherCategory).slice(0, 4);
@@ -4251,6 +4377,28 @@
         }
       });
 
+      document.getElementById('openFilterDrawerBtn').addEventListener('click', () => {
+        document.getElementById('filterDrawerBackdrop').classList.add('open');
+      });
+      document.getElementById('closeFilterDrawerBtn').addEventListener('click', () => {
+        document.getElementById('filterDrawerBackdrop').classList.remove('open');
+      });
+      document.getElementById('applyAndCloseFilterBtn').addEventListener('click', () => {
+        document.getElementById('filterDrawerBackdrop').classList.remove('open');
+      });
+      document.getElementById('filterDrawerBackdrop').addEventListener('click', e => {
+        if (e.target === document.getElementById('filterDrawerBackdrop')) {
+          document.getElementById('filterDrawerBackdrop').classList.remove('open');
+        }
+      });
+
+      document.querySelectorAll('[data-grid-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentGridMode = btn.dataset.gridMode || '4';
+          applyGridMode();
+        });
+      });
+
       document.querySelectorAll('[data-filter-cat-chip]').forEach(btn => {
         btn.addEventListener('click', () => {
           activeCategoryFilter = btn.dataset.filterCatChip || 'all';
@@ -4635,7 +4783,6 @@
         }
       });
 
-      // أحداث صفحة المنتج المستقلة + أشياء مشابهة + آراء العملاء Reviews
       document.getElementById('productStandalonePage').addEventListener('click', e => {
         if (e.target.closest('#pagePrevSlideBtn')) {
           pageSlideIndex -= 1;
@@ -5238,6 +5385,7 @@
       applyLanguage();
       applyCurrency();
       applyLogo();
+      applyGridMode();
       syncViewBodyClasses();
       syncFilterChipStates();
       document.getElementById('addonsCountSelect').value = String(Math.min(4, checkoutAddons.length || 0));
